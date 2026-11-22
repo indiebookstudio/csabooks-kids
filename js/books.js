@@ -301,7 +301,7 @@ const BOOKS = [
     "languageCode": "en",
     "age": "Ages 2–5",
     "badge": "Collection Vol. 2",
-    "cover": "assets/construction-site-adventures/Bundle.Volume.2/EN/Front.Cover.png",
+    "cover": "books/csa-vol2/en/cover.png",
     "storiesIncluded": [
       "Benny the Excavator and the Coins of Ancient Rome",
       "Nina the Cement Truck and the Bunny Bridge",
@@ -309,18 +309,18 @@ const BOOKS = [
       "Leo the Crane and the Little Bird's Nest"
     ],
     "preview": [
-      "assets/construction-site-adventures/Bundle.Volume.2/EN/Front.Cover.png",
-      "assets/construction-site-adventures/Bundle.Volume.2/EN/2.png",
-      "assets/construction-site-adventures/Bundle.Volume.2/EN/3.png",
-      "assets/construction-site-adventures/Bundle.Volume.2/EN/4.png",
-      "assets/construction-site-adventures/Bundle.Volume.2/EN/6.png",
-      "assets/construction-site-adventures/Bundle.Volume.2/EN/7.png",
-      "assets/construction-site-adventures/Bundle.Volume.2/EN/8.png",
-      "assets/construction-site-adventures/Bundle.Volume.2/EN/9.png",
-      "assets/construction-site-adventures/Bundle.Volume.2/EN/10.png",
-      "assets/construction-site-adventures/Bundle.Volume.2/EN/11.png",
-      "assets/construction-site-adventures/Bundle.Volume.2/EN/12.png",
-      "assets/construction-site-adventures/Bundle.Volume.2/EN/Back.Cover.png"
+      "books/csa-vol2/en/cover.png",
+      "books/csa-vol2/en/interiors/01.png",
+      "books/csa-vol2/en/interiors/02.png",
+      "books/csa-vol2/en/interiors/03.png",
+      "books/csa-vol2/en/interiors/04.png",
+      "books/csa-vol2/en/interiors/05.png",
+      "books/csa-vol2/en/interiors/06.png",
+      "books/csa-vol2/en/interiors/07.png",
+      "books/csa-vol2/en/interiors/08.png",
+      "books/csa-vol2/en/interiors/09.png",
+      "books/csa-vol2/en/interiors/10.png",
+      "books/csa-vol2/en/back.png"
     ],
     "asin": "B0HRYHGF5K",
     "amazon": {
@@ -331,6 +331,44 @@ const BOOKS = [
       "fr": "B0HRYHGF5K",
       "es": "B0HRYHGF5K"
     }
+  },
+  {
+    "id": "raccolta-vol2-fr",
+    "volume": 2,
+    "collection": "bundle",
+    "format": "rectangular",
+    "isRectangular": true,
+    "isNew": true,
+    "title": "Les Aventures du Chantier — Recueil Vol. 2",
+    "subtitle": "Édition spéciale grand format (21,5 × 28 cm)",
+    "author": "Marco Salucci",
+    "language": "Français",
+    "languageCode": "fr",
+    "age": "2–5 ans",
+    "badge": "Recueil Vol. 2",
+    "comingSoon": true,
+    "cover": "books/csa-vol2/fr/cover.png",
+    "storiesIncluded": [
+      "Benny l'excavateur et les pièces de l'antiquité romaine",
+      "Nina la bétonnière et le pont des petits lapins",
+      "Rino le rouleau compresseur et les voleurs du chantier",
+      "Leo la grue et le nid de la mésange"
+    ],
+    "preview": [
+      "books/csa-vol2/fr/cover.png",
+      "books/csa-vol2/fr/interiors/01.png",
+      "books/csa-vol2/fr/interiors/02.png",
+      "books/csa-vol2/fr/interiors/03.png",
+      "books/csa-vol2/fr/interiors/04.png",
+      "books/csa-vol2/fr/interiors/05.png",
+      "books/csa-vol2/fr/interiors/06.png",
+      "books/csa-vol2/fr/interiors/07.png",
+      "books/csa-vol2/fr/interiors/08.png",
+      "books/csa-vol2/fr/interiors/09.png",
+      "books/csa-vol2/fr/interiors/10.png",
+      "books/csa-vol2/fr/back.png"
+    ],
+    "amazon": {}
   },
   {
     "id": "raccolta-vol2-it",
@@ -346,7 +384,7 @@ const BOOKS = [
     "languageCode": "it",
     "age": "2–5 anni",
     "badge": "Raccolta Vol. 2",
-    "cover": "assets/construction-site-adventures/Bundle.Volume.2/IT/Front.Cover.png?v=20261017",
+    "cover": "books/csa-vol2/it/cover.png",
     "storiesIncluded": [
       "Benny l'escavatore e le monete dell'antica Roma",
       "Nina la betoniera e il ponte dei coniglietti",
@@ -354,18 +392,18 @@ const BOOKS = [
       "Leo la gru e il nido della cinciallegra"
     ],
     "preview": [
-      "assets/construction-site-adventures/Bundle.Volume.2/IT/Front.Cover.png?v=20261017",
-      "assets/construction-site-adventures/Bundle.Volume.2/IT/2.png",
-      "assets/construction-site-adventures/Bundle.Volume.2/IT/3.png",
-      "assets/construction-site-adventures/Bundle.Volume.2/IT/4.png",
-      "assets/construction-site-adventures/Bundle.Volume.2/IT/6.png",
-      "assets/construction-site-adventures/Bundle.Volume.2/IT/7.png",
-      "assets/construction-site-adventures/Bundle.Volume.2/IT/8.png",
-      "assets/construction-site-adventures/Bundle.Volume.2/IT/9.png",
-      "assets/construction-site-adventures/Bundle.Volume.2/IT/10.png",
-      "assets/construction-site-adventures/Bundle.Volume.2/IT/11.png",
-      "assets/construction-site-adventures/Bundle.Volume.2/IT/12.png",
-      "assets/construction-site-adventures/Bundle.Volume.2/IT/Back.Cover.png"
+      "books/csa-vol2/it/cover.png",
+      "books/csa-vol2/it/interiors/01.png",
+      "books/csa-vol2/it/interiors/02.png",
+      "books/csa-vol2/it/interiors/03.png",
+      "books/csa-vol2/it/interiors/04.png",
+      "books/csa-vol2/it/interiors/05.png",
+      "books/csa-vol2/it/interiors/06.png",
+      "books/csa-vol2/it/interiors/07.png",
+      "books/csa-vol2/it/interiors/08.png",
+      "books/csa-vol2/it/interiors/09.png",
+      "books/csa-vol2/it/interiors/10.png",
+      "books/csa-vol2/it/back.png"
     ],
     "asin": "B0HRYHGF5K",
     "amazon": {

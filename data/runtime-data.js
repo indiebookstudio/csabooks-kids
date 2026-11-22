@@ -613,6 +613,13 @@
             "au": "https://www.amazon.com.au/dp/B0HRYHGF5K",
             "ie": "https://www.amazon.ie/dp/B0HRYHGF5K"
           }
+        },
+        "fr": {
+          "languageName": "Français",
+          "title": "Les Aventures du Chantier — Recueil Vol. 2",
+          "available": false,
+          "comingSoon": true,
+          "amazon": {}
         }
       }
     },
@@ -1985,6 +1992,23 @@
         "books/csa-vol2/en/interiors/08.png",
         "books/csa-vol2/en/interiors/09.png",
         "books/csa-vol2/en/interiors/10.png"
+      ],
+      "pageCount": 12
+    },
+    "fr": {
+      "cover": "books/csa-vol2/fr/cover.png",
+      "back": "books/csa-vol2/fr/back.png",
+      "interiors": [
+        "books/csa-vol2/fr/interiors/01.png",
+        "books/csa-vol2/fr/interiors/02.png",
+        "books/csa-vol2/fr/interiors/03.png",
+        "books/csa-vol2/fr/interiors/04.png",
+        "books/csa-vol2/fr/interiors/05.png",
+        "books/csa-vol2/fr/interiors/06.png",
+        "books/csa-vol2/fr/interiors/07.png",
+        "books/csa-vol2/fr/interiors/08.png",
+        "books/csa-vol2/fr/interiors/09.png",
+        "books/csa-vol2/fr/interiors/10.png"
       ],
       "pageCount": 12
     },

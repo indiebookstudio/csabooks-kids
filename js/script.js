@@ -3558,8 +3558,8 @@ function applyLanguage(lang) {
     if (bonusCoverImg) {
       if (isVol2) {
         bonusCoverImg.src = (lang === 'it')
-          ? 'assets/construction-site-adventures/Bundle.Volume.2/IT/Front.Cover.png'
-          : 'assets/construction-site-adventures/Bundle.Volume.2/EN/Front.Cover.png';
+          ? 'books/csa-vol2/it/cover.png'
+          : ((lang === 'fr') ? 'books/csa-vol2/fr/cover.png' : 'books/csa-vol2/en/cover.png');
       } else {
         if (lang === 'it') {
           bonusCoverImg.src = 'books/csa-vol1/it/cover.png';
@@ -3628,14 +3628,17 @@ function applyLanguage(lang) {
 
   const cantiereHeroImg2 = document.getElementById('csa-cantiere-hero-img2');
   if (cantiereHeroImg2) {
-    cantiereHeroImg2.src = (lang === 'it') ? 'books/csa-vol2/it/cover.png' : 'books/csa-vol2/en/cover.png';
-    cantiereHeroImg2.alt = (lang === 'it') ? 'Raccolta Volume 2' : 'Collection Volume 2';
+    cantiereHeroImg2.src = (lang === 'it') ? 'books/csa-vol2/it/cover.png' : ((lang === 'fr') ? 'books/csa-vol2/fr/cover.png' : 'books/csa-vol2/en/cover.png');
+    cantiereHeroImg2.alt = (lang === 'it') ? 'Raccolta Volume 2' : ((lang === 'fr') ? 'Recueil Volume 2' : 'Collection Volume 2');
   }
   const cantiereVol2Img = document.getElementById('csa-cantiere-vol2-card-img');
   if (cantiereVol2Img) {
     if (lang === 'it') {
       cantiereVol2Img.src = 'books/csa-vol2/it/cover.png';
       cantiereVol2Img.alt = 'Raccolta Vol. 2 - Le Avventure del Cantiere';
+    } else if (lang === 'fr') {
+      cantiereVol2Img.src = 'books/csa-vol2/fr/cover.png';
+      cantiereVol2Img.alt = 'Recueil Vol. 2 - Les Aventures du Chantier';
     } else {
       cantiereVol2Img.src = 'books/csa-vol2/en/cover.png';
       cantiereVol2Img.alt = 'Collection Vol. 2 - Construction Site Adventures';
@@ -3643,7 +3646,21 @@ function applyLanguage(lang) {
   }
   const cantiereVol2Langs = document.getElementById('csa-cantiere-vol2-langs');
   if (cantiereVol2Langs) {
-    cantiereVol2Langs.textContent = (lang === 'it') ? 'IT • EN' : 'EN • IT';
+    cantiereVol2Langs.textContent = (lang === 'it') ? 'IT • EN' : ((lang === 'fr') ? 'FR (Bientôt) • EN • IT' : 'EN • IT');
+  }
+  const cantiereVol2Buy = document.getElementById('csa-cantiere-vol2-buy');
+  if (cantiereVol2Buy) {
+    if (lang === 'fr') {
+      cantiereVol2Buy.removeAttribute('href');
+      cantiereVol2Buy.setAttribute('aria-disabled', 'true');
+      cantiereVol2Buy.classList.add('is-disabled');
+      cantiereVol2Buy.innerHTML = `<span>Bientôt disponible</span>`;
+    } else {
+      cantiereVol2Buy.classList.remove('is-disabled');
+      cantiereVol2Buy.removeAttribute('aria-disabled');
+      cantiereVol2Buy.href = (lang === 'it') ? 'https://www.amazon.it/dp/B0HRYHGF5K' : 'https://www.amazon.com/dp/B0HRYHGF5K';
+      cantiereVol2Buy.innerHTML = `<span data-i18n="featured.buyAmazon">${(lang === 'it') ? 'Acquista su Amazon' : 'Buy on Amazon'}</span>`;
+    }
   }
 
   renderBookCatalog(lang);
@@ -4371,6 +4388,7 @@ function renderCollectionsCatalog(lang) {
 
   const cardsHtml = bundleBooks.map(book => {
     const isComingSoon = Boolean(book.comingSoon) || !getBookAsin(book);
+    const comingSoonText = strings.comingSoon || (lang === 'fr' ? 'Bientôt disponible' : ((lang === 'it') ? 'In arrivo prossimamente' : 'Coming soon'));
     const hasPreview = Array.isArray(book.preview) && book.preview.length > 0;
 
     let storiesHtml = '';
@@ -4400,7 +4418,7 @@ function renderCollectionsCatalog(lang) {
                 <circle cx="12" cy="12" r="10"></circle>
                 <polyline points="12 6 12 12 16 14"></polyline>
               </svg>
-              <span class="btn-buy-text">In arrivo prossimamente</span>
+              <span class="btn-buy-text">${escapeHtml(comingSoonText)}</span>
             </button>
           </div>
           ${hasPreview ? `
@@ -6619,7 +6637,7 @@ function updateEpisodePage(lang) {
     } else {
       bookCoverImg.src = isIt 
         ? 'books/csa-vol2/it/cover.png' 
-        : 'books/csa-vol2/en/cover.png';
+        : (isFr ? 'books/csa-vol2/fr/cover.png' : 'books/csa-vol2/en/cover.png');
     }
     bookCoverImg.alt = isIt 
       ? ('Copertina del libro Raccolta Volume ' + epVol + ' - Le Avventure del Cantiere')

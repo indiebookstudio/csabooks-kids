@@ -458,9 +458,9 @@
     if (!book) return;
 
     // Determine available edition
-    const availKeys = Object.keys(book.editions || {}).filter(k => book.editions[k]?.available);
+    const availKeys = Object.keys(book.editions || {}).filter(k => book.editions[k]?.available || book.editions[k]?.comingSoon);
     let editionKey = requestedLang;
-    if (!book.editions || !book.editions[editionKey] || !book.editions[editionKey].available) {
+    if (!book.editions || !book.editions[editionKey] || (!book.editions[editionKey].available && !book.editions[editionKey].comingSoon)) {
       if (['nl', 'pl', 'se', 'jp'].includes(requestedLang) && book.editions?.en?.available) {
         editionKey = 'en';
       } else if (book.editions?.en?.available) {
@@ -578,8 +578,9 @@
     const bookTitle = (book.title && (book.title[editionKey] || book.title[effLang] || book.title[currentLang] || book.title.it)) || '';
     const bookPitch = (book.pitch && (book.pitch[effLang] || book.pitch[currentLang] || book.pitch.it)) || '';
     const benefits = (book.benefits && (book.benefits[effLang] || book.benefits[currentLang] || book.benefits.it)) || [];
-    const amazonUrl = getAmazonPaperbackUrl(book, editionKey);
-    const availableEditions = Object.keys(book.editions || {}).filter(k => book.editions[k].available);
+    const isEditionAvailable = Boolean(book.editions && book.editions[editionKey] && book.editions[editionKey].available);
+    const amazonUrl = isEditionAvailable ? getAmazonPaperbackUrl(book, editionKey) : null;
+    const availableEditions = Object.keys(book.editions || {}).filter(k => book.editions[k].available || book.editions[k].comingSoon);
     const hasEditions = availableEditions.length > 1;
 
     let editionsHtml = '';
@@ -593,10 +594,12 @@
               const ed = book.editions[k];
               const isSelected = (k === editionKey);
               const flagCode = flagCodeMap[k] || k;
+              const isComing = !ed.available && ed.comingSoon;
+              const edLabel = ed.languageName || k.toUpperCase();
               return `
                 <button type="button" class="csa-edition-pill ${isSelected ? 'active' : ''}" onclick="window.switchModalEdition('${k}')">
                   <img src="https://flagcdn.com/24x18/${flagCode}.png" srcset="https://flagcdn.com/48x36/${flagCode}.png 2x" width="16" height="12" alt="" class="csa-pill-flag">
-                  <span>${ed.languageName || k.toUpperCase()}</span>
+                  <span>${edLabel}${isComing ? ` (${t('featured.comingSoon')})` : ''}</span>
                 </button>
               `;
             }).join('')}
@@ -1074,7 +1077,7 @@
     const book = data.books.find(b => b.id === bookId);
     if (!book) return `books/${bookId}/it/cover.png`;
     const effLang = getEffectiveBookLang(lang);
-    const hasLang = (book.editions && book.editions[effLang] && book.editions[effLang].available);
+    const hasLang = (book.editions && book.editions[effLang] && (book.editions[effLang].available || book.editions[effLang].comingSoon));
     return `books/${bookId}/${hasLang ? effLang : 'it'}/cover.png`;
   }
   window.getBookCover = getBookCover;
@@ -1094,8 +1097,23 @@
     }
     const vol2Btn = document.getElementById('csa-cantiere-vol2-buy');
     if (vol2Btn && b2) {
-      const url = getAmazonPaperbackUrl(b2, currentLang);
-      if (url) vol2Btn.href = url;
+      const isFrComing = (currentLang === 'fr' && b2.editions?.fr?.comingSoon && !b2.editions?.fr?.available);
+      if (isFrComing) {
+        vol2Btn.removeAttribute('href');
+        vol2Btn.setAttribute('disabled', 'true');
+        vol2Btn.setAttribute('aria-disabled', 'true');
+        vol2Btn.classList.add('csa-btn-disabled');
+        vol2Btn.innerHTML = `<span>${t('featured.comingSoon')}</span>`;
+      } else {
+        const url = getAmazonPaperbackUrl(b2, currentLang);
+        if (url) {
+          vol2Btn.href = url;
+          vol2Btn.removeAttribute('disabled');
+          vol2Btn.removeAttribute('aria-disabled');
+          vol2Btn.classList.remove('csa-btn-disabled');
+          vol2Btn.innerHTML = `<span data-i18n="featured.buyAmazon">${t('featured.buyAmazon')}</span>`;
+        }
+      }
     }
 
     // Raccolte section (Vol. 1 and Vol. 2) is ALWAYS visible

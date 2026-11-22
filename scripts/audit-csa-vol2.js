@@ -138,7 +138,7 @@ const checks = [
   { name: 'EN intro localized', check: sendBonusCode.includes('Thank you for choosing our story collection') },
   { name: 'EN Vol 2 intro localized with characters', check: sendBonusCode.includes('Nina, Benny, Rino, Leo') },
   { name: 'IT Vol 2 intro localized with characters', check: sendBonusCode.includes('Nina, Benny, Rino, Leo') },
-  { name: 'EN volume 2 asset mapping', check: sendBonusCode.includes('Bundle.Volume.2/EN/Front.Cover.png') && sendBonusCode.includes('Bonus-CSA-Volume2-Coloring-Pages.pdf') }
+  { name: 'EN volume 2 asset mapping', check: (sendBonusCode.includes('books/csa-vol2/en/cover.png') || sendBonusCode.includes('Bundle.Volume.2/EN/Front.Cover.png')) && sendBonusCode.includes('Bonus-CSA-Volume2-Coloring-Pages.pdf') }
 ];
 
 let bonusOk = true;

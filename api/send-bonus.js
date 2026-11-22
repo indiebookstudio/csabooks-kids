@@ -33,6 +33,14 @@ const CONFIG = {
 function getVolumeAssets(volNum, lang) {
   const normLang = (lang || 'it').toLowerCase();
   if (volNum === 2) {
+    if (normLang === 'fr') {
+      return {
+        pdfUrl: "https://csabookskids.com/assets/construction-site-adventures/Bundle.Volume.2/EN/Bonus/Bonus.CSA.Vol.2.pdf",
+        coverUrl: "https://csabookskids.com/books/csa-vol2/fr/cover.png",
+        attachmentName: "Bonus-CSA-Volume2-Coloriages.pdf",
+        volNum: 2
+      };
+    }
     const isEn = normLang === 'en' || normLang !== 'it';
     return {
       pdfUrl: isEn

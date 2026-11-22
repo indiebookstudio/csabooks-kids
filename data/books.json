@@ -611,6 +611,13 @@
             "au": "https://www.amazon.com.au/dp/B0HRYHGF5K",
             "ie": "https://www.amazon.ie/dp/B0HRYHGF5K"
           }
+        },
+        "fr": {
+          "languageName": "Français",
+          "title": "Les Aventures du Chantier — Recueil Vol. 2",
+          "available": false,
+          "comingSoon": true,
+          "amazon": {}
         }
       }
     },
