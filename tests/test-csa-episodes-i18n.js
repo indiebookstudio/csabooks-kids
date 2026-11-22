@@ -60,19 +60,23 @@ const episodesDataVol2 = eval('(' + matchVol2[1].replace(/;$/, '') + ')');
 const expectedVol2 = {
   1: {
     it: "Benny l'escavatore e le monete dell'antica Roma",
-    en: "Benny the Excavator and the Coins of Ancient Rome"
+    en: "Benny the Excavator and the Coins of Ancient Rome",
+    fr: "Benny l'excavateur et les pièces de l'antiquité romaine"
   },
   2: {
     it: "Nina la betoniera e il ponte dei coniglietti",
-    en: "Nina the Cement Truck and the Bunny Bridge"
+    en: "Nina the Cement Truck and the Bunny Bridge",
+    fr: "Nina la bétonnière et le pont des petits lapins"
   },
   3: {
     it: "Rino il rullo e i ladri del cantiere",
-    en: "Rino the Roller and the Construction Site Thieves"
+    en: "Rino the Roller and the Construction Site Thieves",
+    fr: "Rino le rouleau compresseur et les voleurs du chantier"
   },
   4: {
     it: "Leo la gru e il nido della cinciallegra",
-    en: "Leo the Crane and the Little Bird's Nest"
+    en: "Leo the Crane and the Little Bird's Nest",
+    fr: "Leo la grue et le nid de la mésange"
   }
 };
 
@@ -81,8 +85,10 @@ for (const [epNum, titles] of Object.entries(expectedVol2)) {
   assert(ep, `Volume 2 Episode ${epNum} must exist in EPISODES_DATA_VOL2`);
   assert.strictEqual(ep.it.title, titles.it, `Volume 2 Episode ${epNum} IT title mismatch`);
   assert.strictEqual(ep.en.title, titles.en, `Volume 2 Episode ${epNum} EN title mismatch`);
+  assert.strictEqual(ep.fr.title, titles.fr, `Volume 2 Episode ${epNum} FR title mismatch`);
   assert(ep.en.metaDesc.includes(titles.en), `Volume 2 Episode ${epNum} EN metaDesc should include title`);
-  console.log(`  ✓ Vol 2 Episodio ${epNum}: IT="${ep.it.title}" | EN="${ep.en.title}"`);
+  assert(ep.fr.metaDesc.includes(titles.fr), `Volume 2 Episode ${epNum} FR metaDesc should include title`);
+  console.log(`  ✓ Vol 2 Episodio ${epNum}: IT="${ep.it.title}" | EN="${ep.en.title}" | FR="${ep.fr.title}"`);
 }
 
 console.log('🎉 TUTTI I TEST CSA EPISODI I18N COMPLETATI CON SUCCESSO!');

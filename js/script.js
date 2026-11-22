@@ -6616,7 +6616,7 @@ function updateEpisodePage(lang) {
   const epNum = getActiveEpisodeNumber();
   const isIt = (lang === 'it');
   const isFr = (lang === 'fr');
-  const langFolder = (epVol === 1 && isFr) ? 'FR' : (isIt ? 'IT' : 'EN');
+  const langFolder = isFr ? 'FR' : (isIt ? 'IT' : 'EN');
   const padEp = String(epNum).padStart(2, '0');
   const bundleFolder = 'Bundle.Volume.' + epVol;
 

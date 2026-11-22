@@ -35,7 +35,7 @@ function getVolumeAssets(volNum, lang) {
   if (volNum === 2) {
     if (normLang === 'fr') {
       return {
-        pdfUrl: "https://csabookskids.com/assets/construction-site-adventures/Bundle.Volume.2/EN/Bonus/Bonus.CSA.Vol.2.pdf",
+        pdfUrl: "https://csabookskids.com/assets/construction-site-adventures/Bundle.Volume.2/FR/Bonus/Bonus.CSA.Vol.2.pdf",
         coverUrl: "https://csabookskids.com/books/csa-vol2/fr/cover.png",
         attachmentName: "Bonus-CSA-Volume2-Coloriages.pdf",
         volNum: 2

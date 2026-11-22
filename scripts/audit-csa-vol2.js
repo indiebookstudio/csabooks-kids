@@ -1,13 +1,39 @@
 const fs = require('fs');
 const path = require('path');
 
-console.log('=== CSA VOLUME 2 ENGLISH & MULTILINGUAL AUDIT ===\n');
+console.log('=== CSA VOLUME 2 MULTILINGUAL AUDIT (IT, EN, FR) ===\n');
 
 // 1. Verify Assets on Disk
 console.log('--- 1. Asset Files Verification ---');
 const expectedFiles = [
-  'assets/construction-site-adventures/Bundle.Volume.2/EN/Front.Cover.png',
-  'assets/construction-site-adventures/Bundle.Volume.2/EN/Back.Cover.png',
+  // Books canonical assets
+  'books/csa-vol2/it/cover.png',
+  'books/csa-vol2/it/back.png',
+  'books/csa-vol2/it/interiors/01.png',
+  'books/csa-vol2/it/interiors/10.png',
+  'books/csa-vol2/en/cover.png',
+  'books/csa-vol2/en/back.png',
+  'books/csa-vol2/en/interiors/01.png',
+  'books/csa-vol2/en/interiors/10.png',
+  'books/csa-vol2/fr/cover.png',
+  'books/csa-vol2/fr/back.png',
+  'books/csa-vol2/fr/interiors/01.png',
+  'books/csa-vol2/fr/interiors/10.png',
+  // IT Bonuses
+  'assets/construction-site-adventures/Bundle.Volume.2/IT/Bonus/Bonus.CSA.Vol.2.pdf',
+  'assets/construction-site-adventures/Bundle.Volume.2/IT/Bonus/01.Cover.png',
+  'assets/construction-site-adventures/Bundle.Volume.2/IT/Bonus/01.Audio.wav',
+  'assets/construction-site-adventures/Bundle.Volume.2/IT/Bonus/01.Video.mp4',
+  'assets/construction-site-adventures/Bundle.Volume.2/IT/Bonus/02.Cover.png',
+  'assets/construction-site-adventures/Bundle.Volume.2/IT/Bonus/02.Audio.wav',
+  'assets/construction-site-adventures/Bundle.Volume.2/IT/Bonus/02.Video.mp4',
+  'assets/construction-site-adventures/Bundle.Volume.2/IT/Bonus/03.Cover.png',
+  'assets/construction-site-adventures/Bundle.Volume.2/IT/Bonus/03.Audio.wav',
+  'assets/construction-site-adventures/Bundle.Volume.2/IT/Bonus/03.Video.mp4',
+  'assets/construction-site-adventures/Bundle.Volume.2/IT/Bonus/04.Cover.png',
+  'assets/construction-site-adventures/Bundle.Volume.2/IT/Bonus/04.Audio.wav',
+  'assets/construction-site-adventures/Bundle.Volume.2/IT/Bonus/04.Video.mp4',
+  // EN Bonuses
   'assets/construction-site-adventures/Bundle.Volume.2/EN/Bonus/Bonus.CSA.Vol.2.pdf',
   'assets/construction-site-adventures/Bundle.Volume.2/EN/Bonus/01.Cover.png',
   'assets/construction-site-adventures/Bundle.Volume.2/EN/Bonus/01.Audio.wav',
@@ -21,10 +47,20 @@ const expectedFiles = [
   'assets/construction-site-adventures/Bundle.Volume.2/EN/Bonus/04.Cover.png',
   'assets/construction-site-adventures/Bundle.Volume.2/EN/Bonus/04.Audio.wav',
   'assets/construction-site-adventures/Bundle.Volume.2/EN/Bonus/04.Video.mp4',
-  'books/csa-vol2/en/cover.png',
-  'books/csa-vol2/en/back.png',
-  'books/csa-vol2/en/interiors/01.png',
-  'books/csa-vol2/en/interiors/10.png'
+  // FR Bonuses
+  'assets/construction-site-adventures/Bundle.Volume.2/FR/Bonus/Bonus.CSA.Vol.2.pdf',
+  'assets/construction-site-adventures/Bundle.Volume.2/FR/Bonus/01.Cover.png',
+  'assets/construction-site-adventures/Bundle.Volume.2/FR/Bonus/01.Audio.wav',
+  'assets/construction-site-adventures/Bundle.Volume.2/FR/Bonus/01.Video.mp4',
+  'assets/construction-site-adventures/Bundle.Volume.2/FR/Bonus/02.Cover.png',
+  'assets/construction-site-adventures/Bundle.Volume.2/FR/Bonus/02.Audio.wav',
+  'assets/construction-site-adventures/Bundle.Volume.2/FR/Bonus/02.Video.mp4',
+  'assets/construction-site-adventures/Bundle.Volume.2/FR/Bonus/03.Cover.png',
+  'assets/construction-site-adventures/Bundle.Volume.2/FR/Bonus/03.Audio.wav',
+  'assets/construction-site-adventures/Bundle.Volume.2/FR/Bonus/03.Video.mp4',
+  'assets/construction-site-adventures/Bundle.Volume.2/FR/Bonus/04.Cover.png',
+  'assets/construction-site-adventures/Bundle.Volume.2/FR/Bonus/04.Audio.wav',
+  'assets/construction-site-adventures/Bundle.Volume.2/FR/Bonus/04.Video.mp4'
 ];
 
 let assetsOk = true;
@@ -138,7 +174,10 @@ const checks = [
   { name: 'EN intro localized', check: sendBonusCode.includes('Thank you for choosing our story collection') },
   { name: 'EN Vol 2 intro localized with characters', check: sendBonusCode.includes('Nina, Benny, Rino, Leo') },
   { name: 'IT Vol 2 intro localized with characters', check: sendBonusCode.includes('Nina, Benny, Rino, Leo') },
-  { name: 'EN volume 2 asset mapping', check: (sendBonusCode.includes('books/csa-vol2/en/cover.png') || sendBonusCode.includes('Bundle.Volume.2/EN/Front.Cover.png')) && sendBonusCode.includes('Bonus-CSA-Volume2-Coloring-Pages.pdf') }
+  { name: 'FR Vol 2 intro localized with characters', check: sendBonusCode.includes('Nina, Benny, Rino, Léo') },
+  { name: 'EN volume 2 asset mapping', check: sendBonusCode.includes('Bundle.Volume.2/EN/Bonus/Bonus.CSA.Vol.2.pdf') && sendBonusCode.includes('Bonus-CSA-Volume2-Coloring-Pages.pdf') },
+  { name: 'IT volume 2 asset mapping', check: sendBonusCode.includes('Bundle.Volume.2/IT/Bonus/Bonus.CSA.Vol.2.pdf') && sendBonusCode.includes('Bonus-CSA-Volume2-Disegni-da-Colorare.pdf') },
+  { name: 'FR volume 2 asset mapping', check: sendBonusCode.includes('Bundle.Volume.2/FR/Bonus/Bonus.CSA.Vol.2.pdf') && sendBonusCode.includes('Bonus-CSA-Volume2-Coloriages.pdf') }
 ];
 
 let bonusOk = true;
