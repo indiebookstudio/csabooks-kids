@@ -111,15 +111,19 @@ assert(enSlides[3].covers.length === 3, `EN Slide 4: prime 3 copertine ordinate 
 assert(enSlides[3].totalCount === 8, 'EN Slide 4: Conteggio totale dichiarato 8 episodi');
 assert(enSlides[3].body.includes('8'), 'EN Slide 4: Testo cita 8 storie');
 
-// FRANCESE: 2 slide
+// FRANCESE: 3 slide (01-raccolte, 02-einstein, 03-collana)
 const frSlides = config.getSlidesForLanguage('fr');
-assert(frSlides.length === 2, `Francese: 2 slide previste (trovate: ${frSlides.length})`);
-assert(frSlides[0].id === '02-einstein', 'FR Slide 1: 02-einstein');
-assert(frSlides[0].covers[0].src.includes('einstein-fr.png'), 'FR Slide 1: Copertina Einstein FR');
-assert(frSlides[1].id === '03-collana', 'FR Slide 2: 03-collana');
-assert(frSlides[1].covers.length === 3, 'FR Slide 2: esattamente 3 copertine francesi');
-assert(frSlides[1].totalCount === 3, 'FR Slide 2: Conteggio totale dichiarato 3 episodi');
-assert(frSlides[1].body.includes('3'), 'FR Slide 2: Testo cita 3 storie');
+assert(frSlides.length === 3, `Francese: 3 slide previste (trovate: ${frSlides.length})`);
+assert(frSlides[0].id === '01-raccolte', 'FR Slide 1: 01-raccolte');
+assert(frSlides[0].covers.length === 2, 'FR Slide 1: 2 copertine (Recueil Vol 1 e Vol 2 FR)');
+assert(frSlides[0].covers[0].src.includes('csa-volume-1-fr.png'), 'FR Slide 1: Copertina Recueil Vol 1 FR');
+assert(frSlides[0].covers[1].src.includes('csa-volume-2-fr.png'), 'FR Slide 1: Copertina Recueil Vol 2 FR');
+assert(frSlides[1].id === '02-einstein', 'FR Slide 2: 02-einstein');
+assert(frSlides[1].covers[0].src.includes('einstein-fr.png'), 'FR Slide 2: Copertina Einstein FR');
+assert(frSlides[2].id === '03-collana', 'FR Slide 3: 03-collana');
+assert(frSlides[2].covers.length === 3, 'FR Slide 3: esattamente 3 copertine francesi');
+assert(frSlides[2].totalCount === 3, 'FR Slide 3: Conteggio totale dichiarato 3 episodi');
+assert(frSlides[2].body.includes('3'), 'FR Slide 3: Testo cita 3 storie');
 
 // TEDESCO, SPAGNOLO, OLANDESE, POLACCO, SVEDESE, GIAPPONESE
 const nonEnLangs = ['de', 'es', 'nl', 'pl', 'se', 'jp'];

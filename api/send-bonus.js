@@ -40,18 +40,21 @@ function getVolumeAssets(volNum, lang) {
         attachmentName: "Bonus-CSA-Volume2-Coloriages.pdf",
         volNum: 2
       };
+    } else if (normLang === 'it') {
+      return {
+        pdfUrl: "https://csabookskids.com/assets/construction-site-adventures/Bundle.Volume.2/IT/Bonus/Bonus.CSA.Vol.2.pdf",
+        coverUrl: "https://csabookskids.com/books/csa-vol2/it/cover.png",
+        attachmentName: "Bonus-CSA-Volume2-Disegni-da-Colorare.pdf",
+        volNum: 2
+      };
+    } else {
+      return {
+        pdfUrl: "https://csabookskids.com/assets/construction-site-adventures/Bundle.Volume.2/EN/Bonus/Bonus.CSA.Vol.2.pdf",
+        coverUrl: "https://csabookskids.com/books/csa-vol2/en/cover.png",
+        attachmentName: "Bonus-CSA-Volume2-Coloring-Pages.pdf",
+        volNum: 2
+      };
     }
-    const isEn = normLang === 'en' || normLang !== 'it';
-    return {
-      pdfUrl: isEn
-        ? "https://csabookskids.com/assets/construction-site-adventures/Bundle.Volume.2/EN/Bonus/Bonus.CSA.Vol.2.pdf"
-        : "https://csabookskids.com/assets/construction-site-adventures/Bundle.Volume.2/IT/Bonus/Bonus.CSA.Vol.2.pdf",
-      coverUrl: isEn
-        ? "https://csabookskids.com/books/csa-vol2/en/cover.png"
-        : "https://csabookskids.com/books/csa-vol2/it/cover.png",
-      attachmentName: isEn ? "Bonus-CSA-Volume2-Coloring-Pages.pdf" : "Bonus-CSA-Volume2-Disegni-da-Colorare.pdf",
-      volNum: 2
-    };
   }
   // Volume 1
   if (normLang === 'fr') {

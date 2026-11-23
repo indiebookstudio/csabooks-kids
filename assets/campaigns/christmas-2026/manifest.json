@@ -102,6 +102,17 @@
     ],
     "fr": [
       {
+        "id": "01-raccolte",
+        "covers": [
+          "covers/csa-volume-1-fr.png",
+          "covers/csa-volume-2-fr.png"
+        ],
+        "backgrounds": {
+          "desktop": "backgrounds/01-raccolte-desktop.png",
+          "mobile": "backgrounds/01-raccolte-mobile.png"
+        }
+      },
+      {
         "id": "02-einstein",
         "covers": [
           "covers/einstein-fr.png"

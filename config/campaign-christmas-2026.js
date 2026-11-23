@@ -382,6 +382,38 @@
     ],
     "fr": [
       {
+        "id": "01-raccolte",
+        "type": "split",
+        "eyebrow": "Noël 2026",
+        "badge": "Les Aventures du Chantier",
+        "title": "Les recueils complets pour les petits constructeurs.",
+        "body": "Toutes les histoires réunies dans deux grands recueils cartonnés : Recueil Vol. 1 et Recueil Vol. 2.",
+        "backgrounds": {
+          "desktop": "assets/campaigns/christmas-2026/backgrounds/01-raccolte-desktop.png",
+          "mobile": "assets/campaigns/christmas-2026/backgrounds/01-raccolte-mobile.png"
+        },
+        "covers": [
+          {
+            "src": "assets/campaigns/christmas-2026/covers/csa-volume-1-fr.png",
+            "alt": "Recueil Vol. 1",
+            "label": "Recueil Vol. 1"
+          },
+          {
+            "src": "assets/campaigns/christmas-2026/covers/csa-volume-2-fr.png",
+            "alt": "Recueil Vol. 2",
+            "label": "Recueil Vol. 2"
+          }
+        ],
+        "actions": [
+          {
+            "type": "link",
+            "text": "Découvrir",
+            "href": "cantiere.html?lang=fr#raccolte",
+            "primary": true
+          }
+        ]
+      },
+      {
         "id": "02-einstein",
         "type": "single",
         "eyebrow": "Noël 2026",
