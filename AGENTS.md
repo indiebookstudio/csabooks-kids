@@ -41,6 +41,23 @@ Tutti gli agenti che operano su questo repository **DEVONO** seguire queste rego
 
 ---
 
+## 🚨 REGOLA FONDAMENTALE DI DEPLOY: Verifica Obbligatoria GitHub Actions prima di dire che è Online
+
+> **NON DIRE MAI CHE È ONLINE DOPO IL SOLO `git push`!**
+> Ogni volta che si effettua un push per mettere online modifiche, l'agente **DEVE** seguire la procedura descritta nella skill:
+> [github-actions-deploy-and-verify/SKILL.md](file:///c:/Users/Marco/Documents/GitHub/csabooks-kids/.agents/skills/github-actions-deploy-and-verify/SKILL.md)
+>
+> 1. Verificare che `.github/workflows/deploy.yml` mantenga la separazione a 2 job (`build` e `deploy`).
+> 2. Eseguire sempre `npm.cmd test` e `npm.cmd run build` prima di inviare il commit.
+> 3. Dopo `git push origin main`, avviare il monitoraggio attivo del workflow eseguendo:
+>    ```bash
+>    node scripts/poll_deploy.js <commit-sha>
+>    ```
+> 4. Attendere fino al completamento e verificare che lo status finale sia `conclusion: success`.
+> 5. Se il run fallisce, leggere le annotazioni di errore stampate dallo script, risolvere la causa del problema ed eseguire un nuovo push con nuovo monitoraggio.
+
+---
+
 ## Altre Regole Operative del Repository
 
 1. **Solo Copertina Flessibile (Paperback)**:

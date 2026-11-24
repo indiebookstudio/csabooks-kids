@@ -1,24 +1,133 @@
+/**
+ * scripts/poll_deploy.js
+ * 
+ * Monitora dinamicamente l'avanzamento del workflow di GitHub Actions per il repository.
+ * Uso:
+ *   node scripts/poll_deploy.js [commit-sha-o-run-id]
+ * Se non fornito, controlla automaticamente l'ultimo workflow run sul branch main.
+ */
+
 const https = require('https');
 
-function check() {
-  https.get('https://api.github.com/repos/indiebookstudio/csabooks-kids/actions/runs/44386608934', { headers: { 'User-Agent': 'Mozilla/5.0' } }, (res) => {
-    let d = '';
-    res.on('data', c => d += c);
-    res.on('end', () => {
-      try {
-        const json = JSON.parse(d);
-        console.log(`[${new Date().toISOString()}] Status: ${json.status} | Conclusion: ${json.conclusion}`);
-        if (json.status === 'completed') {
-          process.exit(json.conclusion === 'success' ? 0 : 1);
-        } else {
-          setTimeout(check, 10000);
-        }
-      } catch(e) {
-        console.error(e);
-        setTimeout(check, 10000);
+const REPO = 'indiebookstudio/csabooks-kids';
+const targetCommit = process.argv[2] || null;
+
+function requestJson(url) {
+  return new Promise((resolve, reject) => {
+    const opts = {
+      headers: {
+        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) Antigravity-Monitor'
       }
-    });
-  }).on('error', () => setTimeout(check, 10000));
+    };
+    https.get(url, opts, (res) => {
+      let data = '';
+      res.on('data', chunk => data += chunk);
+      res.on('end', () => {
+        try {
+          const json = JSON.parse(data);
+          resolve({ status: res.statusCode, data: json });
+        } catch (e) {
+          reject(e);
+        }
+      });
+    }).on('error', reject);
+  });
 }
 
-check();
+async function findTargetRun() {
+  const url = `https://api.github.com/repos/${REPO}/actions/runs?branch=main&per_page=5`;
+  const res = await requestJson(url);
+  if (!res.data.workflow_runs || res.data.workflow_runs.length === 0) {
+    return null;
+  }
+  if (targetCommit) {
+    const run = res.data.workflow_runs.find(r => r.head_sha.startsWith(targetCommit) || String(r.id) === targetCommit);
+    return run || null;
+  }
+  return res.data.workflow_runs[0];
+}
+
+async function printFailureDetails(runId) {
+  try {
+    const jobsUrl = `https://api.github.com/repos/${REPO}/actions/runs/${runId}/jobs`;
+    const res = await requestJson(jobsUrl);
+    if (!res.data.jobs) return;
+    
+    console.error('\n🔍 DETTAGLIO FALLIMENTO JOB:');
+    for (const job of res.data.jobs) {
+      console.error(`\nJob: ${job.name} (Status: ${job.status}, Conclusion: ${job.conclusion})`);
+      if (job.steps) {
+        job.steps.forEach(step => {
+          const icon = step.conclusion === 'success' ? '✅' : (step.conclusion === 'failure' ? '❌' : '⚪');
+          console.error(`  ${icon} Step ${step.number}: ${step.name} -> ${step.conclusion || step.status}`);
+        });
+      }
+      if (job.check_run_url) {
+        try {
+          const annRes = await requestJson(`${job.check_run_url}/annotations`);
+          if (Array.isArray(annRes.data) && annRes.data.length > 0) {
+            console.error('\n⚠️ ANNOTAZIONI DI ERRORE:');
+            annRes.data.forEach(ann => {
+              console.error(`  [${ann.annotation_level.toUpperCase()}] ${ann.message}`);
+            });
+          }
+        } catch (err) {}
+      }
+    }
+  } catch (e) {
+    console.error('Impossibile recuperare i dettagli del job:', e.message);
+  }
+}
+
+async function monitor() {
+  console.log(`📡 Connessione a GitHub Actions per ${REPO}...`);
+  let run = null;
+  let attempts = 0;
+
+  while (!run && attempts < 15) {
+    attempts++;
+    run = await findTargetRun();
+    if (!run) {
+      console.log(`In attesa che GitHub registri il run (tentativo ${attempts}/15)...`);
+      await new Promise(r => setTimeout(r, 4000));
+    }
+  }
+
+  if (!run) {
+    console.error('❌ Nessun workflow run individuato per il commit specificato.');
+    process.exit(1);
+  }
+
+  console.log(`🚀 Monitoraggio Run #${run.id}: "${run.name}"`);
+  console.log(`   Commit: ${run.head_sha.slice(0, 7)} — "${run.head_commit ? run.head_commit.message.split('\n')[0] : ''}"`);
+  console.log(`   URL: ${run.html_url}`);
+
+  const startTime = Date.now();
+  while (true) {
+    const runRes = await requestJson(`https://api.github.com/repos/${REPO}/actions/runs/${run.id}`);
+    const current = runRes.data;
+    const elapsedSec = Math.round((Date.now() - startTime) / 1000);
+    const timeStr = `${Math.floor(elapsedSec / 60)}m ${elapsedSec % 60}s`;
+
+    console.log(`[${new Date().toLocaleTimeString()}] (${timeStr}) Status: ${current.status} | Conclusion: ${current.conclusion || 'in corso...'}`);
+
+    if (current.status === 'completed') {
+      if (current.conclusion === 'success') {
+        console.log(`\n🎉 DEPLOY COMPLETATO CON SUCCESSO IN ${timeStr}!`);
+        console.log(`   Sito aggiornato e online su GitHub Pages / Vercel.`);
+        process.exit(0);
+      } else {
+        console.error(`\n❌ WORKFLOW FALLITO CON STATO: ${current.conclusion}`);
+        await printFailureDetails(run.id);
+        process.exit(1);
+      }
+    }
+
+    await new Promise(r => setTimeout(r, 12000));
+  }
+}
+
+monitor().catch(err => {
+  console.error('Errore durante il monitoraggio:', err);
+  process.exit(1);
+});
