@@ -177,3 +177,21 @@ In `data/books.json`, aggiungi o imposta `"featured": true` (oppure inserisci il
 ```
 
 La Homepage aggiornerà all'istante la vetrina dei libri in evidenza.
+
+---
+
+## 7. Checklist Obbligatoria delle 7 Aree (Per Nuovi Libri, Traduzioni e Aggiornamenti Copertine)
+
+> ⚠️ **Attenzione:** Sostituire o aggiungere un file in `books/<id>/<lang>/` è solo il primo passo! Per garantire la coerenza totale del sito, delle email e delle campagne promozionali, verificare sempre le seguenti **7 aree**:
+>
+> 1. **Asset Canonici (`books/`)**: `cover.png`, `back.png`, pagine `interiors/*.png`.
+> 2. **Banner di Inizio Pagina (Hero)**: se è attiva una campagna promozionale (es. Natale), aggiornare anche `assets/campaigns/<campaign>/covers/` per tutte le lingue supportate (`it`, `en`, `fr`), oltre ai file `config/campaign-*.js` e `manifest.json`. Verificare anche l'hero di `cantiere.html`.
+> 3. **Pagine Dedicate agli Episodi (`csa-vol*-ep*.html`)**: verificare sia il fallback statico HTML (`<img id="episode-book-cover-img">`) sia lo switch di lingua dinamico in `js/script.js`.
+> 4. **Pagine Bonus da Colorare (`csa-vol*-bonus-*.html`)**: verificare il fallback statico HTML e lo switch in `js/script.js`.
+> 5. **Funzione Invio Email Transazionali (`api/send-bonus.js`)**: verificare `getVolumeAssets(volNum, lang)` per assicurarsi che i link `coverUrl` e `pdfUrl` puntino alla lingua corretta, e che i testi `EMAIL_I18N` citino i personaggi giusti.
+> 6. **Catalogo Centrale & Build**: aggiornare `data/books.json` ed eseguire `npm run build` (`node scripts/generate-books-manifest.js` e `node scripts/compile-runtime.js`).
+> 7. **Test di Verifica**: eseguire `node scripts/verify-all-tests.js` e i test dedicati (`test-christmas-hero.js`, `test-csa-episodes-i18n.js`, `test-qr-routes.js`, ecc.) per avere la certezza matematica che non ci siano link o lingue disallineate.
+
+Per la procedura dettagliata passo dopo passo e la guida per l'AI, fare riferimento alla skill interna:
+[csabooks-catalog-and-asset-sync/SKILL.md](file:///c:/Users/Marco/Documents/GitHub/csabooks-kids/.agents/skills/csabooks-catalog-and-asset-sync/SKILL.md).
+

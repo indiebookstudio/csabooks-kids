@@ -408,7 +408,7 @@
           {
             "type": "link",
             "text": "Découvrir",
-            "href": "cantiere.html?lang=fr#raccolte",
+            "href": "cantiere.html?lang=fr#cantiere-raccolte",
             "primary": true
           }
         ]
