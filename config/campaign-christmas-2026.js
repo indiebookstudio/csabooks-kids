@@ -550,6 +550,33 @@
     ],
     "es": [
       {
+        "id": "01-raccolte",
+        "type": "raccolte",
+        "eyebrow": "Navidad 2026",
+        "badge": "Edición en español",
+        "title": "Un volumen. Una Navidad llena de aventuras.",
+        "body": "Regala la gran colección de Las Aventuras de la Obra: 4 cuentos ilustrados con Benny, Rudy, Leo y Bruno.",
+        "backgrounds": {
+          "desktop": "assets/campaigns/christmas-2026/backgrounds/01-raccolte-desktop.png",
+          "mobile": "assets/campaigns/christmas-2026/backgrounds/01-raccolte-mobile.png"
+        },
+        "covers": [
+          {
+            "src": "assets/campaigns/christmas-2026/covers/csa-volume-1-es.png",
+            "alt": "Las Aventuras de la Obra — Colección Vol. 1",
+            "label": "Vol. 1"
+          }
+        ],
+        "actions": [
+          {
+            "type": "link",
+            "text": "Descubrir",
+            "href": "cantiere.html?lang=es#cantiere-raccolte",
+            "primary": true
+          }
+        ]
+      },
+      {
         "id": "02-einstein",
         "type": "single",
         "eyebrow": "Navidad 2026",

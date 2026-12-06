@@ -196,6 +196,49 @@ async function runTests() {
     }
   }
 
+  console.log('\n--- 6c. Testing Spanish Volume 1 Brevo Payload Construction ---');
+  {
+    process.env.BREVO_API_KEY = 'test-brevo-api-key';
+    let interceptedBody = null;
+
+    const originalFetch = globalThis.fetch;
+    globalThis.fetch = async (url, options) => {
+      interceptedBody = JSON.parse(options.body);
+      return new Response(JSON.stringify({ messageId: '<test-msg-es1@brevo.com>' }), {
+        status: 201,
+        headers: { 'Content-Type': 'application/json' }
+      });
+    };
+
+    try {
+      const req = new Request('http://localhost/api/send-bonus', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          firstName: 'Carlos',
+          lastName: 'García',
+          email: 'carlos@ejemplo.es',
+          volume: 1,
+          lang: 'es'
+        })
+      });
+
+      const res = await handler(req);
+      assert(res.status === 200, 'Status should be 200 OK');
+      const data = await res.json();
+      assert(data.success === true, 'Response success should be true');
+
+      assert(interceptedBody.subject.includes('Las Aventuras de la Obra'), 'Subject must be in Spanish');
+      assert(interceptedBody.attachment[0].url === 'https://csabookskids.com/assets/construction-site-adventures/Bundle.Volume.1/ES/Bonus/Bonus.CSA.Vol.1.pdf', 'Attachment URL must point to Spanish PDF');
+      assert(interceptedBody.attachment[0].name === 'Bonus-CSA-Volume1-Dibujos-para-Colorear.pdf', 'Attachment name must be in Spanish');
+      assert(interceptedBody.htmlContent.includes('https://csabookskids.com/books/csa-vol1/es/cover.png'), 'HTML must use Spanish cover image');
+      assert(interceptedBody.htmlContent.includes('Carlos García'), 'HTML must contain recipient name');
+      assert(interceptedBody.htmlContent.includes('Rudy'), 'HTML must mention Rudy in Spanish intro');
+    } finally {
+      globalThis.fetch = originalFetch;
+    }
+  }
+
   console.log('\n--- 7. Testing Volume 2 Brevo Payload Construction ---');
   {
     process.env.BREVO_API_KEY = 'test-brevo-api-key';

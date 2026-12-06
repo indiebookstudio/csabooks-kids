@@ -1,7 +1,7 @@
 const fs = require('fs');
 const path = require('path');
 
-console.log('=== CSA VOLUME 1 MULTILINGUAL AUDIT (IT, EN, FR) ===\n');
+console.log('=== CSA VOLUME 1 MULTILINGUAL AUDIT (IT, EN, FR, ES) ===\n');
 
 // 1. Verify Assets on Disk
 console.log('--- 1. Asset Files Verification ---');
@@ -19,6 +19,10 @@ const expectedFiles = [
   'books/csa-vol1/fr/back.png',
   'books/csa-vol1/fr/interiors/01.png',
   'books/csa-vol1/fr/interiors/10.png',
+  'books/csa-vol1/es/cover.png',
+  'books/csa-vol1/es/back.png',
+  'books/csa-vol1/es/interiors/01.png',
+  'books/csa-vol1/es/interiors/10.png',
   // IT Bonuses
   'assets/construction-site-adventures/Bundle.Volume.1/IT/Bonus/Bonus.CSA.Vol.1.pdf',
   'assets/construction-site-adventures/Bundle.Volume.1/IT/Bonus/01.Cover.png',
@@ -60,7 +64,21 @@ const expectedFiles = [
   'assets/construction-site-adventures/Bundle.Volume.1/FR/Bonus/03.Video.mp4',
   'assets/construction-site-adventures/Bundle.Volume.1/FR/Bonus/04.Cover.png',
   'assets/construction-site-adventures/Bundle.Volume.1/FR/Bonus/04.Audio.wav',
-  'assets/construction-site-adventures/Bundle.Volume.1/FR/Bonus/04.Video.mp4'
+  'assets/construction-site-adventures/Bundle.Volume.1/FR/Bonus/04.Video.mp4',
+  // ES Bonuses
+  'assets/construction-site-adventures/Bundle.Volume.1/ES/Bonus/Bonus.CSA.Vol.1.pdf',
+  'assets/construction-site-adventures/Bundle.Volume.1/ES/Bonus/01.Cover.png',
+  'assets/construction-site-adventures/Bundle.Volume.1/ES/Bonus/01.Audio.wav',
+  'assets/construction-site-adventures/Bundle.Volume.1/ES/Bonus/01.Video.mp4',
+  'assets/construction-site-adventures/Bundle.Volume.1/ES/Bonus/02.Cover.png',
+  'assets/construction-site-adventures/Bundle.Volume.1/ES/Bonus/02.Audio.wav',
+  'assets/construction-site-adventures/Bundle.Volume.1/ES/Bonus/02.Video.mp4',
+  'assets/construction-site-adventures/Bundle.Volume.1/ES/Bonus/03.Cover.png',
+  'assets/construction-site-adventures/Bundle.Volume.1/ES/Bonus/03.Audio.wav',
+  'assets/construction-site-adventures/Bundle.Volume.1/ES/Bonus/03.Video.mp4',
+  'assets/construction-site-adventures/Bundle.Volume.1/ES/Bonus/04.Cover.png',
+  'assets/construction-site-adventures/Bundle.Volume.1/ES/Bonus/04.Audio.wav',
+  'assets/construction-site-adventures/Bundle.Volume.1/ES/Bonus/04.Video.mp4'
 ];
 
 let assetsOk = true;
@@ -196,7 +214,16 @@ const checks = [
   { name: 'FR headerTagline localized', check: sendBonusCode.includes("Histoires pour enfants, nées en famille") },
   { name: 'FR question localized', check: sendBonusCode.includes("Vous avez des questions ou souhaitez nous envoyer les dessins coloriés") },
   { name: 'FR default recipient name', check: sendBonusCode.includes('Petit Artiste') },
-  { name: 'FR volume asset mapping', check: sendBonusCode.includes('Bundle.Volume.1/FR/Bonus/Bonus.CSA.Vol.1.pdf') && sendBonusCode.includes('Bonus-CSA-Volume1-Coloriages.pdf') }
+  { name: 'FR volume asset mapping', check: sendBonusCode.includes('Bundle.Volume.1/FR/Bonus/Bonus.CSA.Vol.1.pdf') && sendBonusCode.includes('Bonus-CSA-Volume1-Coloriages.pdf') },
+  // ES
+  { name: 'ES subject localized', check: sendBonusCode.includes('Tus dibujos para colorear de Las Aventuras de la Obra') },
+  { name: 'ES intro localized with Rudy', check: sendBonusCode.includes('Benny, Rudy, Leo, Bruno y todos los simpáticos vehículos de la obra') },
+  { name: 'ES badge localized', check: sendBonusCode.includes('Archivo PDF adjunto a este correo (Listo para imprimir)') },
+  { name: 'ES ctaTitle localized', check: sendBonusCode.includes('¿Te encantan las aventuras de la obra?') },
+  { name: 'ES headerTagline localized', check: sendBonusCode.includes('Cuentos infantiles, nacidos en familia') },
+  { name: 'ES question localized', check: sendBonusCode.includes('¿Tienes preguntas o quieres enviarnos los dibujos coloreados') },
+  { name: 'ES default recipient name', check: sendBonusCode.includes('Pequeño Artista') },
+  { name: 'ES volume asset mapping', check: sendBonusCode.includes('Bundle.Volume.1/ES/Bonus/Bonus.CSA.Vol.1.pdf') && sendBonusCode.includes('Bonus-CSA-Volume1-Dibujos-para-Colorear.pdf') }
 ];
 
 let bonusOk = true;
@@ -210,3 +237,6 @@ checks.forEach(c => {
 });
 
 console.log('\n=== AUDIT COMPLETE ===');
+if (!assetsOk || !pagesOk || !bonusOk) {
+  process.exit(1);
+}

@@ -71,6 +71,13 @@ function getVolumeAssets(volNum, lang) {
       attachmentName: "Bonus-CSA-Volume1-Disegni-da-Colorare.pdf",
       volNum: 1
     };
+  } else if (normLang === 'es') {
+    return {
+      pdfUrl: "https://csabookskids.com/assets/construction-site-adventures/Bundle.Volume.1/ES/Bonus/Bonus.CSA.Vol.1.pdf",
+      coverUrl: "https://csabookskids.com/books/csa-vol1/es/cover.png",
+      attachmentName: "Bonus-CSA-Volume1-Dibujos-para-Colorear.pdf",
+      volNum: 1
+    };
   } else {
     return {
       pdfUrl: "https://csabookskids.com/assets/construction-site-adventures/Bundle.Volume.1/EN/Bonus/Bonus.CSA.Vol.1.pdf",
@@ -179,7 +186,7 @@ const EMAIL_I18N = {
     langHtml: "es",
     subject: "¡Tus dibujos para colorear de Las Aventuras de la Obra — Colección Vol. 1! 🎨🚜",
     greeting: (f, l) => `¡Hola ${f} ${l}!`.trim(),
-    intro: "¡Muchas gracias por elegir nuestra colección de historias <strong>Las Aventuras de la Obra — Colección Vol. 1</strong>!<br><strong>Adjunto a este correo</strong> encontrarás el archivo PDF oficial con los <strong>dibujos para colorear</strong> de Benny, Leo, Bruno y todos los simpáticos vehículos de la obra, listos para imprimir y colorear.",
+    intro: "¡Muchas gracias por elegir nuestra colección de historias <strong>Las Aventuras de la Obra — Colección Vol. 1</strong>!<br><strong>Adjunto a este correo</strong> encontrarás el archivo PDF oficial con los <strong>dibujos para colorear</strong> de Benny, Rudy, Leo, Bruno y todos los simpáticos vehículos de la obra, listos para imprimir y colorear.",
     badge: "📎 Archivo PDF adjunto a este correo (Listo para imprimir)",
     ctaTitle: "¿Te encantan las aventuras de la obra?",
     ctaDesc: "¡Descubre todos nuestros libros ilustrados e historias pensados para compartir momentos especiales en familia en nuestro sitio oficial!",

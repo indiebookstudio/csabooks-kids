@@ -1171,11 +1171,11 @@ const BONUS_I18N = {
     bonusCoverAlt: "Couverture officielle du recueil Volume 1 - Les Aventures du Chantier"
   },
   es: {
-    bonusMetaTitle: "Bonus para Colorear | Colección Vol. 1 - Las Aventuras de la Construcción",
-    bonusMetaDesc: "Recibe por correo electrónico el PDF bonus exclusivo con láminas para colorear de Las Aventuras de la Construcción Volumen 1.",
+    bonusMetaTitle: "Bonus para Colorear | Colección Vol. 1 - Las Aventuras de la Obra",
+    bonusMetaDesc: "Recibe por correo electrónico el PDF bonus exclusivo con láminas para colorear de Las Aventuras de la Obra Volumen 1.",
     bonusBadgeText: "Regalo especial para los lectores",
-    bonusTitle: 'Las Aventuras de la Construcción — <span class="highlight">Colección Vol. 1</span>',
-    bonusLead: "¡Gracias por elegir nuestra colección de cuentos! Como prometimos en el libro, aquí tienes tu regalo especial: los dibujos oficiales para imprimir y colorear con todos los vehículos de la obra.",
+    bonusTitle: 'Las Aventuras de la Obra — <span class="highlight">Colección Vol. 1</span>',
+    bonusLead: "¡Gracias por elegir nuestra colección de cuentos! Como prometimos en el libro, aquí tienes tu regalo especial: los dibujos oficiales para imprimir y colorear con todos los simpáticos vehículos de la obra.",
     bonusFormBadge: "📩 Recibe el regalo por email",
     bonusFormTitle: "Completa para recibir de inmediato el PDF para colorear",
     bonusFormDesc: "Introduce tu nombre y correo electrónico: te enviaremos de inmediato el archivo PDF en alta resolución adjunto, listo para imprimir.",
@@ -1201,10 +1201,10 @@ const BONUS_I18N = {
     bonusFeat1Title: "Imprime en casa",
     bonusFeat1Desc: "Imprime tantas copias como desees para disfrutar coloreando con lápices, ceras o rotuladores.",
     bonusFeat2Title: "Todos los personajes",
-    bonusFeat2Desc: "Benny la excavadora, Leo la grúa, Bruno el camión y sus amigos te esperan para cobrar vida con tus colores.",
+    bonusFeat2Desc: "Benny la excavadora, Rudy el bulldozer, Leo la grúa, Bruno el camión y todos sus amigos te esperan para cobrar vida con tus colores.",
     bonusFeat3Title: "Diversión sin pantallas",
     bonusFeat3Desc: "Una actividad creativa y relajante para compartir en familia tras la lectura del cuento.",
-    bonusCoverAlt: "Portada oficial del libro Colección Volumen 1 - Las Aventuras de la Construcción"
+    bonusCoverAlt: "Portada oficial del libro Colección Volumen 1 - Las Aventuras de la Obra"
   },
   nl: {
     bonusMetaTitle: "Kleurplaten Bonus | Verhalenbundel Vol. 1 - Bouwplaatsavonturen",
@@ -2687,15 +2687,17 @@ document.addEventListener('DOMContentLoaded', () => {
   const explicitUrlLang = (urlParams.get('lang') || '').toLowerCase();
   const savedBookLang = localStorage.getItem('csabooks_book_lang');
 
-  if (explicitUrlLang && (explicitUrlLang === 'fr' || explicitUrlLang === 'it' || explicitUrlLang === 'en')) {
+  if (explicitUrlLang && (explicitUrlLang === 'fr' || explicitUrlLang === 'it' || explicitUrlLang === 'en' || explicitUrlLang === 'es')) {
     currentBookLanguage = explicitUrlLang;
   } else if (currentLanguage === 'fr') {
     currentBookLanguage = 'fr';
+  } else if (currentLanguage === 'es') {
+    currentBookLanguage = 'es';
   } else if (currentLanguage === 'it') {
     currentBookLanguage = 'it';
   } else if (currentLanguage === 'en') {
     currentBookLanguage = 'en';
-  } else if (savedBookLang && (savedBookLang === 'it' || savedBookLang === 'en' || savedBookLang === 'fr')) {
+  } else if (savedBookLang && (savedBookLang === 'it' || savedBookLang === 'en' || savedBookLang === 'fr' || savedBookLang === 'es')) {
     currentBookLanguage = savedBookLang;
   } else {
     currentBookLanguage = 'it';
@@ -3054,10 +3056,13 @@ window.setLanguage = function(langCode) {
     localStorage.setItem('csabooks_lang', langCode);
   } catch (e) {}
 
-  // Sincronizza automaticamente la lingua dei libri con la lingua selezionata (it, fr, o en/altre)
+  // Sincronizza automaticamente la lingua dei libri con la lingua selezionata (it, fr, es, o en/altre)
   if (langCode === 'fr') {
     currentBookLanguage = 'fr';
     try { localStorage.setItem('csabooks_book_lang', 'fr'); } catch (e) {}
+  } else if (langCode === 'es') {
+    currentBookLanguage = 'es';
+    try { localStorage.setItem('csabooks_book_lang', 'es'); } catch (e) {}
   } else if (langCode === 'it') {
     currentBookLanguage = 'it';
     try { localStorage.setItem('csabooks_book_lang', 'it'); } catch (e) {}
@@ -3565,6 +3570,8 @@ function applyLanguage(lang) {
           bonusCoverImg.src = 'books/csa-vol1/it/cover.png';
         } else if (lang === 'fr') {
           bonusCoverImg.src = 'books/csa-vol1/fr/cover.png';
+        } else if (lang === 'es') {
+          bonusCoverImg.src = 'books/csa-vol1/es/cover.png';
         } else {
           bonusCoverImg.src = 'books/csa-vol1/en/cover.png';
         }
@@ -3598,6 +3605,9 @@ function applyLanguage(lang) {
     } else if (lang === 'fr') {
       cantiereHeroImg1.src = 'books/csa-vol1/fr/cover.png';
       cantiereHeroImg1.alt = 'Recueil Volume 1 - Les Aventures du Chantier';
+    } else if (lang === 'es') {
+      cantiereHeroImg1.src = 'books/csa-vol1/es/cover.png';
+      cantiereHeroImg1.alt = 'Colección Volumen 1 - Las Aventuras de la Obra';
     } else {
       cantiereHeroImg1.src = 'books/csa-vol1/en/cover.png';
       cantiereHeroImg1.alt = 'Collection Volume 1 - Construction Site Adventures';
@@ -3612,6 +3622,9 @@ function applyLanguage(lang) {
     } else if (lang === 'fr') {
       cantiereVol1Img.src = 'books/csa-vol1/fr/cover.png';
       cantiereVol1Img.alt = 'Recueil Vol. 1 - Les Aventures du Chantier';
+    } else if (lang === 'es') {
+      cantiereVol1Img.src = 'books/csa-vol1/es/cover.png';
+      cantiereVol1Img.alt = 'Colección Vol. 1 - Las Aventuras de la Obra';
     } else {
       cantiereVol1Img.src = 'books/csa-vol1/en/cover.png';
       cantiereVol1Img.alt = 'Collection Vol. 1 - Construction Site Adventures';
@@ -3619,11 +3632,11 @@ function applyLanguage(lang) {
   }
   const cantiereVol1Langs = document.getElementById('csa-cantiere-vol1-langs');
   if (cantiereVol1Langs) {
-    cantiereVol1Langs.textContent = (lang === 'it') ? 'IT • EN • FR' : ((lang === 'fr') ? 'FR • EN • IT' : 'EN • FR • IT');
+    cantiereVol1Langs.textContent = (lang === 'it') ? 'IT • EN • FR • ES' : ((lang === 'fr') ? 'FR • EN • IT • ES' : ((lang === 'es') ? 'ES • IT • EN • FR' : 'EN • FR • IT • ES'));
   }
   const cantiereVol1Buy = document.getElementById('csa-cantiere-vol1-buy');
   if (cantiereVol1Buy) {
-    cantiereVol1Buy.href = (lang === 'it') ? 'https://www.amazon.it/dp/B0HN4QMLV1' : ((lang === 'fr') ? 'https://www.amazon.fr/dp/B0HSC66326' : 'https://www.amazon.com/dp/B0HR9DZ64D');
+    cantiereVol1Buy.href = (lang === 'it') ? 'https://www.amazon.it/dp/B0HN4QMLV1' : ((lang === 'fr') ? 'https://www.amazon.fr/dp/B0HSC66326' : ((lang === 'es') ? 'https://www.amazon.es/dp/B0HTRF1HLG' : 'https://www.amazon.com/dp/B0HR9DZ64D'));
   }
 
   const cantiereHeroImg2 = document.getElementById('csa-cantiere-hero-img2');
@@ -6325,8 +6338,8 @@ const EPISODES_DATA = {
       metaDesc: "Hören Sie das Audio oder sehen Sie sich das Video der Geschichte Planierraupe Rudy und der verschwundene Strand für Leser von CSA Books 4 Kids an."
     },
     es: {
-      title: "Rudy la excavadora y la playa que desaparecía",
-      metaDesc: "Escucha el audio o mira el video del cuento Rudy la excavadora y la playa que desaparecía para los lectores de CSA Books 4 Kids."
+      title: "Rudy el bulldozer y la playa que desaparecía",
+      metaDesc: "Escucha el audio o mira el video del cuento Rudy el bulldozer y la playa que desaparecía para los lectores de CSA Books 4 Kids."
     },
     nl: {
       title: "Rudy de bulldozer en het verdwijnende strand",
@@ -6609,6 +6622,30 @@ function getActiveEpisodeNumber() {
   return 1;
 }
 
+function getEpisodeStatusText(key) {
+  const lang = (typeof currentLanguage === 'string' && currentLanguage)
+    ? currentLanguage.toLowerCase()
+    : (document.documentElement.lang || 'it').toLowerCase();
+  const strings = (typeof I18N !== 'undefined' && I18N[lang]) ? I18N[lang] : {};
+  const isIt = (lang === 'it');
+  const isFr = (lang === 'fr');
+  const isEs = (lang === 'es');
+  const defaults = {
+    audio: strings.episodeStatusAudio || 'Audio',
+    video: strings.episodeStatusVideo || (isFr ? 'Vidéo' : (isEs ? 'Vídeo' : 'Video')),
+    audioPlaying: strings.episodeStatusAudioPlaying || (isFr ? 'Lecture audio en cours...' : (isEs ? 'Reproduciendo audio...' : (isIt ? 'Riproduzione audio in corso...' : 'Playing audio...'))),
+    videoPlaying: strings.episodeStatusVideoPlaying || (isFr ? 'Lecture de la vidéo en cours...' : (isEs ? 'Reproduciendo vídeo...' : (isIt ? 'Riproduzione video in corso...' : 'Video playback in progress...'))),
+    audioPaused: strings.episodeStatusAudioPaused || (isFr ? 'Audio en pause' : (isEs ? 'Audio en pausa' : (isIt ? 'Audio in pausa' : 'Audio paused'))),
+    videoPaused: strings.episodeStatusVideoPaused || (isFr ? 'Vidéo en pause' : (isEs ? 'Vídeo en pausa' : (isIt ? 'Video in pausa' : 'Video paused'))),
+    audioEnded: strings.episodeStatusAudioEnded || (isFr ? 'Écoute terminée' : (isEs ? 'Audio finalizado' : (isIt ? 'Ascolto completato' : 'Audio finished'))),
+    videoEnded: strings.episodeStatusVideoEnded || (isFr ? 'Visionnage terminé' : (isEs ? 'Vídeo finalizado' : (isIt ? 'Visione completata' : 'Video finished')))
+  };
+  return defaults[key] || '';
+}
+if (typeof window !== 'undefined') {
+  window.getEpisodeStatusText = getEpisodeStatusText;
+}
+
 function updateEpisodePage(lang) {
   lang = (lang || 'it').toLowerCase();
   const epVol = getActiveEpisodeVolume();
@@ -6616,7 +6653,8 @@ function updateEpisodePage(lang) {
   const epNum = getActiveEpisodeNumber();
   const isIt = (lang === 'it');
   const isFr = (lang === 'fr');
-  const langFolder = isFr ? 'FR' : (isIt ? 'IT' : 'EN');
+  const isEs = (lang === 'es');
+  const langFolder = isFr ? 'FR' : (isIt ? 'IT' : ((isEs && epVol === 1) ? 'ES' : 'EN'));
   const padEp = String(epNum).padStart(2, '0');
   const bundleFolder = 'Bundle.Volume.' + epVol;
 
@@ -6631,26 +6669,30 @@ function updateEpisodePage(lang) {
   const bookCoverImg = document.getElementById('episode-book-cover-img');
   if (bookCoverImg) {
     if (epVol === 1) {
-      bookCoverImg.src = isIt 
-        ? 'books/csa-vol1/it/cover.png' 
-        : (isFr ? 'books/csa-vol1/fr/cover.png' : 'books/csa-vol1/en/cover.png');
+      bookCoverImg.src = isIt
+        ? 'books/csa-vol1/it/cover.png'
+        : (isFr ? 'books/csa-vol1/fr/cover.png' : (isEs ? 'books/csa-vol1/es/cover.png' : 'books/csa-vol1/en/cover.png'));
     } else {
-      bookCoverImg.src = isIt 
-        ? 'books/csa-vol2/it/cover.png' 
+      bookCoverImg.src = isIt
+        ? 'books/csa-vol2/it/cover.png'
         : (isFr ? 'books/csa-vol2/fr/cover.png' : 'books/csa-vol2/en/cover.png');
     }
-    bookCoverImg.alt = isIt 
+    bookCoverImg.alt = isIt
       ? ('Copertina del libro Raccolta Volume ' + epVol + ' - Le Avventure del Cantiere')
-      : (isFr ? ('Couverture du livre Recueil Volume ' + epVol + ' - Les Aventures du Chantier') : ('Book cover of Collection Volume ' + epVol + ' - Construction Site Adventures'));
+      : (isFr
+        ? ('Couverture du livre Recueil Volume ' + epVol + ' - Les Aventures du Chantier')
+        : (isEs
+          ? ('Portada del libro Colección Volumen ' + epVol + ' - ' + (epVol === 1 ? 'Las Aventuras de la Obra' : 'Las Aventuras de la Construcción'))
+          : ('Book cover of Collection Volume ' + epVol + ' - Construction Site Adventures')));
   }
 
   // 2. Copertina Episodio / Storia
   const storyCoverImg = document.getElementById('episode-story-cover-img');
   if (storyCoverImg) {
     storyCoverImg.src = 'assets/construction-site-adventures/' + bundleFolder + '/' + langFolder + '/Bonus/' + padEp + '.Cover.png';
-    storyCoverImg.alt = isIt 
+    storyCoverImg.alt = isIt
       ? ('Copertina della storia: ' + storyTitle)
-      : (isFr ? ('Couverture de l\'histoire : ' + storyTitle) : ('Cover of the story: ' + storyTitle));
+      : (isFr ? ('Couverture de l\'histoire : ' + storyTitle) : (isEs ? ('Portada del cuento: ' + storyTitle) : ('Cover of the story: ' + storyTitle)));
   }
 
   // 3. Audio & Video Player Media Source
@@ -6683,31 +6725,31 @@ function updateEpisodePage(lang) {
   }
 
   // 4. Testi Testata e Contenuto
-  setText('episode-book-tag', strings.episodeBookTag || (isIt ? 'Libro Raccolta' : (isFr ? 'Livre Recueil' : 'Story Collection')));
-  setText('episode-story-tag', (strings.episodeStoryTag || (isIt ? 'Storia' : (isFr ? 'Histoire' : 'Story'))) + ' ' + epNum);
+  setText('episode-book-tag', strings.episodeBookTag || (isIt ? 'Libro Raccolta' : (isFr ? 'Livre Recueil' : (isEs ? 'Libro Colección' : 'Story Collection'))));
+  setText('episode-story-tag', (strings.episodeStoryTag || (isIt ? 'Storia' : (isFr ? 'Histoire' : (isEs ? 'Cuento' : 'Story')))) + ' ' + epNum);
   
-  const badgeTemplate = isIt 
+  const badgeTemplate = isIt
     ? ('Raccolta Vol. ' + epVol + ' • Storia {n} di 4')
-    : (isFr ? ('Recueil Vol. ' + epVol + ' • Histoire {n} sur 4') : ('Collection Vol. ' + epVol + ' • Story {n} of 4'));
+    : (isFr ? ('Recueil Vol. ' + epVol + ' • Histoire {n} sur 4') : (isEs ? ('Colección Vol. ' + epVol + ' • Cuento {n} de 4') : ('Collection Vol. ' + epVol + ' • Story {n} of 4')));
   setText('episode-badge-text', badgeTemplate.replace('{n}', epNum));
 
   if (langEp && langEp.title) {
     setText('episode-title', langEp.title);
   }
-  setText('episode-lead', strings.episodeLead || (isIt ? 'Ascolta la storia narrata o guarda il video illustrato.' : (isFr ? 'Écoutez l\'histoire racontée ou regardez la vidéo illustrée.' : 'Listen to the narrated story or watch the illustrated video.')));
+  setText('episode-lead', strings.episodeLead || (isIt ? 'Ascolta la storia narrata o guarda il video illustrato.' : (isFr ? 'Écoutez l\'histoire racontée ou regardez la vidéo illustrée.' : (isEs ? 'Escucha el cuento narrado o mira el vídeo ilustrado.' : 'Listen to the narrated story or watch the illustrated video.'))));
 
   // 5. Bottoni Scelta Media
   const btnAudioTitle = document.querySelector('#btn-play-audio .btn-media-title');
   if (btnAudioTitle) {
-    btnAudioTitle.textContent = strings.episodeBtnAudio || (isIt ? "Ascolta l'Audio" : (isFr ? "Écouter l'Audio" : 'Listen to Audio'));
+    btnAudioTitle.textContent = strings.episodeBtnAudio || (isIt ? "Ascolta l'Audio" : (isFr ? "Écouter l'Audio" : (isEs ? 'Escuchar el Audio' : 'Listen to Audio')));
   }
   const btnVideoTitle = document.querySelector('#btn-play-video .btn-media-title');
   if (btnVideoTitle) {
-    btnVideoTitle.textContent = strings.episodeBtnVideo || (isIt ? 'Guarda il Video' : (isFr ? 'Regarder la Vidéo' : 'Watch Video'));
+    btnVideoTitle.textContent = strings.episodeBtnVideo || (isIt ? 'Guarda il Video' : (isFr ? 'Regarder la Vidéo' : (isEs ? 'Ver el Vídeo' : 'Watch Video')));
   }
 
   // 6. Consiglio di lettura / Box note
-  setText('episode-note-text', strings.episodeNoteText || (isIt ? 'Sfoglia il libro insieme al tuo bambino durante l\'ascolto o la visione!' : (isFr ? 'Feuilletez le livre avec votre enfant pendant l\'écoute ou le visionnage !' : 'Flip through the book together with your child while listening or watching!')));
+  setText('episode-note-text', strings.episodeNoteText || (isIt ? 'Sfoglia il libro insieme al tuo bambino durante l\'ascolto o la visione!' : (isFr ? 'Feuilletez le livre avec votre enfant pendant l\'écoute ou le visionnage !' : (isEs ? '¡Hojea el libro junto a tu peque mientras escucháis o veis la historia!' : 'Flip through the book together with your child while listening or watching!'))));
 
   // 7. Status Badge
   const statusEl = document.getElementById('player-status-text');
@@ -6716,23 +6758,23 @@ function updateEpisodePage(lang) {
     const isVideoMode = videoBox && videoBox.style.display !== 'none';
     if (isVideoMode) {
       if (videoEl && !videoEl.paused && !videoEl.ended) {
-        statusEl.textContent = strings.episodeStatusVideoPlaying || (isFr ? 'Lecture de la vidéo en cours...' : (isIt ? 'Riproduzione video in corso...' : 'Video playback in progress...'));
+        statusEl.textContent = getEpisodeStatusText('videoPlaying');
       } else if (videoEl && videoEl.paused && videoEl.currentTime > 0) {
-        statusEl.textContent = strings.episodeStatusVideoPaused || (isFr ? 'Vidéo en pause' : (isIt ? 'Video in pausa' : 'Video paused'));
+        statusEl.textContent = getEpisodeStatusText('videoPaused');
       } else if (videoEl && videoEl.ended) {
-        statusEl.textContent = strings.episodeStatusVideoEnded || (isFr ? 'Visionnage terminé' : (isIt ? 'Visione completata' : 'Video finished'));
+        statusEl.textContent = getEpisodeStatusText('videoEnded');
       } else {
-        statusEl.textContent = strings.episodeStatusVideo || (isFr ? 'Vidéo' : (isIt ? 'Video' : 'Video'));
+        statusEl.textContent = getEpisodeStatusText('video');
       }
     } else {
       if (audioEl && !audioEl.paused && !audioEl.ended) {
-        statusEl.textContent = strings.episodeStatusAudioPlaying || (isFr ? 'Lecture audio en cours...' : (isIt ? 'Riproduzione audio in corso...' : 'Playing audio...'));
+        statusEl.textContent = getEpisodeStatusText('audioPlaying');
       } else if (audioEl && audioEl.paused && audioEl.currentTime > 0) {
-        statusEl.textContent = strings.episodeStatusAudioPaused || (isFr ? 'Audio en pause' : (isIt ? 'Audio in pause' : 'Audio paused'));
+        statusEl.textContent = getEpisodeStatusText('audioPaused');
       } else if (audioEl && audioEl.ended) {
-        statusEl.textContent = strings.episodeStatusAudioEnded || (isFr ? 'Écoute terminée' : (isIt ? 'Ascolto completato' : 'Audio finished'));
+        statusEl.textContent = getEpisodeStatusText('audioEnded');
       } else {
-        statusEl.textContent = strings.episodeStatusAudio || (isFr ? 'Audio' : (isIt ? 'Audio' : 'Audio'));
+        statusEl.textContent = getEpisodeStatusText('audio');
       }
     }
   }

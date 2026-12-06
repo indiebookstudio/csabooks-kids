@@ -100,6 +100,12 @@ assert(manifestData.einstein && manifestData.einstein.fr && manifestData.einstei
 assert(manifestData.einstein && manifestData.einstein.es && manifestData.einstein.es.interiors.length === 21, `Einstein ES ha 21 pagine interne (${manifestData.einstein?.es?.interiors?.length})`);
 assert(isBookAvailableInLang(booksData.books.find(b => b.id === 'einstein'), 'es') === true, "Einstein DISPONIBILE in ES");
 
+console.log('\n--- 3c. Verifica Edizione Spagnola CSA Vol 1 ---');
+const vol1 = booksData.books.find(b => b.id === 'csa-vol1');
+assert(isBookAvailableInLang(vol1, 'es') === true, "Raccolta Vol 1 DISPONIBILE in ES");
+assert(getBookCover('csa-vol1', 'es').includes('books/csa-vol1/es/cover.png'), "In ES la copertina di Raccolta Vol 1 punta a books/csa-vol1/es/cover.png");
+assert(manifestData['csa-vol1'] && manifestData['csa-vol1'].es && manifestData['csa-vol1'].es.interiors.length === 10, `CSA Vol 1 ES ha 10 pagine interne (${manifestData['csa-vol1']?.es?.interiors?.length})`);
+
 
 console.log('\n--- 4. Verifica Disponibilità NL, PL, SE, JP (Trattati come EN) ---');
 ['nl', 'pl', 'se', 'jp'].forEach(lang => {

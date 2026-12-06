@@ -125,8 +125,17 @@ assert(frSlides[2].covers.length === 3, 'FR Slide 3: esattamente 3 copertine fra
 assert(frSlides[2].totalCount === 3, 'FR Slide 3: Conteggio totale dichiarato 3 episodi');
 assert(frSlides[2].body.includes('3'), 'FR Slide 3: Testo cita 3 storie');
 
-// TEDESCO, SPAGNOLO, OLANDESE, POLACCO, SVEDESE, GIAPPONESE
-const nonEnLangs = ['de', 'es', 'nl', 'pl', 'se', 'jp'];
+// SPAGNOLO: 3 slide (01-raccolte, 02-einstein, 03-collana)
+const esSlides = config.getSlidesForLanguage('es');
+assert(esSlides.length === 3, `Spagnolo: 3 slide previste (trovate: ${esSlides.length})`);
+assert(esSlides[0].id === '01-raccolte', 'ES Slide 1: 01-raccolte');
+assert(esSlides[0].covers.length === 1 && esSlides[0].covers[0].src.includes('csa-volume-1-es.png'), 'ES Slide 1: Copertina Colección Vol. 1 ES');
+assert(esSlides[0].actions.length === 1 && esSlides[0].actions[0].text === 'Descubrir', 'ES Slide 1: Pulsante "Descubrir" presente');
+assert(esSlides[1].id === '02-einstein', 'ES Slide 2: 02-einstein');
+assert(esSlides[2].id === '03-collana', 'ES Slide 3: 03-collana');
+
+// TEDESCO, OLANDESE, POLACCO, SVEDESE, GIAPPONESE
+const nonEnLangs = ['de', 'nl', 'pl', 'se', 'jp'];
 nonEnLangs.forEach(lang => {
   const slides = config.getSlidesForLanguage(lang);
   assert(slides.length === 2, `[${lang.toUpperCase()}] Esattamente 2 slide`);

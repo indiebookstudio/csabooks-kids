@@ -134,6 +134,18 @@
           "mobile": "backgrounds/03-collana-mobile.png"
         }
       }
+    ],
+    "es": [
+      {
+        "id": "01-raccolte",
+        "covers": [
+          "covers/csa-volume-1-es.png"
+        ],
+        "backgrounds": {
+          "desktop": "backgrounds/01-raccolte-desktop.png",
+          "mobile": "backgrounds/01-raccolte-mobile.png"
+        }
+      }
     ]
   },
   "sources": {

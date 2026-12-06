@@ -346,7 +346,7 @@
         "en": "Construction Site Adventures — Collection Vol. 1",
         "de": "Baustellen-Abenteuer — Sammelband 1",
         "fr": "Les Aventures du Chantier — Recueil Vol. 1",
-        "es": "Las Aventuras de la Construcción — Colección Vol. 1",
+        "es": "Las Aventuras de la Obra — Colección Vol. 1",
         "nl": "Bouwplaats Avonturen — Verzameling Deel 1",
         "pl": "Przygody na Placu Budowy — Zbiór Tom 1",
         "se": "Byggarbetsplatsens Äventyr — Samling Vol. 1",
@@ -357,7 +357,7 @@
         "en": "Collection of 4 stories | Illustrated adventures with excavators, bulldozers, cranes and trucks for children ages 2 to 5",
         "fr": "Recueil de 4 histoires | Aventures illustrées avec pelleteuses, bulldozers, grues et camions pour enfants de 2 à 5 ans",
         "de": "Sammlung von 4 Geschichten | Illustrierte Abenteuer mit Baggern, Planierraupen, Kränen und Lastern für Kinder von 2 bis 5 Jahren",
-        "es": "Colección de 4 historias | Aventuras ilustradas con excavadoras, excavadoras, grúas y camiones para niños de 2 a 5 años",
+        "es": "Colección de 4 cuentos | Aventuras ilustradas con excavadoras, bulldozers, grúas y camiones para niños de 2 a 5 años",
         "nl": "Verzameling van 4 verhalen | Geïllustreerde avonturen met graafmachines, bulldozers, kranen en vrachtwagens voor kinderen van 2 tot 5 jaar",
         "pl": "Zbiór 4 opowieści | Ilustrowane przygody z koparkami, spychaczami, dźwigami i ciężarówkami dla dzieci w wieku 2-5 lat",
         "se": "Samling med 4 berättelser | Illustrerade äventyr med grävmaskiner, schaktmaskiner, kranar och lastbilar för barn 2-5 år",
@@ -373,7 +373,7 @@
         "it": "Un unico grande volume che riunisce le prime quattro amatissime avventure del cantiere. Grandi illustrazioni a tutta pagina, testi in rima e personaggi indimenticabili: Benny, Rudy, Leo e Bruno. Include QR code con audiolibri, video read-aloud e disegni da colorare in regalo.",
         "en": "Four beloved construction adventures gathered in one large treasury. Full-page vibrant illustrations and unforgettable vehicles.",
         "fr": "Quatre aventures incontournables réunies dans un grand recueil cartonné illustré pour les petits passionnés de chantiers.",
-        "es": "Cuatro historias llenas de emoción y vehículos en un solo volumen de gran formato.",
+        "es": "Un gran volumen que reúne las cuatro primeras aventuras de la obra: Benny, Rudy, Leo y Bruno. Grandes ilustraciones a toda página, textos rimados y códigos QR con audiolibros, vídeos narrados y dibujos para colorear de regalo.",
         "de": "Vier beliebte Baustellen-Geschichten in einem prachtvollen Sammelband für Kleinkinder.",
         "nl": "Vier geliefde bouwplaatsverhalen in één prachtig verzamelboek.",
         "pl": "Cztery uwielbiane opowieści z placu budowy w jednym dużym tomie.",
@@ -400,9 +400,10 @@
           "Grand format idéal pour la lecture partagée"
         ],
         "es": [
-          "4 historias completas en un solo tomo",
-          "Valores de amistad, cooperación y cuidado de la naturaleza",
-          "Códigos QR para descargar actividades"
+          "4 cuentos completos en un solo volumen de gran formato",
+          "Valores positivos: amistad, trabajo en equipo y cuidado de la naturaleza",
+          "Códigos QR impresos para escuchar audiolibros, ver vídeos narrados y descargar dibujos para colorear",
+          "Ilustraciones vibrantes ideales para compartir la lectura en familia antes de dormir"
         ],
         "de": [
           "4 vollständige Geschichten in einem Band",
@@ -477,6 +478,18 @@
             "com": "https://www.amazon.com/dp/B0HSC66326",
             "ca": "https://www.amazon.ca/dp/B0HSC66326",
             "be": "https://www.amazon.com.be/dp/B0HSC66326"
+          }
+        },
+        "es": {
+          "languageName": "Español",
+          "title": "Las Aventuras de la Obra — Colección Vol. 1",
+          "available": true,
+          "asin": "B0HTRF1HLG",
+          "amazon": {
+            "es": "https://www.amazon.es/dp/B0HTRF1HLG",
+            "com": "https://www.amazon.com/dp/B0HTRF1HLG",
+            "us": "https://www.amazon.com/dp/B0HTRF1HLG",
+            "mx": "https://www.amazon.com.mx/dp/B0HTRF1HLG"
           }
         }
       }
@@ -938,7 +951,7 @@
         "en": "Rudy the Bulldozer and the Vanishing Beach",
         "fr": "Rudy le bulldozer et la plage qui disparaissait",
         "de": "Planierraupe Rudy und der verschwundene Strand",
-        "es": "Rudy la excavadora y la playa que desaparecía",
+        "es": "Rudy el bulldozer y la playa que desaparecía",
         "nl": "Rudy de bulldozer en het verdwijnende strand",
         "pl": "Spychacz Rudy i znikająca plaża",
         "se": "Schaktmaskinen Rudy och stranden",
@@ -1939,6 +1952,23 @@
         "books/csa-vol1/en/interiors/08.png",
         "books/csa-vol1/en/interiors/09.png",
         "books/csa-vol1/en/interiors/10.png"
+      ],
+      "pageCount": 12
+    },
+    "es": {
+      "cover": "books/csa-vol1/es/cover.png",
+      "back": "books/csa-vol1/es/back.png",
+      "interiors": [
+        "books/csa-vol1/es/interiors/01.png",
+        "books/csa-vol1/es/interiors/02.png",
+        "books/csa-vol1/es/interiors/03.png",
+        "books/csa-vol1/es/interiors/04.png",
+        "books/csa-vol1/es/interiors/05.png",
+        "books/csa-vol1/es/interiors/06.png",
+        "books/csa-vol1/es/interiors/07.png",
+        "books/csa-vol1/es/interiors/08.png",
+        "books/csa-vol1/es/interiors/09.png",
+        "books/csa-vol1/es/interiors/10.png"
       ],
       "pageCount": 12
     },
@@ -3402,8 +3432,8 @@
       "charactersSubtitle": "Cada vehículo tiene un carácter único y positivo con el que los niños se identifican al instante.",
       "bennyTitle": "Benny la excavadora",
       "bennyDesc": "Excavadora entusiasta e incansable, un fiel amigo dispuesto a ayudar a todos.",
-      "rudyTitle": "Rudy la excavadora",
-      "rudyDesc": "Fuerte y rápida, mueve montones de arena y rocas con alegre energía.",
+      "rudyTitle": "Rudy el bulldozer",
+      "rudyDesc": "Fuerte y rápido, mueve montones de arena y rocas con alegre energía.",
       "leoTitle": "Leo la grúa",
       "leoDesc": "Amable y muy alta, observa desde arriba y cuida con cariño los nidos de la obra.",
       "brunoTitle": "Bruno el camión",
@@ -3414,8 +3444,8 @@
       "rinoDesc": "Calma y reflexiva, allana el terreno y vigila al equipo durante la noche.",
       "mediaTitle": "Escucha y mira las historias en cualquier lugar",
       "watchYouTube": "Ver en YouTube",
-      "vol1Title": "Las Aventuras de la Construcción — Colección Vol. 1",
-      "vol1Pitch": "Incluye 4 historias: Benny la excavadora, Rudy la excavadora, Leo la grúa y Bruno el camión. Código QR con video-lectura y dibujos para colorear.",
+      "vol1Title": "Las Aventuras de la Obra — Colección Vol. 1",
+      "vol1Pitch": "Incluye 4 cuentos: Benny la excavadora, Rudy el bulldozer, Leo la grúa y Bruno el camión. Códigos QR con audiolibros, video-lectura y dibujos para colorear.",
       "vol2Title": "Las Aventuras de la Construcción — Colección Vol. 2",
       "vol2Pitch": "Incluye 4 historias: Benny y las monedas romanas, Nina la hormigonera, Rino la apisonadora y Leo y el herrerillo. Código QR con extras exclusivos.",
       "ctaEpisodes": "Explorar los episodios"

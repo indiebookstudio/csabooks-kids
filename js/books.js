@@ -247,6 +247,48 @@ const BOOKS = [
     }
   },
   {
+    "id": "raccolta-vol1-es",
+    "volume": 1,
+    "collection": "bundle",
+    "format": "rectangular",
+    "isRectangular": true,
+    "isNew": true,
+    "title": "Las Aventuras de la Obra — Colección Vol. 1",
+    "subtitle": "Edición especial en gran formato (21,5 × 28 cm)",
+    "author": "Marco Salucci",
+    "language": "Español",
+    "languageCode": "es",
+    "age": "2–5 años",
+    "badge": "Colección Vol. 1",
+    "cover": "books/csa-vol1/es/cover.png",
+    "storiesIncluded": [
+      "Benny la excavadora y la colina que cambiaba de forma",
+      "Rudy el bulldozer y la playa que desaparecía",
+      "Leo la grúa y las gemas de la montaña",
+      "Bruno el camión y el estanque de los patos"
+    ],
+    "preview": [
+      "books/csa-vol1/es/cover.png",
+      "books/csa-vol1/es/interiors/01.png",
+      "books/csa-vol1/es/interiors/02.png",
+      "books/csa-vol1/es/interiors/03.png",
+      "books/csa-vol1/es/interiors/04.png",
+      "books/csa-vol1/es/interiors/05.png",
+      "books/csa-vol1/es/interiors/06.png",
+      "books/csa-vol1/es/interiors/07.png",
+      "books/csa-vol1/es/interiors/08.png",
+      "books/csa-vol1/es/interiors/09.png",
+      "books/csa-vol1/es/interiors/10.png",
+      "books/csa-vol1/es/back.png"
+    ],
+    "asin": "B0HTRF1HLG",
+    "amazon": {
+      "es": "B0HTRF1HLG",
+      "com": "B0HTRF1HLG",
+      "mx": "B0HTRF1HLG"
+    }
+  },
+  {
     "id": "raccolta-vol1-it",
     "volume": 1,
     "collection": "bundle",

@@ -396,6 +396,23 @@ window.BOOKS_MANIFEST = {
       ],
       "pageCount": 12
     },
+    "es": {
+      "cover": "books/csa-vol1/es/cover.png",
+      "back": "books/csa-vol1/es/back.png",
+      "interiors": [
+        "books/csa-vol1/es/interiors/01.png",
+        "books/csa-vol1/es/interiors/02.png",
+        "books/csa-vol1/es/interiors/03.png",
+        "books/csa-vol1/es/interiors/04.png",
+        "books/csa-vol1/es/interiors/05.png",
+        "books/csa-vol1/es/interiors/06.png",
+        "books/csa-vol1/es/interiors/07.png",
+        "books/csa-vol1/es/interiors/08.png",
+        "books/csa-vol1/es/interiors/09.png",
+        "books/csa-vol1/es/interiors/10.png"
+      ],
+      "pageCount": 12
+    },
     "fr": {
       "cover": "books/csa-vol1/fr/cover.png",
       "back": "books/csa-vol1/fr/back.png",
