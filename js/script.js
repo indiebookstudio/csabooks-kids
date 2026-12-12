@@ -2730,6 +2730,11 @@ function initStorytimeEvents() {
   });
 }
 
+function getCsaBonusLanguage(siteLanguage) {
+  const edition = new URLSearchParams(window.location.search).get('edition');
+  return edition === 'es' ? 'es' : siteLanguage;
+}
+
 function initBonusFormEvents() {
   const form = document.getElementById('bonus-email-form');
   if (!form) return;
@@ -2760,10 +2765,7 @@ function initBonusFormEvents() {
   }
 
   function getTranslation(key, fallback) {
-    if (typeof I18N !== 'undefined' && I18N[currentLanguage] && I18N[currentLanguage][key]) {
-      return I18N[currentLanguage][key];
-    }
-    return fallback;
+    return I18N[getCsaBonusLanguage(currentLanguage)]?.[key] || fallback;
   }
 
   function safeEscape(str) {
@@ -2812,8 +2814,8 @@ function initBonusFormEvents() {
 
     const candidateUrls = window.CSA_BACKEND_URL
       ? [window.CSA_BACKEND_URL]
-      : (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')
-        ? ['/api/send-bonus', 'https://csabooks-kids.vercel.app/api/send-bonus']
+      : (window.location.protocol === 'file:' || window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')
+        ? ['/api/send-bonus']
         : [
             '/api/send-bonus',
             'https://csabooks-kids.vercel.app/api/send-bonus',
@@ -2841,7 +2843,7 @@ function initBonusFormEvents() {
             consent: true,
             website: honeypot,
             volume: Number(volume) || 1,
-            lang: currentLanguage || 'it'
+            lang: getCsaBonusLanguage(currentLanguage) || 'it'
           })
         });
 
@@ -2867,7 +2869,7 @@ function initBonusFormEvents() {
           success = true;
           break;
         } else {
-          lastError = data.error || getTranslation('bonusError', 'Si è verificato un errore durante l\'invio. Riprova tra qualche istante o scrivici a csabooks.kids@gmail.com.');
+          lastError = (getCsaBonusLanguage(currentLanguage) !== 'es' && data.error) || getTranslation('bonusError', 'Si è verificato un errore durante l\'invio. Riprova tra qualche istante o scrivici a csabooks.kids@gmail.com.');
         }
       } catch (err) {
         lastError = getTranslation('bonusError', 'Si è verificato un errore di connessione. Riprova tra qualche istante o scrivici a csabooks.kids@gmail.com.');
@@ -3459,6 +3461,9 @@ function applyLanguage(lang) {
   // Bonus Landing Page (supporto automatico Volume 1 e Volume 2)
   const bonusMainEl = document.getElementById('bonus-page-main');
   if (bonusMainEl) {
+    const lang = getCsaBonusLanguage(currentLanguage);
+    const strings = I18N[lang] || I18N.it;
+    bonusMainEl.lang = lang;
     const isVol2 = (bonusMainEl.dataset.volume === '2') ||
                    (document.getElementById('bonus-email-form')?.dataset.volume === '2') ||
                    (typeof window !== 'undefined' && window.location && window.location.pathname.includes('vol2'));
@@ -3561,24 +3566,9 @@ function applyLanguage(lang) {
 
     const bonusCoverImg = document.getElementById('bonus-cover-img');
     if (bonusCoverImg) {
-      if (isVol2) {
-        bonusCoverImg.src = (lang === 'it')
-          ? 'books/csa-vol2/it/cover.png'
-          : ((lang === 'fr') ? 'books/csa-vol2/fr/cover.png' : 'books/csa-vol2/en/cover.png');
-      } else {
-        if (lang === 'it') {
-          bonusCoverImg.src = 'books/csa-vol1/it/cover.png';
-        } else if (lang === 'fr') {
-          bonusCoverImg.src = 'books/csa-vol1/fr/cover.png';
-        } else if (lang === 'es') {
-          bonusCoverImg.src = 'books/csa-vol1/es/cover.png';
-        } else {
-          bonusCoverImg.src = 'books/csa-vol1/en/cover.png';
-        }
-      }
-      if (bonusCoverAltText) {
-        bonusCoverImg.alt = bonusCoverAltText;
-      }
+      const coverLang = ['it', 'fr', 'es'].includes(lang) ? lang : 'en';
+      bonusCoverImg.src = `books/csa-vol${isVol2 ? 2 : 1}/${coverLang}/cover.png`;
+      if (bonusCoverAltText) bonusCoverImg.alt = bonusCoverAltText;
     }
 
     if (bonusMetaTitleText) {
@@ -3593,7 +3583,9 @@ function applyLanguage(lang) {
   // Pagina Episodio Singolo (Audio & Video)
   const episodeMainEl = document.getElementById('episode-page-main');
   if (episodeMainEl) {
-    updateEpisodePage(lang);
+    const episodeLang = getCsaBonusLanguage(lang);
+    episodeMainEl.lang = episodeLang;
+    updateEpisodePage(episodeLang);
   }
 
   // Cantiere page: Raccolta Volume 1 & Volume 2 cards cover & languages badge
@@ -3636,12 +3628,12 @@ function applyLanguage(lang) {
   }
   const cantiereVol1Buy = document.getElementById('csa-cantiere-vol1-buy');
   if (cantiereVol1Buy) {
-    cantiereVol1Buy.href = (lang === 'it') ? 'https://www.amazon.it/dp/B0HN4QMLV1' : ((lang === 'fr') ? 'https://www.amazon.fr/dp/B0HSC66326' : ((lang === 'es') ? 'https://www.amazon.es/dp/B0HTRF1HLG' : 'https://www.amazon.com/dp/B0HR9DZ64D'));
+    cantiereVol1Buy.href = (lang === 'it') ? 'https://www.amazon.it/dp/B0HN4QMLV1' : ((lang === 'fr') ? 'https://www.amazon.fr/dp/B0HSC66326' : ((lang === 'es') ? 'https://www.amazon.es/dp/B0HTRTPQR3' : 'https://www.amazon.com/dp/B0HR9DZ64D'));
   }
 
   const cantiereHeroImg2 = document.getElementById('csa-cantiere-hero-img2');
   if (cantiereHeroImg2) {
-    cantiereHeroImg2.src = (lang === 'it') ? 'books/csa-vol2/it/cover.png' : ((lang === 'fr') ? 'books/csa-vol2/fr/cover.png' : 'books/csa-vol2/en/cover.png');
+    cantiereHeroImg2.src = (lang === 'it') ? 'books/csa-vol2/it/cover.png' : ((lang === 'fr') ? 'books/csa-vol2/fr/cover.png' : (lang === 'es' ? 'books/csa-vol2/es/cover.png' : 'books/csa-vol2/en/cover.png'));
     cantiereHeroImg2.alt = (lang === 'it') ? 'Raccolta Volume 2' : ((lang === 'fr') ? 'Recueil Volume 2' : 'Collection Volume 2');
   }
   const cantiereVol2Img = document.getElementById('csa-cantiere-vol2-card-img');
@@ -3652,6 +3644,9 @@ function applyLanguage(lang) {
     } else if (lang === 'fr') {
       cantiereVol2Img.src = 'books/csa-vol2/fr/cover.png';
       cantiereVol2Img.alt = 'Recueil Vol. 2 - Les Aventures du Chantier';
+    } else if (lang === 'es') {
+      cantiereVol2Img.src = 'books/csa-vol2/es/cover.png';
+      cantiereVol2Img.alt = 'Las Aventuras de la Obra Vol. 2';
     } else {
       cantiereVol2Img.src = 'books/csa-vol2/en/cover.png';
       cantiereVol2Img.alt = 'Collection Vol. 2 - Construction Site Adventures';
@@ -3659,21 +3654,23 @@ function applyLanguage(lang) {
   }
   const cantiereVol2Langs = document.getElementById('csa-cantiere-vol2-langs');
   if (cantiereVol2Langs) {
-    cantiereVol2Langs.textContent = (lang === 'it') ? 'IT • EN' : ((lang === 'fr') ? 'FR (Bientôt) • EN • IT' : 'EN • IT');
+    const languages = ['it', 'en', 'fr', 'es'];
+    const first = languages.includes(lang) ? lang : 'en';
+    cantiereVol2Langs.textContent = [first, ...languages.filter(code => code !== first)].join(' • ').toUpperCase();
   }
   const cantiereVol2Buy = document.getElementById('csa-cantiere-vol2-buy');
   if (cantiereVol2Buy) {
-    if (lang === 'fr') {
-      cantiereVol2Buy.removeAttribute('href');
-      cantiereVol2Buy.setAttribute('aria-disabled', 'true');
-      cantiereVol2Buy.classList.add('is-disabled');
-      cantiereVol2Buy.innerHTML = `<span>Bientôt disponible</span>`;
-    } else {
-      cantiereVol2Buy.classList.remove('is-disabled');
-      cantiereVol2Buy.removeAttribute('aria-disabled');
-      cantiereVol2Buy.href = (lang === 'it') ? 'https://www.amazon.it/dp/B0HRYHGF5K' : 'https://www.amazon.com/dp/B0HRYHGF5K';
-      cantiereVol2Buy.innerHTML = `<span data-i18n="featured.buyAmazon">${(lang === 'it') ? 'Acquista su Amazon' : 'Buy on Amazon'}</span>`;
-    }
+    const offers = {
+      it: ['https://www.amazon.it/dp/B0HRYHGF5K', 'Acquista su Amazon'],
+      en: ['https://www.amazon.com/dp/B0HRYHGF5K', 'Buy on Amazon'],
+      fr: ['https://www.amazon.fr/dp/B0HSRVBBL6', 'Acheter sur Amazon'],
+      es: ['https://www.amazon.es/dp/B0HVKTZ862', 'Comprar en Amazon']
+    };
+    const [href, label] = offers[lang] || offers.en;
+    cantiereVol2Buy.href = href;
+    cantiereVol2Buy.classList.remove('is-disabled');
+    cantiereVol2Buy.removeAttribute('aria-disabled');
+    cantiereVol2Buy.innerHTML = `<span data-i18n="featured.buyAmazon">${label}</span>`;
   }
 
   renderBookCatalog(lang);
@@ -6460,7 +6457,7 @@ const EPISODES_DATA_VOL2 = {
     },
     es: {
       title: "Benny la excavadora y las monedas de la antigua Roma",
-      metaDesc: "Escucha el audio o mira el video del cuento Benny la excavadora y las monedas de la antigua Roma para los lectores de CSA Books 4 Kids."
+      metaDesc: "Escucha o mira «Benny la excavadora y las monedas de la antigua Roma», cuento del volumen 2 de Las Aventuras de la Obra."
     },
     nl: {
       title: "Benny de graafmachine en de munten van het oude Rome",
@@ -6498,7 +6495,7 @@ const EPISODES_DATA_VOL2 = {
     },
     es: {
       title: "Nina la hormigonera y el puente de los conejitos",
-      metaDesc: "Escucha el audio o mira el video del cuento Nina la hormigonera y el puente de los conejitos para los lectores de CSA Books 4 Kids."
+      metaDesc: "Escucha o mira «Nina la hormigonera y el puente de los conejitos», cuento del volumen 2 de Las Aventuras de la Obra."
     },
     nl: {
       title: "Nina de betonmolen en de konijnenbrug",
@@ -6536,7 +6533,7 @@ const EPISODES_DATA_VOL2 = {
     },
     es: {
       title: "Rino el rodillo y los ladrones de la obra",
-      metaDesc: "Escucha el audio o mira el video del cuento Rino el rodillo y los ladrones de la obra para los lectores de CSA Books 4 Kids."
+      metaDesc: "Escucha o mira «Rino el rodillo y los ladrones de la obra», cuento del volumen 2 de Las Aventuras de la Obra."
     },
     nl: {
       title: "Rino de wals en de dieven op de bouwplaats",
@@ -6574,7 +6571,7 @@ const EPISODES_DATA_VOL2 = {
     },
     es: {
       title: "Leo la grúa y el nido del carbonero",
-      metaDesc: "Escucha el audio o mira el video del cuento Leo la grúa y el nido del carbonero para los lectores de CSA Books 4 Kids."
+      metaDesc: "Escucha o mira «Leo la grúa y el nido del carbonero», cuento del volumen 2 de Las Aventuras de la Obra."
     },
     nl: {
       title: "Leo de kraan en het nest van de koolmees",
@@ -6623,9 +6620,7 @@ function getActiveEpisodeNumber() {
 }
 
 function getEpisodeStatusText(key) {
-  const lang = (typeof currentLanguage === 'string' && currentLanguage)
-    ? currentLanguage.toLowerCase()
-    : (document.documentElement.lang || 'it').toLowerCase();
+  const lang = getCsaBonusLanguage(currentLanguage || document.documentElement.lang || 'it');
   const strings = (typeof I18N !== 'undefined' && I18N[lang]) ? I18N[lang] : {};
   const isIt = (lang === 'it');
   const isFr = (lang === 'fr');
@@ -6654,7 +6649,7 @@ function updateEpisodePage(lang) {
   const isIt = (lang === 'it');
   const isFr = (lang === 'fr');
   const isEs = (lang === 'es');
-  const langFolder = isFr ? 'FR' : (isIt ? 'IT' : ((isEs && epVol === 1) ? 'ES' : 'EN'));
+  const langFolder = isFr ? 'FR' : (isIt ? 'IT' : (isEs ? 'ES' : 'EN'));
   const padEp = String(epNum).padStart(2, '0');
   const bundleFolder = 'Bundle.Volume.' + epVol;
 
@@ -6668,21 +6663,13 @@ function updateEpisodePage(lang) {
   // 1. Copertina Libro Raccolta
   const bookCoverImg = document.getElementById('episode-book-cover-img');
   if (bookCoverImg) {
-    if (epVol === 1) {
-      bookCoverImg.src = isIt
-        ? 'books/csa-vol1/it/cover.png'
-        : (isFr ? 'books/csa-vol1/fr/cover.png' : (isEs ? 'books/csa-vol1/es/cover.png' : 'books/csa-vol1/en/cover.png'));
-    } else {
-      bookCoverImg.src = isIt
-        ? 'books/csa-vol2/it/cover.png'
-        : (isFr ? 'books/csa-vol2/fr/cover.png' : 'books/csa-vol2/en/cover.png');
-    }
+    bookCoverImg.src = 'books/csa-vol' + epVol + '/' + langFolder.toLowerCase() + '/cover.png';
     bookCoverImg.alt = isIt
       ? ('Copertina del libro Raccolta Volume ' + epVol + ' - Le Avventure del Cantiere')
       : (isFr
         ? ('Couverture du livre Recueil Volume ' + epVol + ' - Les Aventures du Chantier')
         : (isEs
-          ? ('Portada del libro Colección Volumen ' + epVol + ' - ' + (epVol === 1 ? 'Las Aventuras de la Obra' : 'Las Aventuras de la Construcción'))
+          ? ('Portada del libro Colección Volumen ' + epVol + ' - ' + 'Las Aventuras de la Obra')
           : ('Book cover of Collection Volume ' + epVol + ' - Construction Site Adventures')));
   }
 

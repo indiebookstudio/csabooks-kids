@@ -281,11 +281,11 @@ const BOOKS = [
       "books/csa-vol1/es/interiors/10.png",
       "books/csa-vol1/es/back.png"
     ],
-    "asin": "B0HTRF1HLG",
+    "asin": "B0HTRTPQR3",
     "amazon": {
-      "es": "B0HTRF1HLG",
-      "com": "B0HTRF1HLG",
-      "mx": "B0HTRF1HLG"
+      "es": "B0HTRTPQR3",
+      "com": "B0HTRTPQR3",
+      "mx": "B0HTRTPQR3"
     }
   },
   {
@@ -388,7 +388,6 @@ const BOOKS = [
     "languageCode": "fr",
     "age": "2–5 ans",
     "badge": "Recueil Vol. 2",
-    "comingSoon": true,
     "cover": "books/csa-vol2/fr/cover.png",
     "storiesIncluded": [
       "Benny l'excavateur et les pièces de l'antiquité romaine",
@@ -410,7 +409,10 @@ const BOOKS = [
       "books/csa-vol2/fr/interiors/10.png",
       "books/csa-vol2/fr/back.png"
     ],
-    "amazon": {}
+    "asin": "B0HSRVBBL6",
+    "amazon": {
+      "fr": "B0HSRVBBL6"
+    }
   },
   {
     "id": "raccolta-vol2-it",

@@ -80,11 +80,12 @@ assert(isBookAvailableInLang(savana, 'jp') === false, "Savana NON disponibile in
 console.log('\n--- 3. Verifica Edizioni Francesi (3 Libri Cantiere + Raccolta Vol 1 + Einstein) ---');
 const frBooks = booksData.books.filter(b => isBookAvailableInLang(b, 'fr'));
 console.log(`Libri disponibili in FR (${frBooks.length}):`, frBooks.map(b => b.id).join(', '));
-assert(frBooks.length === 5, "In francese ci sono ESATTAMENTE 5 libri disponibili (3 Cantiere + Raccolta Vol 1 + Einstein)");
+assert(frBooks.length === 6, "In francese ci sono ESATTAMENTE 6 libri disponibili (3 Cantiere + Raccolte Vol 1 e 2 + Einstein)");
 assert(frBooks.some(b => b.id === 'csa-01-benny-collina'), "Benny disponibile in FR");
 assert(frBooks.some(b => b.id === 'csa-02-rudy-spiaggia'), "Rudy disponibile in FR");
 assert(frBooks.some(b => b.id === 'csa-03-leo-montagna'), "Leo disponibile in FR");
 assert(frBooks.some(b => b.id === 'csa-vol1'), "Raccolta Vol 1 DISPONIBILE in FR");
+assert(frBooks.some(b => b.id === 'csa-vol2'), "Raccolta Vol 2 DISPONIBILE in FR");
 assert(!frBooks.some(b => b.id === 'csa-04-bruno-papere'), "Bruno NON disponibile in FR");
 assert(!frBooks.some(b => b.id === 'csa-09-leo-rudy-savana'), "Savana NON disponibile in FR");
 assert(frBooks.some(b => b.id === 'einstein'), "Einstein DISPONIBILE in FR");

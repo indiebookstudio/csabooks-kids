@@ -466,6 +466,23 @@ window.BOOKS_MANIFEST = {
       ],
       "pageCount": 12
     },
+    "es": {
+      "cover": "books/csa-vol2/es/cover.png",
+      "back": "books/csa-vol2/es/back.png",
+      "interiors": [
+        "books/csa-vol2/es/interiors/2.png",
+        "books/csa-vol2/es/interiors/3.png",
+        "books/csa-vol2/es/interiors/4.png",
+        "books/csa-vol2/es/interiors/6.png",
+        "books/csa-vol2/es/interiors/7.png",
+        "books/csa-vol2/es/interiors/8.png",
+        "books/csa-vol2/es/interiors/9.png",
+        "books/csa-vol2/es/interiors/10.png",
+        "books/csa-vol2/es/interiors/11.png",
+        "books/csa-vol2/es/interiors/12.png"
+      ],
+      "pageCount": 12
+    },
     "fr": {
       "cover": "books/csa-vol2/fr/cover.png",
       "back": "books/csa-vol2/fr/back.png",
@@ -648,10 +665,54 @@ window.BOOKS_MANIFEST = {
   },
   "la-bussola-misteriosa-matematica-2": {
     "it": {
-      "cover": null,
-      "back": null,
-      "interiors": [],
-      "pageCount": 0
+      "cover": "books/la-bussola-misteriosa-matematica-2/it/cover.jpg",
+      "back": "books/la-bussola-misteriosa-matematica-2/it/back.png",
+      "interiors": [
+        "books/la-bussola-misteriosa-matematica-2/it/interiors/colori/2.png",
+        "books/la-bussola-misteriosa-matematica-2/it/interiors/colori/3.png",
+        "books/la-bussola-misteriosa-matematica-2/it/interiors/colori/4.png",
+        "books/la-bussola-misteriosa-matematica-2/it/interiors/colori/5.png",
+        "books/la-bussola-misteriosa-matematica-2/it/interiors/colori/6.png",
+        "books/la-bussola-misteriosa-matematica-2/it/interiors/colori/7.png",
+        "books/la-bussola-misteriosa-matematica-2/it/interiors/colori/8.png",
+        "books/la-bussola-misteriosa-matematica-2/it/interiors/colori/9.png",
+        "books/la-bussola-misteriosa-matematica-2/it/interiors/colori/10.png",
+        "books/la-bussola-misteriosa-matematica-2/it/interiors/colori/11.png",
+        "books/la-bussola-misteriosa-matematica-2/it/interiors/colori/12.png",
+        "books/la-bussola-misteriosa-matematica-2/it/interiors/colori/13.png",
+        "books/la-bussola-misteriosa-matematica-2/it/interiors/colori/14.png",
+        "books/la-bussola-misteriosa-matematica-2/it/interiors/colori/15.png",
+        "books/la-bussola-misteriosa-matematica-2/it/interiors/colori/16.png",
+        "books/la-bussola-misteriosa-matematica-2/it/interiors/colori/17.png",
+        "books/la-bussola-misteriosa-matematica-2/it/interiors/colori/18.png"
+      ],
+      "pageCount": 19,
+      "printVariants": {
+        "bn": {
+          "cover": "books/la-bussola-misteriosa-matematica-2/it/cover.jpg",
+          "back": "books/la-bussola-misteriosa-matematica-2/it/back.png",
+          "interiors": [
+            "books/la-bussola-misteriosa-matematica-2/it/interiors/bn/2.png",
+            "books/la-bussola-misteriosa-matematica-2/it/interiors/bn/3.png",
+            "books/la-bussola-misteriosa-matematica-2/it/interiors/bn/4.png",
+            "books/la-bussola-misteriosa-matematica-2/it/interiors/bn/5.png",
+            "books/la-bussola-misteriosa-matematica-2/it/interiors/bn/6.png",
+            "books/la-bussola-misteriosa-matematica-2/it/interiors/bn/7.png",
+            "books/la-bussola-misteriosa-matematica-2/it/interiors/bn/8.png",
+            "books/la-bussola-misteriosa-matematica-2/it/interiors/bn/9.png",
+            "books/la-bussola-misteriosa-matematica-2/it/interiors/bn/10.png",
+            "books/la-bussola-misteriosa-matematica-2/it/interiors/bn/11.png",
+            "books/la-bussola-misteriosa-matematica-2/it/interiors/bn/12.png",
+            "books/la-bussola-misteriosa-matematica-2/it/interiors/bn/13.png",
+            "books/la-bussola-misteriosa-matematica-2/it/interiors/bn/14.png",
+            "books/la-bussola-misteriosa-matematica-2/it/interiors/bn/15.png",
+            "books/la-bussola-misteriosa-matematica-2/it/interiors/bn/16.png",
+            "books/la-bussola-misteriosa-matematica-2/it/interiors/bn/17.png",
+            "books/la-bussola-misteriosa-matematica-2/it/interiors/bn/18.png"
+          ],
+          "pageCount": 19
+        }
+      }
     }
   }
 };

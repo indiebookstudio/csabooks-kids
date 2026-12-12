@@ -139,7 +139,8 @@
       {
         "id": "01-raccolte",
         "covers": [
-          "covers/csa-volume-1-es.png"
+          "covers/csa-volume-1-es.png",
+          "covers/csa-volume-2-es.png"
         ],
         "backgrounds": {
           "desktop": "backgrounds/01-raccolte-desktop.png",

@@ -3,6 +3,7 @@ const path = require('path');
 
 const booksDir = path.join(__dirname, '..', 'books');
 const dataDir = path.join(__dirname, '..', 'data');
+const { books } = require('../data/books.json');
 
 if (!fs.existsSync(dataDir)) {
   fs.mkdirSync(dataDir, { recursive: true });
@@ -43,24 +44,25 @@ function scanBooks() {
         }
       });
 
-      // Detect interiors
-      const interiors = [];
-      if (fs.existsSync(interiorsPath)) {
-        const files = fs.readdirSync(interiorsPath)
-          .filter(f => /\.(png|webp|jpe?g)$/i.test(f))
-          .sort((a, b) => a.localeCompare(b, undefined, { numeric: true, sensitivity: 'base' }));
-
-        files.forEach(f => {
-          interiors.push(`books/${bookId}/${lang}/interiors/${f}`);
-        });
-      }
-
-      manifest[bookId][lang] = {
-        cover,
-        back,
-        interiors,
-        pageCount: (cover ? 1 : 0) + interiors.length + (back ? 1 : 0)
+      const edition = books.find(book => book.id === bookId)?.editions?.[lang];
+      const buildPreview = (folder) => {
+        const directory = folder ? path.join(interiorsPath, folder) : interiorsPath;
+        const interiors = fs.existsSync(directory)
+          ? fs.readdirSync(directory, { withFileTypes: true })
+            .filter(file => file.isFile() && /\.(png|webp|jpe?g)$/i.test(file.name))
+            .map(file => file.name)
+            .sort((a, b) => a.localeCompare(b, undefined, { numeric: true, sensitivity: 'base' }))
+            .map(file => ['books', bookId, lang, 'interiors', folder, file].filter(Boolean).join('/'))
+          : [];
+        return { cover, back, interiors, pageCount: (cover ? 1 : 0) + interiors.length + (back ? 1 : 0) };
       };
+
+      const preview = buildPreview(edition?.interiorsFolder);
+      if (edition?.printVariants) {
+        preview.printVariants = Object.fromEntries(Object.entries(edition.printVariants)
+          .map(([key, variant]) => [key, buildPreview(variant.interiorsFolder)]));
+      }
+      manifest[bookId][lang] = preview;
     });
   });
 

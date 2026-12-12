@@ -26,8 +26,9 @@ function assert(condition, message) {
 console.log('\n--- 1. Verifica Integrità ASIN Paperback in books.json ---');
 const expectedAsins = {
   'einstein': { it: 'B0HP6YD1CM', en: 'B0HPG9WFSR', fr: 'B0HQ1F1HX8', es: 'B0HQZJB7V4' },
-  'csa-vol1': { it: 'B0HN4QMLV1', en: 'B0HR9DZ64D', fr: 'B0HSC66326', es: 'B0HTRF1HLG' },
-  'csa-vol2': { it: 'B0HRYHGF5K', en: 'B0HRYHGF5K' }, // Correct Paperback!
+  'csa-vol1': { it: 'B0HN4QMLV1', en: 'B0HR9DZ64D', fr: 'B0HSC66326', es: 'B0HTRTPQR3' },
+  'csa-vol2': { it: 'B0HRYHGF5K', en: 'B0HRYHGF5K', fr: 'B0HSRVBBL6', es: 'B0HVKTZ862' },
+  'la-bussola-misteriosa-matematica-2': { it: 'B0HVDV3V2Z' },
   'fano': { it: 'B0HD2X6HVJ' },
   'csa-01-benny-collina': { it: 'B0H6MN4LW7', en: 'B0H6SBPNM5', fr: 'B0HJM5R74L' },
   'csa-02-rudy-spiaggia': { it: 'B0H6Q5TX7M', en: 'B0H6XV8LN6', fr: 'B0HJX2H3MF' },
@@ -62,11 +63,12 @@ languages.forEach(lang => {
 
   // DOM Mock for Catalog
   let catalogInner = '';
+  const featuredGrid = { style: {}, innerHTML: '' };
   const domElements = {
     'csa-catalog-grid': { set innerHTML(val) { catalogInner = val; }, get innerHTML() { return catalogInner; } },
     'csa-catalog-count': { textContent: '' },
     'in-primo-piano': { style: {} },
-    'csa-featured-grid': { style: {}, set innerHTML(val) {}, get innerHTML() { return ''; } },
+    'csa-featured-books-grid': featuredGrid,
     'raccolte': { style: {} },
     'cantiere-episodes-grid': { set innerHTML(val) {}, get innerHTML() { return ''; } }
   };
@@ -99,13 +101,20 @@ languages.forEach(lang => {
   // Set language
   sandbox.setLanguage(lang, false);
 
+  const featuredIds = [...featuredGrid.innerHTML.matchAll(/data-book-id="([^"]+)"/g)].map(match => match[1]);
+  const existingFeatured = ['csa-vol1', 'csa-vol2', 'einstein'];
+  const expectedFeatured = lang === 'it'
+    ? ['la-bussola-misteriosa-matematica-2', ...existingFeatured]
+    : existingFeatured;
+  assert(featuredIds.join(',') === expectedFeatured.join(','), `[${lang.toUpperCase()}] Libri in primo piano e ordine corretti`);
+
   // Check catalog items rendered
   const articles = catalogInner.match(/<article\b[^>]*>/g) || [];
-  assert(articles.length === 14, `[${lang.toUpperCase()}] Catalogo mostra esattamente 14 libri pubblicati (trovati: ${articles.length})`);
+  assert(articles.length === 15, `[${lang.toUpperCase()}] Catalogo mostra esattamente 15 libri pubblicati (trovati: ${articles.length})`);
 
   // Verify all 13 books have Amazon URL and correct Paperback ASIN
   booksData.books.forEach(b => {
-    if (!expectedAsins[b.id]) return; // ignore unpublished books like bussola
+    if (!expectedAsins[b.id]) return;
     const url = sandbox.getAmazonPaperbackUrl(b, lang);
     assert(Boolean(url), `[${lang.toUpperCase()}] Link Amazon generato per ${b.id}: ${url}`);
     assert(url.includes('/dp/'), `[${lang.toUpperCase()}] Link Amazon contiene /dp/`);
@@ -117,14 +126,15 @@ languages.forEach(lang => {
       } else if (lang === 'fr') {
         assert(url.includes('B0HSC66326'), `[${lang.toUpperCase()}] CSA Vol 1 punta all'ASIN FR B0HSC66326: ${url}`);
       } else if (lang === 'es') {
-        assert(url.includes('B0HTRF1HLG'), `[${lang.toUpperCase()}] CSA Vol 1 punta all'ASIN ES B0HTRF1HLG: ${url}`);
+        assert(url.includes('B0HTRTPQR3'), `[${lang.toUpperCase()}] CSA Vol 1 punta all'ASIN ES B0HTRTPQR3: ${url}`);
       } else {
         assert(url.includes('B0HR9DZ64D'), `[${lang.toUpperCase()}] CSA Vol 1 punta al Paperback EN B0HR9DZ64D: ${url}`);
       }
     }
 
     if (b.id === 'csa-vol2') {
-      assert(url.includes('B0HRYHGF5K'), `[${lang.toUpperCase()}] CSA Vol 2 punta ESCLUSIVAMENTE al Paperback B0HRYHGF5K: ${url}`);
+      const expected = expectedAsins[b.id][lang] || expectedAsins[b.id].en;
+      assert(url.includes(expected), `[${lang.toUpperCase()}] CSA Vol 2 punta a ${expected}: ${url}`);
     }
 
     if (b.id === 'csa-10-leo-bruno-natale') {

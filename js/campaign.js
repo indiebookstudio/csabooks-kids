@@ -40,9 +40,11 @@
     }
     // Fallback ad ASIN noti verificati
     const fallbackMap = {
-      'csa-vol1': lang === 'en' ? 'https://www.amazon.com/dp/B0HR9DZ64D' : (lang === 'fr' ? 'https://www.amazon.fr/dp/B0HSC66326' : (lang === 'es' ? 'https://www.amazon.es/dp/B0HTRF1HLG' : 'https://www.amazon.it/dp/B0HN4QMLV1')),
+      'csa-vol1': lang === 'en' ? 'https://www.amazon.com/dp/B0HR9DZ64D' : (lang === 'fr' ? 'https://www.amazon.fr/dp/B0HSC66326' : (lang === 'es' ? 'https://www.amazon.es/dp/B0HTRTPQR3' : 'https://www.amazon.it/dp/B0HN4QMLV1')),
       'csa-vol2': (() => {
-        const d = (lang === 'en') ? 'com' : (lang === 'fr' ? 'fr' : (lang === 'de' ? 'de' : (lang === 'es' ? 'es' : (lang === 'nl' ? 'nl' : (lang === 'pl' ? 'pl' : (lang === 'se' ? 'se' : (lang === 'jp' ? 'co.jp' : 'it')))))));
+        if (lang === 'es') return 'https://www.amazon.es/dp/B0HVKTZ862';
+        if (lang === 'fr') return 'https://www.amazon.fr/dp/B0HSRVBBL6';
+        const d = (lang === 'en') ? 'com' : (lang === 'de' ? 'de' : (lang === 'nl' ? 'nl' : (lang === 'pl' ? 'pl' : (lang === 'se' ? 'se' : (lang === 'jp' ? 'co.jp' : 'it')))));
         return 'https://www.amazon.' + d + '/dp/B0HRYHGF5K';
       })(),
       'einstein': lang === 'en' ? 'https://www.amazon.com/dp/B0HPG9WFSR' : (lang === 'fr' ? 'https://www.amazon.fr/dp/B0HQ1F1HX8' : (lang === 'es' ? 'https://www.amazon.es/dp/B0HQZJB7V4' : 'https://www.amazon.it/dp/B0HP6YD1CM')),

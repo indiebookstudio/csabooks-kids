@@ -129,7 +129,8 @@ assert(frSlides[2].body.includes('3'), 'FR Slide 3: Testo cita 3 storie');
 const esSlides = config.getSlidesForLanguage('es');
 assert(esSlides.length === 3, `Spagnolo: 3 slide previste (trovate: ${esSlides.length})`);
 assert(esSlides[0].id === '01-raccolte', 'ES Slide 1: 01-raccolte');
-assert(esSlides[0].covers.length === 1 && esSlides[0].covers[0].src.includes('csa-volume-1-es.png'), 'ES Slide 1: Copertina Colección Vol. 1 ES');
+assert(esSlides[0].covers.length === 2 && esSlides[0].covers.every((cover, index) =>
+  cover.src.endsWith(`csa-volume-${index + 1}-es.png`)), 'ES Slide 1: copertine Vol. 1 e Vol. 2 in spagnolo');
 assert(esSlides[0].actions.length === 1 && esSlides[0].actions[0].text === 'Descubrir', 'ES Slide 1: Pulsante "Descubrir" presente');
 assert(esSlides[1].id === '02-einstein', 'ES Slide 2: 02-einstein');
 assert(esSlides[2].id === '03-collana', 'ES Slide 3: 03-collana');

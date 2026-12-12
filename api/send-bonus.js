@@ -33,6 +33,13 @@ const CONFIG = {
 function getVolumeAssets(volNum, lang) {
   const normLang = (lang || 'it').toLowerCase();
   if (volNum === 2) {
+    if (lang === 'es') {
+      return {
+        coverUrl: "https://csabookskids.com/books/csa-vol2/es/cover.png",
+        pdfUrl: "https://csabookskids.com/assets/construction-site-adventures/Bundle.Volume.2/ES/Bonus/Bonus.CSA.Vol.2.pdf",
+        attachmentName: "Bonus-CSA-Volume2-Dibujos-para-Colorear.pdf"
+      };
+    }
     if (normLang === 'fr') {
       return {
         pdfUrl: "https://csabookskids.com/assets/construction-site-adventures/Bundle.Volume.2/FR/Bonus/Bonus.CSA.Vol.2.pdf",
@@ -218,6 +225,10 @@ function buildEmailHtml({ firstName, lastName, lang, volume = 1 }) {
   const safeLast = escapeHtml(lastName || '');
   const volNum = (volume === 2 || volume === '2') ? 2 : 1;
   const volAssets = getVolumeAssets(volNum, emailLangKey);
+  const bookUrl = emailLangKey === 'es'
+    ? `${CONFIG.siteUrl}/cantiere.html?lang=es#book-csa-vol${volNum}`
+    : CONFIG.siteUrl;
+  const catalogUrl = emailLangKey === 'es' ? `${CONFIG.siteUrl}/catalogo.html?lang=es` : CONFIG.siteUrl;
   const subjectText = volNum === 2 ? et.subject.replace(/Vol\.\s*1/g, 'Vol. 2') : et.subject;
   let introText = et.intro;
   if (volNum === 2) {
@@ -272,7 +283,7 @@ function buildEmailHtml({ firstName, lastName, lang, volume = 1 }) {
         <table align="center" border="0" cellpadding="0" cellspacing="0" style="margin: 20px auto; max-width: 200px;">
           <tr>
             <td align="center" style="border-radius: 12px; overflow: hidden; box-shadow: 0 10px 25px rgba(21, 29, 42, 0.18); border: 3px solid #FFFFFF;">
-              <a href="${CONFIG.siteUrl}" target="_blank" style="display: block; text-decoration: none;">
+              <a href="${bookUrl}" target="_blank" style="display: block; text-decoration: none;">
                 <img src="${volAssets.coverUrl}" alt="${et.coverAlt}${volNum}" width="200" style="width: 100%; max-width: 200px; height: auto; display: block; border: 0;" />
               </a>
             </td>
@@ -286,6 +297,10 @@ function buildEmailHtml({ firstName, lastName, lang, volume = 1 }) {
           </span>
         </div>
 
+        ${emailLangKey === 'es' ? `<p style="margin: 0 0 24px;">
+          <a href="${volAssets.pdfUrl}" style="color: #9c3518; font-weight: 700;">Descargar el PDF con los dibujos para colorear</a>
+        </p>` : ''}
+
         <!-- Box CTA Scopri Libri -->
         <table align="center" border="0" cellpadding="0" cellspacing="0" width="100%" style="background-color: #FFF9F2; border: 1.5px solid #FED7AA; border-radius: 16px; margin: 26px 0;">
           <tr>
@@ -296,7 +311,7 @@ function buildEmailHtml({ firstName, lastName, lang, volume = 1 }) {
               <p style="margin: 0 0 18px 0; color: #7C2D12; font-size: 14px; line-height: 1.55;">
                 ${et.ctaDesc}
               </p>
-              <a href="${CONFIG.siteUrl}" target="_blank" style="display: inline-block; background: linear-gradient(135deg, #F05A28 0%, #D94818 100%); background-color: #F05A28; color: #FFFFFF !important; text-decoration: none; font-size: 14px; font-weight: 800; padding: 14px 28px; border-radius: 50px; text-transform: uppercase; letter-spacing: 0.05em; box-shadow: 0 5px 16px rgba(240, 90, 40, 0.35);">
+              <a href="${catalogUrl}" target="_blank" style="display: inline-block; background: linear-gradient(135deg, #F05A28 0%, #D94818 100%); background-color: #F05A28; color: #FFFFFF !important; text-decoration: none; font-size: 14px; font-weight: 800; padding: 14px 28px; border-radius: 50px; text-transform: uppercase; letter-spacing: 0.05em; box-shadow: 0 5px 16px rgba(240, 90, 40, 0.35);">
                 ${et.ctaBtn}
               </a>
             </td>

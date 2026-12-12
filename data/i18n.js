@@ -24,7 +24,7 @@ window.SITE_I18N = {
       "title": "Esplora i nostri mondi",
       "subtitle": "Quattro aree editoriali per nutrire l'immaginazione, il pensiero scientifico e la creatività di ogni età.",
       "exploreBtn": "Scopri i libri",
-      "comingSoonBadge": "In preparazione",
+      "schoolAgeBadge": "6-8 ANNI",
       "cantiereTitle": "Le Avventure del Cantiere",
       "cantiereDesc": "Benny, Rudy, Leo, Bruno, Nina e Rino. Raccolte speciali, storie illustrate in rima, amicizia e grandi macchine.",
       "cantiereAlt": "Le Avventure del Cantiere: Benny l'escavatore, Rudy la ruspa e Nina la betoniera",
@@ -32,7 +32,7 @@ window.SITE_I18N = {
       "scienzaDesc": "Einstein, dinosauri, spazio e grandi misteri della natura documentati su fonti storiche e scientifiche reali.",
       "scienzaAlt": "Scienza e curiosità: la mascotte Otto con telescopio e pianeti",
       "scuolaTitle": "Per la scuola",
-      "scuolaDesc": "La Bussola Misteriosa: giochi logici, matematica per la primaria e strumenti didattici per allenare la mente.",
+      "scuolaDesc": "Missione Matematica · La collana di Clara Musicco per ripassare la matematica della scuola primaria attraverso storie da leggere e giocare.",
       "scuolaAlt": "Per la scuola: Mira, Leo e Peperino con la bussola misteriosa",
       "creativitaTitle": "Da colorare e creare",
       "creativitaDesc": "Album attivi e creativi con illustrazioni d'autore da colorare, giochi, labirinti e curiosità culturali.",
@@ -46,8 +46,7 @@ window.SITE_I18N = {
       "buyAmazon": "Acquista su Amazon",
       "comingSoon": "Disponibile a breve su Amazon",
       "viewDetails": "Dettagli e anteprima",
-      "readSample": "Sfoglia l'anteprima",
-      "paperbackBadge": "Copertina flessibile"
+      "readSample": "Sfoglia l'anteprima"
     },
     "ages": {
       "eyebrow": "Fasce d'Età",
@@ -108,7 +107,11 @@ window.SITE_I18N = {
       "authorLabel": "Autore:",
       "ageLabel": "Età consigliata:",
       "formatLabel": "Formato:",
-      "paperback": "Copertina flessibile"
+      "print": {
+        "label": "Edizione",
+        "colori": "A colori",
+        "bn": "In bianco e nero"
+      }
     },
     "about": {
       "eyebrow": "Chi Siamo",
@@ -119,7 +122,7 @@ window.SITE_I18N = {
       "marcoRole": "Autore de «Le Avventure del Cantiere» e «Fano col naso all'insù»",
       "marcoBio": "Autore e ideatore della collana 'Le Avventure del Cantiere', Marco ha trasformato la passione reale di suo figlio per escavatori, ruspe e camion in una serie internazionale di storie in rima amate da migliaia di famiglie. Con 'Fano col naso all'insù' ha unito l'arte dell'illustrazione alla riscoperta delle radici storiche e architettoniche della sua terra.",
       "claraTitle": "Clara Musicco",
-      "claraRole": "Autrice di «Einstein, questa te la sei persa!» e della collana «La Bussola Misteriosa»",
+      "claraRole": "Autrice di «Einstein, questa te la sei persa!» e della collana «Missione Matematica»",
       "claraBio": "Autrice e appassionata divulgatrice scientifica, Clara cura le collane dedicate alla scoperta, alla scienza e al supporto scolastico. Con uno stile brillante, rigoroso e coinvolgente, traduce le grandi conquiste della ricerca e le sfide didattiche in avventure entusiasmanti per giovani menti curiose.",
       "valuesTitle": "I nostri pilastri editoriali",
       "val1Title": "Rigore e Meraviglia",
@@ -147,7 +150,6 @@ window.SITE_I18N = {
       "privacy": "Privacy Policy",
       "terms": "Note legali",
       "permanentQr": "Contenuti QR Code stampati nei libri",
-      "amazonDisclaimer": "Acquisti ufficiali garantiti in esclusiva su Amazon in edizione paperback.",
       "cantierePitch": "Le Avventure del Cantiere di Marco Salucci.",
       "scienzaPitch": "Collana Scienza e curiosità di Clara Musicco.",
       "colorarePitch": "Collana da colorare e creare di Marco Salucci.",
@@ -181,7 +183,7 @@ window.SITE_I18N = {
       "ctaRaccolte": "Scopri le Raccolte Vol. 1 e 2",
       "ctaCharacters": "I Personaggi",
       "raccolteTitle": "Quattro storie complete in ogni volume",
-      "raccolteSubtitle": "Edizioni speciali in grande formato (21,5 × 28 cm) con testi in rima, copertina flessibile di pregio e codici QR con contenuti multimediali in regalo.",
+      "raccolteSubtitle": "Edizioni speciali in grande formato (21,5 × 28 cm) con testi in rima e codici QR con contenuti multimediali in regalo.",
       "episodesTitle": "Tutti i 10 Episodi Singoli",
       "episodesSubtitle": "Tutte le 10 singole storie illustrate in rima per bambini 2-5 anni. Dalla missione nella Savana alla nuova avventura di SOS Natale!",
       "charactersTitle": "Incontra i protagonisti",
@@ -242,7 +244,7 @@ window.SITE_I18N = {
       "heroSubtitle": "Materiali di apprendimento, esercizi e sfide logiche per consolidare le competenze scolastiche dei bambini con entusiasmo, chiarezza e metodo.",
       "compassTitle": "La Bussola Misteriosa",
       "compassSubtitle": "In arrivo per il nuovo anno scolastico",
-      "projectDesc": "Un progetto didattico firmato da Clara Musicco per trasformare le materie scolastiche in un'avventura da vivere e comprendere.",
+      "projectDesc": "La collana di Clara Musicco per ripassare la matematica della scuola primaria attraverso storie da leggere e giocare.",
       "subjectMath": "Materia: Matematica",
       "grade2": "Classe: 2ª Primaria",
       "age78": "Età: 7–8 anni",
@@ -281,7 +283,7 @@ window.SITE_I18N = {
       "title": "Explore our book collections",
       "subtitle": "Four distinct worlds designed to nurture imagination, scientific curiosity, and creativity.",
       "exploreBtn": "Discover the books",
-      "comingSoonBadge": "Coming Soon",
+      "schoolAgeBadge": "Ages 6–8",
       "cantiereTitle": "Construction Site Adventures",
       "cantiereDesc": "Benny, Rudy, Leo, Bruno, Nina and Rino. Rhyming illustrated stories of big machines, teamwork and friendship.",
       "cantiereAlt": "Construction Site Adventures: Benny the excavator, Rudy the bulldozer and Nina the mixer",
@@ -289,7 +291,7 @@ window.SITE_I18N = {
       "scienzaDesc": "Einstein, dinosaurs, deep space and wonders of nature verified with real scientific and historical research.",
       "scienzaAlt": "Science and Curiosity: mascot Otto the octopus with telescope and stars",
       "scuolaTitle": "For School & Learning",
-      "scuolaDesc": "The Mysterious Compass: logic games, primary math, and engaging learning tools to sharpen young minds.",
+      "scuolaDesc": "Missione Matematica · Clara Musicco’s series of interactive stories for practising primary school maths. The book is in Italian.",
       "scuolaAlt": "For School: Mira, Leo and Peperino with the mysterious compass",
       "creativitaTitle": "Coloring & Creativity",
       "creativitaDesc": "Active coloring books featuring original hand-drawn artwork, puzzles, mazes and cultural trivia.",
@@ -303,8 +305,7 @@ window.SITE_I18N = {
       "buyAmazon": "Buy on Amazon",
       "comingSoon": "Coming soon to Amazon",
       "viewDetails": "Details & preview",
-      "readSample": "Look Inside",
-      "paperbackBadge": "Paperback"
+      "readSample": "Look Inside"
     },
     "ages": {
       "eyebrow": "Age Groups",
@@ -365,7 +366,11 @@ window.SITE_I18N = {
       "authorLabel": "Author:",
       "ageLabel": "Target Age:",
       "formatLabel": "Format:",
-      "paperback": "Paperback"
+      "print": {
+        "label": "Edition",
+        "colori": "Color",
+        "bn": "Black and white"
+      }
     },
     "about": {
       "eyebrow": "About Us",
@@ -404,7 +409,6 @@ window.SITE_I18N = {
       "privacy": "Privacy Policy",
       "terms": "Terms of Use",
       "permanentQr": "Printed QR Code Content Area",
-      "amazonDisclaimer": "Guaranteed official purchases exclusively on Amazon in paperback edition.",
       "cantierePitch": "Construction Site Adventures by Marco Salucci.",
       "scienzaPitch": "Science & Wonder collection by Clara Musicco.",
       "colorarePitch": "Coloring and creativity collection by Marco Salucci.",
@@ -438,7 +442,7 @@ window.SITE_I18N = {
       "ctaRaccolte": "Discover Collections Vol. 1 & 2",
       "ctaCharacters": "Meet the Characters",
       "raccolteTitle": "Four complete stories in every volume",
-      "raccolteSubtitle": "Special large format editions (21.5 × 28 cm) with rhyming texts, premium paperback finish, and bonus multimedia QR codes.",
+      "raccolteSubtitle": "Special large format editions (21.5 × 28 cm) with rhyming texts, and bonus multimedia QR codes.",
       "episodesTitle": "All 8 Single Episodes",
       "episodesSubtitle": "All 8 rhyming picture books for children ages 2–5. Engaging stories of teamwork and friendship.",
       "charactersTitle": "Meet the protagonists",
@@ -499,7 +503,7 @@ window.SITE_I18N = {
       "heroSubtitle": "Learning resources, exercises, and logic puzzles designed to strengthen school skills with enthusiasm, clarity, and solid method.",
       "compassTitle": "The Mysterious Compass",
       "compassSubtitle": "Coming soon for the new school year",
-      "projectDesc": "An educational project created by Clara Musicco to transform school subjects into an exciting adventure to experience and understand.",
+      "projectDesc": "Clara Musicco’s series of interactive stories for practising primary school maths. The book is in Italian.",
       "subjectMath": "Subject: Mathematics",
       "grade2": "Grade: 2nd Grade",
       "age78": "Age: Ages 7–8",
@@ -538,7 +542,7 @@ window.SITE_I18N = {
       "title": "Entdecke unsere Bücherwelten",
       "subtitle": "Vier Buchreihen, sorgfältig gestaltet, um Fantasie, Neugier und Forschergeist zu wecken.",
       "exploreBtn": "Bücher entdecken",
-      "comingSoonBadge": "In Vorbereitung",
+      "schoolAgeBadge": "6–8 Jahre",
       "cantiereTitle": "Baustellen-Abenteuer",
       "cantiereDesc": "Benny, Rudy, Leo, Bruno, Nina und Rino. Illustrierte Reimgeschichten über Freundschaft und Baustellenfahrzeuge.",
       "cantiereAlt": "Baustellen-Abenteuer: Bagger Benny, Planierraupe Rudy und Betonmischer Nina",
@@ -546,7 +550,7 @@ window.SITE_I18N = {
       "scienzaDesc": "Einstein, Dinosaurier, das Weltall und Naturwunder – fundiert belegt durch echte wissenschaftliche Forschung.",
       "scienzaAlt": "Wissenschaft und Neugier: Krake Otto mit Teleskop und Planeten",
       "scuolaTitle": "Für die Schule",
-      "scuolaDesc": "Der Geheimnisvolle Kompass: Denkspiele, Grundschulmathematik und spielerische Übungen für den Verstand.",
+      "scuolaDesc": "Missione Matematica · Clara Musiccos Reihe mit interaktiven Geschichten für Grundschulmathematik. Das Buch ist auf Italienisch.",
       "scuolaAlt": "Für die Schule: Mira, Leo und Peperino mit dem geheimnisvollen Kompass",
       "creativitaTitle": "Malen & Gestalten",
       "creativitaDesc": "Kreative Mal- und Entdeckerhefte mit handgezeichneten Bildern, Labyrinthen und spannenden Stadtgeschichten.",
@@ -560,8 +564,7 @@ window.SITE_I18N = {
       "buyAmazon": "Bei Amazon kaufen",
       "comingSoon": "Demnächst bei Amazon",
       "viewDetails": "Details & Vorschau",
-      "readSample": "Blick ins Buch",
-      "paperbackBadge": "Taschenbuch"
+      "readSample": "Blick ins Buch"
     },
     "ages": {
       "eyebrow": "Altersstufen",
@@ -622,7 +625,11 @@ window.SITE_I18N = {
       "authorLabel": "Autor:",
       "ageLabel": "Altersempfehlung:",
       "formatLabel": "Format:",
-      "paperback": "Taschenbuch"
+      "print": {
+        "label": "Ausgabe",
+        "colori": "In Farbe",
+        "bn": "Schwarz-Weiß"
+      }
     },
     "about": {
       "eyebrow": "Über Uns",
@@ -661,7 +668,6 @@ window.SITE_I18N = {
       "privacy": "Datenschutzerklärung",
       "terms": "Nutzungsbedingungen",
       "permanentQr": "Permanenter QR-Code-Bereich aus den Büchern",
-      "amazonDisclaimer": "Garantierte offizielle Käufe exklusiv auf Amazon in der Taschenbuchausgabe.",
       "cantierePitch": "Die Baustellen-Abenteuer von Marco Salucci.",
       "scienzaPitch": "Reihe Wissenschaft und Wunder von Clara Musicco.",
       "colorarePitch": "Mal- und Kreativreihe von Marco Salucci.",
@@ -695,7 +701,7 @@ window.SITE_I18N = {
       "ctaRaccolte": "Entdecke die Sammelbände Band 1 & 2",
       "ctaCharacters": "Die Charaktere",
       "raccolteTitle": "Vier vollständige Geschichten in jedem Band",
-      "raccolteSubtitle": "Besondere Großformat-Ausgaben (21,5 × 28 cm) mit Reimen, edlem Taschenbucheinband und Bonus-QR-Codes.",
+      "raccolteSubtitle": "Besondere Großformat-Ausgaben (21,5 × 28 cm) mit Reimen und Bonus-QR-Codes.",
       "episodesTitle": "Alle einzelnen Episoden",
       "episodesSubtitle": "Alle einzelnen Reimbilderbücher für Kinder von 2–5 Jahren. Farbenfroh, lehrreich und voller Herz.",
       "charactersTitle": "Triff die Helden",
@@ -756,7 +762,7 @@ window.SITE_I18N = {
       "heroSubtitle": "Lernmaterialien, Übungen und logische Herausforderungen zur Festigung des Schulstoffs mit Begeisterung, Klarheit und Methode.",
       "compassTitle": "Der geheimnisvolle Kompass",
       "compassSubtitle": "Demnächst zum neuen Schuljahr",
-      "projectDesc": "Ein pädagogisches Projekt von Clara Musicco, um Schulfächer in ein faszinierendes Abenteuer zu verwandeln.",
+      "projectDesc": "Clara Musiccos Reihe mit interaktiven Geschichten für Grundschulmathematik. Das Buch ist auf Italienisch.",
       "subjectMath": "Fach: Mathematik",
       "grade2": "Klasse: 2. Grundschulklasse",
       "age78": "Alter: 7–8 Jahre",
@@ -795,7 +801,7 @@ window.SITE_I18N = {
       "title": "Explorez nos mondes",
       "subtitle": "Quatre collections soigneusement pensées pour éveiller la curiosité et l'imagination à chaque âge.",
       "exploreBtn": "Découvrir les livres",
-      "comingSoonBadge": "Bientôt disponible",
+      "schoolAgeBadge": "6–8 ans",
       "cantiereTitle": "Les Aventures du Chantier",
       "cantiereDesc": "Benny, Rudy, Léo, Bruno, Nina et Rino. Histoires illustrées en rimes, amitié et grands engins de chantier.",
       "cantiereAlt": "Les Aventures du Chantier : Benny l'excavateur, Rudy le bulldozer et Nina la bétonnière",
@@ -803,7 +809,7 @@ window.SITE_I18N = {
       "scienzaDesc": "Einstein, dinosaures, espace et mystères de la nature appuyés par de vraies découvertes scientifiques.",
       "scienzaAlt": "Science et Curiosité : la mascotte Otto avec télescope et planètes",
       "scuolaTitle": "Pour l'école",
-      "scuolaDesc": "La Boussole Mystérieuse : énigmes logiques, maths du primaire et outils stimulants pour aiguiser l'esprit.",
+      "scuolaDesc": "Missione Matematica · La collection de Clara Musicco pour réviser les maths du primaire à travers des histoires interactives. Le livre est en italien.",
       "scuolaAlt": "Pour l'école : Mira, Léo et Peperino avec la boussole mystérieuse",
       "creativitaTitle": "Coloriage & Création",
       "creativitaDesc": "Albums de coloriage créatifs avec illustrations originales, jeux d'observation, labyrinthes et découvertes.",
@@ -817,8 +823,7 @@ window.SITE_I18N = {
       "buyAmazon": "Acheter sur Amazon",
       "comingSoon": "Bientôt disponible sur Amazon",
       "viewDetails": "Détails & extrait",
-      "readSample": "Feilleter l'extrait",
-      "paperbackBadge": "Broché"
+      "readSample": "Feilleter l'extrait"
     },
     "ages": {
       "eyebrow": "Tranches d'Âge",
@@ -879,7 +884,11 @@ window.SITE_I18N = {
       "authorLabel": "Auteur :",
       "ageLabel": "Âge conseillé :",
       "formatLabel": "Format :",
-      "paperback": "Broché"
+      "print": {
+        "label": "Édition",
+        "colori": "En couleurs",
+        "bn": "En noir et blanc"
+      }
     },
     "about": {
       "eyebrow": "Qui Sommes-Nous",
@@ -918,7 +927,6 @@ window.SITE_I18N = {
       "privacy": "Politique de confidentialité",
       "terms": "Mentions légales",
       "permanentQr": "Espace QR Codes permanents imprimés dans les livres",
-      "amazonDisclaimer": "Achats officiels garantis exclusivement sur Amazon en édition brochée.",
       "cantierePitch": "Les Aventures du Chantier par Marco Salucci.",
       "scienzaPitch": "Collection Science et curiosité par Clara Musicco.",
       "colorarePitch": "Collection à colorier et créer par Marco Salucci.",
@@ -952,7 +960,7 @@ window.SITE_I18N = {
       "ctaRaccolte": "Découvrez les recueils Vol. 1 & 2",
       "ctaCharacters": "Les Personnages",
       "raccolteTitle": "Quatre histoires complètes dans chaque volume",
-      "raccolteSubtitle": "Éditions spéciales grand format (21,5 × 28 cm) avec textes rimés, couverture souple de qualité et QR codes multimédias offerts.",
+      "raccolteSubtitle": "Éditions spéciales grand format (21,5 × 28 cm) avec textes rimés et QR codes multimédias offerts.",
       "episodesTitle": "Les 3 Épisodes Disponibles",
       "episodesSubtitle": "Les 3 albums illustrés en rimes disponibles pour les enfants de 2 à 5 ans. Belles histoires d'amitié et de coopération.",
       "charactersTitle": "Rencontrez les héros",
@@ -1013,7 +1021,7 @@ window.SITE_I18N = {
       "heroSubtitle": "Supports d'apprentissage, exercices et défis logiques pour consolider les compétences scolaires avec enthousiasme, clarté et méthode.",
       "compassTitle": "La Boussole Mystérieuse",
       "compassSubtitle": "Bientôt disponible pour la rentrée scolaire",
-      "projectDesc": "Un projet pédagogique signé Clara Musicco pour transformer les matières scolaires en une aventure captivante.",
+      "projectDesc": "La collection de Clara Musicco pour réviser les maths du primaire à travers des histoires interactives. Le livre est en italien.",
       "subjectMath": "Matière : Mathématiques",
       "grade2": "Niveau : CE1 (2e primaire)",
       "age78": "Âge : 7–8 ans",
@@ -1052,7 +1060,7 @@ window.SITE_I18N = {
       "title": "Explora nuestros mundos",
       "subtitle": "Cuatro universos diseñados para alimentar la imaginación y la curiosidad científica en cada etapa.",
       "exploreBtn": "Descubrir los libros",
-      "comingSoonBadge": "En preparación",
+      "schoolAgeBadge": "6–8 años",
       "cantiereTitle": "Las Aventuras de la Construcción",
       "cantiereDesc": "Benny, Rudy, Leo, Bruno, Nina y Rino. Historias ilustradas en rima sobre amistad y grandes máquinas.",
       "cantiereAlt": "Las Aventuras de la Construcción: Benny la excavadora, Rudy el bulldozer y Nina la hormigonera",
@@ -1060,7 +1068,7 @@ window.SITE_I18N = {
       "scienzaDesc": "Einstein, dinosaurios, el espacio y grandes misteros documentados con descubrimientos científicos reales.",
       "scienzaAlt": "Ciencia y Curiosidad: la mascota Otto con telescopio y planetas",
       "scuolaTitle": "Para la Escuela",
-      "scuolaDesc": "La Brújula Misteriosa: retos lógicos, matemáticas de primaria y herramientas didácticas divertidas.",
+      "scuolaDesc": "Missione Matematica · La colección de Clara Musicco para repasar las matemáticas de Primaria con cuentos interactivos. El libro está en italiano.",
       "scuolaAlt": "Para la Escuela: Mira, Leo y Peperino con la brújula misteriosa",
       "creativitaTitle": "Para Colorear y Crear",
       "creativitaDesc": "Cuadernos creativos de colorear con dibujos originales a mano alzada, pasatiempos, laberintos y curiosidades.",
@@ -1074,8 +1082,7 @@ window.SITE_I18N = {
       "buyAmazon": "Comprar en Amazon",
       "comingSoon": "Próximamente en Amazon",
       "viewDetails": "Detalles y vista previa",
-      "readSample": "Hojea el libro",
-      "paperbackBadge": "Tapa blanda"
+      "readSample": "Hojea el libro"
     },
     "ages": {
       "eyebrow": "Edades",
@@ -1136,7 +1143,11 @@ window.SITE_I18N = {
       "authorLabel": "Autor:",
       "ageLabel": "Edad recomendada:",
       "formatLabel": "Formato:",
-      "paperback": "Tapa blanda"
+      "print": {
+        "label": "Edición",
+        "colori": "A color",
+        "bn": "En blanco y negro"
+      }
     },
     "about": {
       "eyebrow": "Quiénes Somos",
@@ -1175,7 +1186,6 @@ window.SITE_I18N = {
       "privacy": "Política de privacidad",
       "terms": "Términos de uso",
       "permanentQr": "Área de códigos QR permanentes impresos en los libros",
-      "amazonDisclaimer": "Compras oficiales garantizadas exclusivamente en Amazon en edición de bolsillo.",
       "cantierePitch": "Las Aventuras de la Construcción de Marco Salucci.",
       "scienzaPitch": "Colección Ciencia y curiosidad de Clara Musicco.",
       "colorarePitch": "Colección para colorear y crear de Marco Salucci.",
@@ -1209,15 +1219,15 @@ window.SITE_I18N = {
       "ctaRaccolte": "Descubre las colecciones Vol. 1 y 2",
       "ctaCharacters": "Los Personajes",
       "raccolteTitle": "Cuatro historias completas en cada volumen",
-      "raccolteSubtitle": "Ediciones especiales en gran formato (21,5 × 28 cm) con textos en rima, portada rústica de calidad y códigos QR con contenidos multimedia de regalo.",
+      "raccolteSubtitle": "Ediciones especiales en gran formato (21,5 × 28 cm) con textos en rima y códigos QR con contenidos multimedia de regalo.",
       "episodesTitle": "Todos los episodios individuales",
       "episodesSubtitle": "Todas las historias ilustradas en rima para niños de 2 a 5 años. Grandes lecciones de amistad y trabajo en equipo.",
       "charactersTitle": "Conoce a los protagonistas",
       "charactersSubtitle": "Cada vehículo tiene un carácter único y positivo con el que los niños se identifican al instante.",
       "bennyTitle": "Benny la excavadora",
       "bennyDesc": "Excavadora entusiasta e incansable, un fiel amigo dispuesto a ayudar a todos.",
-      "rudyTitle": "Rudy la excavadora",
-      "rudyDesc": "Fuerte y rápida, mueve montones de arena y rocas con alegre energía.",
+      "rudyTitle": "Rudy el bulldozer",
+      "rudyDesc": "Fuerte y rápido, mueve montones de arena y rocas con alegre energía.",
       "leoTitle": "Leo la grúa",
       "leoDesc": "Amable y muy alta, observa desde arriba y cuida con cariño los nidos de la obra.",
       "brunoTitle": "Bruno el camión",
@@ -1228,10 +1238,10 @@ window.SITE_I18N = {
       "rinoDesc": "Calma y reflexiva, allana el terreno y vigila al equipo durante la noche.",
       "mediaTitle": "Escucha y mira las historias en cualquier lugar",
       "watchYouTube": "Ver en YouTube",
-      "vol1Title": "Las Aventuras de la Construcción — Colección Vol. 1",
-      "vol1Pitch": "Incluye 4 historias: Benny la excavadora, Rudy la excavadora, Leo la grúa y Bruno el camión. Código QR con video-lectura y dibujos para colorear.",
-      "vol2Title": "Las Aventuras de la Construcción — Colección Vol. 2",
-      "vol2Pitch": "Incluye 4 historias: Benny y las monedas romanas, Nina la hormigonera, Rino la apisonadora y Leo y el herrerillo. Código QR con extras exclusivos.",
+      "vol1Title": "Las Aventuras de la Obra Vol. 1",
+      "vol1Pitch": "Incluye 4 cuentos: Benny la excavadora, Rudy el bulldozer, Leo la grúa y Bruno el camión. Códigos QR con audiolibros, video-lectura y dibujos para colorear.",
+      "vol2Title": "Las Aventuras de la Obra Vol. 2",
+      "vol2Pitch": "Cuatro cuentos para compartir en familia con Benny, Nina, Rino y Leo. Incluye códigos QR con audiocuentos, vídeos narrados y dibujos para colorear.",
       "ctaEpisodes": "Explorar los episodios"
     },
     "scienzaPage": {
@@ -1270,7 +1280,7 @@ window.SITE_I18N = {
       "heroSubtitle": "Materiales de aprendizaje, ejercicios y retos lógicos para afianzar competencias escolares con entusiasmo, claridad y método.",
       "compassTitle": "La Brújula Misteriosa",
       "compassSubtitle": "Próximamente para el nuevo curso escolar",
-      "projectDesc": "Un proyecto pedagógico de Clara Musicco para convertir las asignaturas en una aventura emocionante.",
+      "projectDesc": "La colección de Clara Musicco para repasar las matemáticas de Primaria con cuentos interactivos. El libro está en italiano.",
       "subjectMath": "Asignatura: Matemáticas",
       "grade2": "Curso: 2º de Primaria",
       "age78": "Edad: 7–8 años",
@@ -1309,7 +1319,7 @@ window.SITE_I18N = {
       "title": "Ontdek onze boekenwerelden",
       "subtitle": "Vier thematische series om de verbeelding, wetenschappelijke nieuwsgierigheid en creativiteit te prikkelen.",
       "exploreBtn": "Ontdek de boeken",
-      "comingSoonBadge": "Binnenkort beschikbaar",
+      "schoolAgeBadge": "6–8 jaar",
       "cantiereTitle": "Bouwplaats Avonturen",
       "cantiereDesc": "Benny, Rudy, Leo, Bruno, Nina en Rino. Geïllustreerde rijmverhalen over vriendschap en grote machines.",
       "cantiereAlt": "Bouwplaats Avonturen: Benny de graafmachine, Rudy de bulldozer en Nina de betonmolen",
@@ -1317,7 +1327,7 @@ window.SITE_I18N = {
       "scienzaDesc": "Einstein, dinosauriërs, de ruimte en natuurwonderen gebaseerd op echt wetenschappelijk onderzoek.",
       "scienzaAlt": "Wetenschap en Nieuwsgierigheid: mascotte Otto met telescoop en planeten",
       "scuolaTitle": "Voor School",
-      "scuolaDesc": "Het Mystieke Kompas: logische puzzels, basisschool rekenen en inspirerende oefeningen.",
+      "scuolaDesc": "Missione Matematica · De reeks van Clara Musicco om met interactieve verhalen rekenen te oefenen. Het boek is in het Italiaans.",
       "scuolaAlt": "Voor School: Mira, Leo en Peperino met het mystieke kompas",
       "creativitaTitle": "Kleur & Creativiteit",
       "creativitaDesc": "Kleurboeken vol unieke tekeningen, doolhoven, spelletjes en culturele ontdekkingen.",
@@ -1331,8 +1341,7 @@ window.SITE_I18N = {
       "buyAmazon": "Koop op Amazon",
       "comingSoon": "Binnenkort op Amazon",
       "viewDetails": "Details & inkijkexemplaar",
-      "readSample": "Inkijkexemplaar",
-      "paperbackBadge": "Paperback"
+      "readSample": "Inkijkexemplaar"
     },
     "ages": {
       "eyebrow": "Leeftijden",
@@ -1393,7 +1402,11 @@ window.SITE_I18N = {
       "authorLabel": "Auteur:",
       "ageLabel": "Leeftijdsadvies:",
       "formatLabel": "Formaat:",
-      "paperback": "Paperback"
+      "print": {
+        "label": "Editie",
+        "colori": "In kleur",
+        "bn": "In zwart-wit"
+      }
     },
     "about": {
       "eyebrow": "Over Ons",
@@ -1432,7 +1445,6 @@ window.SITE_I18N = {
       "privacy": "Privacybeleid",
       "terms": "Gebruiksvoorwaarden",
       "permanentQr": "Permanente QR-code pagina's uit de boeken",
-      "amazonDisclaimer": "Gegarandeerde officiële aankopen exclusief op Amazon in paperbackeditie.",
       "cantierePitch": "De Bouwplaats Avonturen van Marco Salucci.",
       "scienzaPitch": "Wetenschap & Verwondering collectie van Clara Musicco.",
       "colorarePitch": "Kleur- en knutselcollectie van Marco Salucci.",
@@ -1466,7 +1478,7 @@ window.SITE_I18N = {
       "ctaRaccolte": "Ontdek verzamelbundels Vol. 1 & 2",
       "ctaCharacters": "De Personages",
       "raccolteTitle": "Vier complete verhalen in elk deel",
-      "raccolteSubtitle": "Speciale grootformaat edities (21,5 × 28 cm) met rijmteksten, luxe paperback en gratis multimedia QR-codes.",
+      "raccolteSubtitle": "Speciale grootformaat edities (21,5 × 28 cm) met rijmteksten en gratis multimedia QR-codes.",
       "episodesTitle": "Alle 8 losse afleveringen",
       "episodesSubtitle": "Alle 8 geïllustreerde rijmverhalen voor kinderen van 2–5 jaar. Kleurrijke verhalen over vriendschap en samenwerking.",
       "charactersTitle": "Ontmoet de personages",
@@ -1527,7 +1539,7 @@ window.SITE_I18N = {
       "heroSubtitle": "Leermiddelen, oefeningen en logische puzzels om schoolvaardigheden met plezier, helderheid en methode te versterken.",
       "compassTitle": "Het Mystieke Kompas",
       "compassSubtitle": "Binnenkort beschikbaar voor het nieuwe schooljaar",
-      "projectDesc": "Een pedagogisch project van Clara Musicco om schoolvakken om te toveren in een boeiend avontuur.",
+      "projectDesc": "De reeks van Clara Musicco om met interactieve verhalen rekenen te oefenen. Het boek is in het Italiaans.",
       "subjectMath": "Vak: Rekenen & Wiskunde",
       "grade2": "Klas: Groep 4 (2e leerjaar)",
       "age78": "Leeftijd: 7–8 jaar",
@@ -1566,7 +1578,7 @@ window.SITE_I18N = {
       "title": "Poznaj nasze serie",
       "subtitle": "Cztery serie stworzone z pasją, by rozwijać wyobraźnię i pasję do wiedzy na każdym etapie rozwoju.",
       "exploreBtn": "Odkryj książki",
-      "comingSoonBadge": "W przygotowaniu",
+      "schoolAgeBadge": "6–8 lat",
       "cantiereTitle": "Przygody na Placu Budowy",
       "cantiereDesc": "Benny, Rudy, Leo, Bruno, Nina i Rino. Rymowane opowieści o przyjaźni, współpracy i maszynach budowlanych.",
       "cantiereAlt": "Przygody na Placu Budowy: koparka Benny, spychacz Rudy i betoniarka Nina",
@@ -1574,7 +1586,7 @@ window.SITE_I18N = {
       "scienzaDesc": "Einstein, dinozaury, kosmos i niezwykłe tajemnice przyrody poparte prawdziwymi odkryciami naukowymi.",
       "scienzaAlt": "Nauka i Ciekawostki: maskotka Otto z teleskopem i planetami",
       "scuolaTitle": "Dla Szkoły",
-      "scuolaDesc": "Tajemniczy Kompas: łamigłówki logiczne, matematyka wczesnoszkolna i ćwiczenia rozwijające myślenie.",
+      "scuolaDesc": "Missione Matematica · Seria Clary Musicco do powtórek z matematyki poprzez interaktywne opowieści. Książka jest po włosku.",
       "scuolaAlt": "Dla Szkoły: Mira, Leo i Peperino z tajemniczym kompasem",
       "creativitaTitle": "Kolorowanie i Twórczość",
       "creativitaDesc": "Kreatywne kolorowanki z autorskimi ilustracjami, labiryntami, grami i ciekawostkami historycznymi.",
@@ -1588,8 +1600,7 @@ window.SITE_I18N = {
       "buyAmazon": "Kup na Amazon",
       "comingSoon": "Wkrótce na Amazon",
       "viewDetails": "Szczegóły i podgląd",
-      "readSample": "Zajrzyj do środka",
-      "paperbackBadge": "Miękka oprawa"
+      "readSample": "Zajrzyj do środka"
     },
     "ages": {
       "eyebrow": "Grupy Wiekowe",
@@ -1650,7 +1661,11 @@ window.SITE_I18N = {
       "authorLabel": "Autor:",
       "ageLabel": "Zalecany wiek:",
       "formatLabel": "Format:",
-      "paperback": "Miękka oprawa"
+      "print": {
+        "label": "Wydanie",
+        "colori": "Kolorowe",
+        "bn": "Czarno-białe"
+      }
     },
     "about": {
       "eyebrow": "O Nas",
@@ -1689,7 +1704,6 @@ window.SITE_I18N = {
       "privacy": "Polityka prywatności",
       "terms": "Regulamin",
       "permanentQr": "Materiały z kodów QR wydrukowanych w książkach",
-      "amazonDisclaimer": "Gwarantowane oficjalne zakupy wyłącznie na Amazon w wydaniu broszurowym.",
       "cantierePitch": "Przygody na Placu Budowy – Marco Salucci.",
       "scienzaPitch": "Seria Nauka i ciekawostki – Clara Musicco.",
       "colorarePitch": "Seria do kolorowania i tworzenia – Marco Salucci.",
@@ -1723,7 +1737,7 @@ window.SITE_I18N = {
       "ctaRaccolte": "Odkryj tomy zbiorcze 1 i 2",
       "ctaCharacters": "Bohaterowie",
       "raccolteTitle": "Cztery kompletne opowieści w każdym tomie",
-      "raccolteSubtitle": "Wydania specjalne w dużym formacie (21,5 × 28 cm) z rymowanym tekstem, miękką oprawą wysokiej jakości i kodami QR z multimediami.",
+      "raccolteSubtitle": "Wydania specjalne w dużym formacie (21,5 × 28 cm) z rymowanym tekstem i kodami QR z multimediami.",
       "episodesTitle": "Wszystkie 8 pojedynczych opowiadań",
       "episodesSubtitle": "Wszystkie 8 rymowanych książeczek z obrazkami dla dzieci w wieku 2–5 lat. Ciepłe historie o przyjaźni i współpracy.",
       "charactersTitle": "Poznaj bohaterów",
@@ -1784,7 +1798,7 @@ window.SITE_I18N = {
       "heroSubtitle": "Materiały dydaktyczne, ćwiczenia i zadania logiczne wspierające naukę szkolną w sposób ciekawy, jasny i metodyczny.",
       "compassTitle": "Tajemniczy Kompas",
       "compassSubtitle": "Wkrótce na nowy rok szkolny",
-      "projectDesc": "Projekt edukacyjny Clary Musicco zamieniający przedmioty szkolne w fascynującą przygodę.",
+      "projectDesc": "Seria Clary Musicco do powtórek z matematyki poprzez interaktywne opowieści. Książka jest po włosku.",
       "subjectMath": "Przedmiot: Matematyka",
       "grade2": "Klasa: 2. klasa szkoły podstawowej",
       "age78": "Wiek: 7–8 lat",
@@ -1823,7 +1837,7 @@ window.SITE_I18N = {
       "title": "Utforska våra bokvärldar",
       "subtitle": "Fyra serier skapade för att ge näring åt fantasi, vetenskaplig nyfikenhet och skaparglädje.",
       "exploreBtn": "Upptäck böckerna",
-      "comingSoonBadge": "Under förberedelse",
+      "schoolAgeBadge": "6–8 år",
       "cantiereTitle": "Byggarbetsplatsens Äventyr",
       "cantiereDesc": "Benny, Rudy, Leo, Bruno, Nina och Rino. Rimmade berättelser om vänskap, samarbete och stora fordon.",
       "cantiereAlt": "Byggarbetsplatsens Äventyr: grävskopan Benny, schaktmaskinen Rudy och cementblandaren Nina",
@@ -1831,7 +1845,7 @@ window.SITE_I18N = {
       "scienzaDesc": "Einstein, dinosaurier, rymden och naturens mysterier baserade på verklig vetenskaplig forskning.",
       "scienzaAlt": "Vetenskap och Nyfikenhet: maskoten Otto med teleskop och planeter",
       "scuolaTitle": "För Skolan",
-      "scuolaDesc": "Den Mystiska Kompassen: klurig logik, grundskolematte och pedagogiska verktyg som väcker nyfikenhet.",
+      "scuolaDesc": "Missione Matematica · Clara Musiccos serie med interaktiva berättelser för att öva matematik. Boken är på italienska.",
       "scuolaAlt": "För Skolan: Mira, Leo och Peperino med den mystiska kompassen",
       "creativitaTitle": "Måla & Skapa",
       "creativitaDesc": "Kreativa målarböcker med originalillustrationer, labyrinter, pyssel och kulturhistoriska upptäckter.",
@@ -1845,8 +1859,7 @@ window.SITE_I18N = {
       "buyAmazon": "Köp på Amazon",
       "comingSoon": "Snart på Amazon",
       "viewDetails": "Detaljer & förhandstitt",
-      "readSample": "Bläddra i boken",
-      "paperbackBadge": "Häftad"
+      "readSample": "Bläddra i boken"
     },
     "ages": {
       "eyebrow": "Åldersgrupper",
@@ -1907,7 +1920,11 @@ window.SITE_I18N = {
       "authorLabel": "Författare:",
       "ageLabel": "Åldersrekommendation:",
       "formatLabel": "Format:",
-      "paperback": "Häftad"
+      "print": {
+        "label": "Utgåva",
+        "colori": "I färg",
+        "bn": "I svartvitt"
+      }
     },
     "about": {
       "eyebrow": "Om Oss",
@@ -1946,7 +1963,6 @@ window.SITE_I18N = {
       "privacy": "Integritetspolicy",
       "terms": "Användarvillkor",
       "permanentQr": "Område för tryckta permanenta QR-koder",
-      "amazonDisclaimer": "Garanterade officiella köp exklusivt på Amazon i pocketutgåva.",
       "cantierePitch": "Byggarbetsplatsens Äventyr av Marco Salucci.",
       "scienzaPitch": "Vetenskap och upptäckter av Clara Musicco.",
       "colorarePitch": "Målar- och pysselserie av Marco Salucci.",
@@ -1980,7 +1996,7 @@ window.SITE_I18N = {
       "ctaRaccolte": "Upptäck samlingsvolymerna Vol. 1 & 2",
       "ctaCharacters": "Karaktärerna",
       "raccolteTitle": "Fyra kompletta berättelser i varje volym",
-      "raccolteSubtitle": "Speciella storformatsutgåvor (21,5 × 28 cm) med rimtexter, högkvalitativt mjukband och multimedia-QR-koder som gåva.",
+      "raccolteSubtitle": "Speciella storformatsutgåvor (21,5 × 28 cm) med rimtexter och multimedia-QR-koder som gåva.",
       "episodesTitle": "Alla 8 enskilda avsnitt",
       "episodesSubtitle": "Alla 8 illustrerade rimmade berättelser för barn 2–5 år. Vackra berättelser om vänskap och samarbete.",
       "charactersTitle": "Träffa karaktärerna",
@@ -2041,7 +2057,7 @@ window.SITE_I18N = {
       "heroSubtitle": "Läromedel, övningar och logiska klurigheter för att stärka skolkunskaper med glädje, klarhet och metod.",
       "compassTitle": "Den Mystiska Kompassen",
       "compassSubtitle": "Kommer snart inför det nya läsåret",
-      "projectDesc": "Ett pedagogiskt projekt av Clara Musicco som gör skolämnen till ett fängslande äventyr.",
+      "projectDesc": "Clara Musiccos serie med interaktiva berättelser för att öva matematik. Boken är på italienska.",
       "subjectMath": "Ämne: Matematik",
       "grade2": "Årskurs: Åk 2",
       "age78": "Ålder: 7–8 år",
@@ -2080,7 +2096,7 @@ window.SITE_I18N = {
       "title": "4つの出版コレクション",
       "subtitle": "子どもの成長と好奇心に寄り添う、個性豊かな4つの絵本シリーズ。",
       "exploreBtn": "本を見る",
-      "comingSoonBadge": "準備中",
+      "schoolAgeBadge": "6〜8歳",
       "cantiereTitle": "工事現場の冒険",
       "cantiereDesc": "ベニー、ルディ、レオ、ブルーノ、ニーナ、リノ。働く車たちの友情と成長を描いた絵本シリーズ。",
       "cantiereAlt": "工事現場の冒険：ショベルカーのベニー、ブルドーザーのルディ、ミキサー車のニーナ",
@@ -2088,7 +2104,7 @@ window.SITE_I18N = {
       "scienzaDesc": "アインシュタイン、恐竜、宇宙、自然の驚異を本物の科学的根拠に基づいて探究する物語。",
       "scienzaAlt": "科学と好奇心：望遠鏡と惑星に囲まれたタコのオットー",
       "scuolaTitle": "学習・学校",
-      "scuolaDesc": "ふしぎなコンパス：論理的思考力を鍛える算数パズルと楽しい学習アクティビティ。",
+      "scuolaDesc": "Missione Matematica · 物語を楽しみながら小学校の算数を復習するクララ・ムジッコのシリーズです。本書はイタリア語です。",
       "scuolaAlt": "学習・学校：ミラ、レオ、ペペリーノとふしぎなコンパス",
       "creativitaTitle": "ぬりえ・工作",
       "creativitaDesc": "手描きの美しいイラスト、迷路、クイズ、文化の発見が詰まった楽しいぬりえ絵本。",
@@ -2102,8 +2118,7 @@ window.SITE_I18N = {
       "buyAmazon": "Amazonで購入",
       "comingSoon": "Amazonにて近日発売",
       "viewDetails": "詳細と試し読み",
-      "readSample": "試し読み",
-      "paperbackBadge": "ペーパーバック"
+      "readSample": "試し読み"
     },
     "ages": {
       "eyebrow": "対象年齢別",
@@ -2164,7 +2179,11 @@ window.SITE_I18N = {
       "authorLabel": "著者：",
       "ageLabel": "対象年齢：",
       "formatLabel": "判型：",
-      "paperback": "ペーパーバック"
+      "print": {
+        "label": "版",
+        "colori": "カラー版",
+        "bn": "白黒版"
+      }
     },
     "about": {
       "eyebrow": "出版社について",
@@ -2203,7 +2222,6 @@ window.SITE_I18N = {
       "privacy": "プライバシーポリシー",
       "terms": "利用規約",
       "permanentQr": "書籍掲載QRコード専用コンテンツ",
-      "amazonDisclaimer": "Amazon限定ペーパーバック版の公式保証付き購入。",
       "cantierePitch": "マルコ・サルッチによる工事現場のぼうけんシリーズ。",
       "scienzaPitch": "クララ・ムシッコによる科学と好奇心シリーズ。",
       "colorarePitch": "マルコ・サルッチによるぬりえと創作シリーズ。",
@@ -2237,7 +2255,7 @@ window.SITE_I18N = {
       "ctaRaccolte": "コレクション第1巻・第2巻を見る",
       "ctaCharacters": "キャラクター紹介",
       "raccolteTitle": "各巻に4つの完全な物語を収録",
-      "raccolteSubtitle": "大判サイズ（21.5×28cm）、上質なペーパーバック、特典のQRコード付きマルチメディアコンテンツを収録した特別版。",
+      "raccolteSubtitle": "大判サイズ（21.5×28cm）、特典のQRコード付きマルチメディアコンテンツを収録した特別版。",
       "episodesTitle": "全8巻の個別エピソード",
       "episodesSubtitle": "2〜5歳の子どもたちのための、8つの絵本シリーズ。友情と協力の心温まる物語。",
       "charactersTitle": "なかまたちの紹介",
@@ -2298,7 +2316,7 @@ window.SITE_I18N = {
       "heroSubtitle": "確かな自信と知的好奇心を育む、わかりやすく体系的な学習教材・思考力パズルシリーズ。",
       "compassTitle": "ふしぎなコンパス",
       "compassSubtitle": "新学期に向けてまもなく登場",
-      "projectDesc": "教科の勉強をワクワクする冒険へと変える、クララ・ムシッコによる新しい教育プロジェクト。",
+      "projectDesc": "物語を楽しみながら小学校の算数を復習するクララ・ムジッコのシリーズです。本書はイタリア語です。",
       "subjectMath": "教科：算数・数学",
       "grade2": "対象学年：小学2年生",
       "age78": "対象年齢：7〜8歳",

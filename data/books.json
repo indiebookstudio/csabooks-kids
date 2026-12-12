@@ -1,5 +1,6 @@
 {
   "featuredBookIds": [
+    "la-bussola-misteriosa-matematica-2",
     "csa-vol1",
     "csa-vol2",
     "einstein"
@@ -344,7 +345,7 @@
         "en": "Construction Site Adventures — Collection Vol. 1",
         "de": "Baustellen-Abenteuer — Sammelband 1",
         "fr": "Les Aventures du Chantier — Recueil Vol. 1",
-        "es": "Las Aventuras de la Obra — Colección Vol. 1",
+        "es": "Las Aventuras de la Obra Vol. 1",
         "nl": "Bouwplaats Avonturen — Verzameling Deel 1",
         "pl": "Przygody na Placu Budowy — Zbiór Tom 1",
         "se": "Byggarbetsplatsens Äventyr — Samling Vol. 1",
@@ -370,7 +371,7 @@
       "pitch": {
         "it": "Un unico grande volume che riunisce le prime quattro amatissime avventure del cantiere. Grandi illustrazioni a tutta pagina, testi in rima e personaggi indimenticabili: Benny, Rudy, Leo e Bruno. Include QR code con audiolibri, video read-aloud e disegni da colorare in regalo.",
         "en": "Four beloved construction adventures gathered in one large treasury. Full-page vibrant illustrations and unforgettable vehicles.",
-        "fr": "Quatre aventures incontournables réunies dans un grand recueil cartonné illustré pour les petits passionnés de chantiers.",
+        "fr": "Quatre aventures incontournables réunies dans un grand recueil illustré pour les petits passionnés de chantiers.",
         "es": "Un gran volumen que reúne las cuatro primeras aventuras de la obra: Benny, Rudy, Leo y Bruno. Grandes ilustraciones a toda página, textos rimados y códigos QR con audiolibros, vídeos narrados y dibujos para colorear de regalo.",
         "de": "Vier beliebte Baustellen-Geschichten in einem prachtvollen Sammelband für Kleinkinder.",
         "nl": "Vier geliefde bouwplaatsverhalen in één prachtig verzamelboek.",
@@ -480,17 +481,20 @@
         },
         "es": {
           "languageName": "Español",
-          "title": "Las Aventuras de la Obra — Colección Vol. 1",
+          "title": "Las Aventuras de la Obra Vol. 1",
           "available": true,
-          "asin": "B0HTRF1HLG",
+          "asin": "B0HTRTPQR3",
           "amazon": {
-            "es": "https://www.amazon.es/dp/B0HTRF1HLG",
-            "com": "https://www.amazon.com/dp/B0HTRF1HLG",
-            "us": "https://www.amazon.com/dp/B0HTRF1HLG",
-            "mx": "https://www.amazon.com.mx/dp/B0HTRF1HLG"
+            "es": "https://www.amazon.es/dp/B0HTRTPQR3"
           }
         }
-      }
+      },
+      "storiesIncludedEs": [
+        "Benny la excavadora y la colina que cambiaba de forma",
+        "Rudy el bulldozer y la playa que desaparecía",
+        "Leo la grúa y las gemas de la montaña",
+        "Bruno el camión y el estanque de los patos"
+      ]
     },
     {
       "id": "csa-vol2",
@@ -504,7 +508,7 @@
         "en": "Construction Site Adventures — Collection Vol. 2",
         "de": "Baustellen-Abenteuer — Sammelband 2",
         "fr": "Les Aventures du Chantier — Recueil Vol. 2",
-        "es": "Las Aventuras de la Construcción — Colección Vol. 2",
+        "es": "Las Aventuras de la Obra Vol. 2",
         "nl": "Bouwplaats Avonturen — Verzameling Deel 2",
         "pl": "Przygody na Placu Budowy — Zbiór Tom 2",
         "se": "Byggarbetsplatsens Äventyr — Samling Vol. 2",
@@ -515,7 +519,7 @@
         "en": "Collection of 4 stories: Illustrated adventures with excavator, steamroller, cement mixer and crane for children ages 2 to 5",
         "fr": "Recueil de 4 histoires: Aventures illustrées avec pelleteuse, rouleau compresseur, bétonnière et grue pour enfants de 2 à 5 ans",
         "de": "Sammlung von 4 Geschichten: Illustrierte Abenteuer mit Bagger, Walze, Betonmischer und Kran für Kinder von 2 bis 5 Jahren",
-        "es": "Colección de 4 historias: Aventuras ilustradas con excavadora, apisonadora, hormigonera y grúa para niños de 2 a 5 años",
+        "es": "Colección de 4 cuentos | Aventuras ilustradas con excavadoras, hormigoneras, rodillos y grúas para niños de 2 a 5 años",
         "nl": "Verzameling van 4 verhalen: Geïllustreerde avonturen met graafmachine, wals, betonmolen en kraan voor kinderen van 2 tot 5 jaar",
         "pl": "Zbiór 4 opowieści: Ilustrowane przygody z koparką, walcem, betoniarką i dźwigiem dla dzieci w wieku 2-5 lat",
         "se": "Samling med 4 berättelser: Illustrerade äventyr med grävmaskin, vält, betongbil och kran för barn 2-5 år",
@@ -531,7 +535,7 @@
         "it": "Il secondo volume della raccolta ufficiale accoglie nuovi irresistibili compagni di lavoro: Nina la betoniera e Rino il rullo compressore. Dalla scoperta archeologica alla protezione dei piccoli animali del bosco, quattro storie ricche di cuore e allegria.",
         "en": "The second official treasury introduces Nina the Cement Truck and Rino the Roller into four new heartwarming missions.",
         "fr": "Le deuxième recueil accueille Nina la bétonnière et Rino le rouleau dans quatre nouvelles missions d'ingéniosité et de tendresse.",
-        "es": "El segundo volumen presenta nuevos personajes y divertidas aventuras para los más pequeños.",
+        "es": "Benny y Leo se unen a Nina la hormigonera y Rino el rodillo en cuatro aventuras. Desde un hallazgo de la antigua Roma hasta un nido que necesita ayuda, cada cuento es una ocasión para leer juntos y descubrir cómo se ayudan los amigos de la obra.",
         "de": "Der zweite Band bringt neue Freunde wie Betonmischerin Nina und Walze Rino ins Spiel.",
         "nl": "Het tweede verzamelboek met nieuwe vriendjes en hartverwarmende avonturen.",
         "pl": "Drugi tom przygód przedstawia betoniarkę Ninę i walec Rino w 4 nowych misjach.",
@@ -558,9 +562,10 @@
           "Bonus QR code exclusif inclus"
         ],
         "es": [
-          "4 nuevas historias completas",
-          "Con Nina y Rino como nuevos protagonistas",
-          "Valores de empatía y trabajo conjunto"
+          "Cuatro cuentos ilustrados completos en un solo volumen",
+          "Con Nina la hormigonera y Rino el rodillo",
+          "Historias sobre la amistad, el ingenio y el cuidado de los animales",
+          "Códigos QR con audiocuentos, vídeos narrados y dibujos para colorear"
         ],
         "de": [
           "4 brandneue Abenteuer",
@@ -628,11 +633,28 @@
         "fr": {
           "languageName": "Français",
           "title": "Les Aventures du Chantier — Recueil Vol. 2",
-          "available": false,
-          "comingSoon": true,
-          "amazon": {}
+          "available": true,
+          "asin": "B0HSRVBBL6",
+          "amazon": {
+            "fr": "https://www.amazon.fr/dp/B0HSRVBBL6"
+          }
+        },
+        "es": {
+          "languageName": "Español",
+          "title": "Las Aventuras de la Obra Vol. 2",
+          "available": true,
+          "asin": "B0HVKTZ862",
+          "amazon": {
+            "es": "https://www.amazon.es/dp/B0HVKTZ862"
+          }
         }
-      }
+      },
+      "storiesIncludedEs": [
+        "Benny la excavadora y las monedas de la antigua Roma",
+        "Nina la hormigonera y el puente de los conejitos",
+        "Rino el rodillo y los ladrones de la obra",
+        "Leo la grúa y el nido del carbonero"
+      ]
     },
     {
       "id": "fano",
@@ -744,107 +766,53 @@
     {
       "id": "la-bussola-misteriosa-matematica-2",
       "category": "scuola",
-      "series": "La Bussola Misteriosa",
+      "series": "Missione Matematica",
       "subject": "Matematica",
       "schoolClass": "Classe Seconda Primaria",
       "author": "Clara Musicco",
       "age": "7–8",
-      "featured": false,
+      "featured": true,
       "format": "paperback",
-      "status": "coming_soon",
       "title": {
-        "it": "La Bussola Misteriosa — Matematica 2ª Primaria",
-        "en": "The Mysterious Compass — Math Grade 2",
-        "de": "Der Geheimnisvolle Kompass — Mathematik 2. Klasse",
-        "fr": "La Boussole Mystérieuse — Mathématiques CE1",
-        "es": "La Brújula Misteriosa — Matemáticas 2º Primaria",
-        "nl": "Het Mystieke Kompas — Rekenen Groep 4",
-        "pl": "Tajemniczy Kompas — Matematyka Klasa 2",
-        "se": "Den Mystiska Kompassen — Matematik Årskurs 2",
-        "jp": "ふしぎなコンパス — 小学2年生のさんすう"
+        "it": "Missione Matematica · Seconda primaria: La bussola misteriosa"
       },
       "subtitle": {
-        "it": "Avventure, sfide logiche e giochi numerici per allenare la mente e consolidare il programma della classe seconda.",
-        "en": "Adventures, logic puzzles, and number games to practice second grade math skills.",
-        "de": "Abenteuer, logische Herausforderungen und Zahlenspiele für die 2. Grundschulklasse.",
-        "fr": "Aventures, énigmes logiques et jeux de calcul pour consolider le programme de CE1.",
-        "es": "Desafíos lógicos y juegos numéricos para afianzar el aprendizaje de 2º de Primaria.",
-        "nl": "Rekenkundige raadsels en logische puzzels voor groep 4.",
-        "pl": "Matematyczne zagadki i łamigłówki logiczne dla uczniów klasy 2.",
-        "se": "Kluriga matteuppgifter och logikövningar för årskurs 2.",
-        "jp": "数のパズルや論理的思考力を鍛える小学2年生向けさんすうアドベンチャー。"
+        "it": "Una storia da leggere e giocare"
       },
       "pitch": {
-        "it": "Una nuova collana didattica firmata da Clara Musicco che trasforma l'apprendimento scolastico in un'avventura entusiasmante. La matematica non è più un elenco arido di regole, ma una bussola magica per svelare enigmi, capire il mondo e sviluppare sicurezza.",
-        "en": "A new educational series turning school curriculum into an exciting journey.",
-        "fr": "Une nouvelle collection pédagogique qui transforme les mathématiques en un jeu d'exploration stimulant.",
-        "es": "Una colección didáctica que motiva a los alumnos con retos matemáticos divertidos.",
-        "de": "Eine spannende Lernreihe, die Freude an Zahlen und mathematischem Denken weckt.",
-        "nl": "Een inspirerende leermethode vol rekenplezier.",
-        "pl": "Seria edukacyjna, która uczy matematyki przez zabawę i odkrywanie.",
-        "se": "En inspirerande serie som gör matematik till ett lustfyllt äventyr.",
-        "jp": "楽しみながら算数の基礎をしっかり身につける新シリーズ。"
+        "it": "Una bussola misteriosa e una mappa da ricostruire portano i bambini nel cuore di un’avventura. Per scoprire che cosa succede dopo, si legge, si gioca e si ripassa la matematica di seconda primaria, una sfida alla volta."
       },
       "benefits": {
         "it": [
-          "Allineato agli obiettivi didattici della seconda classe primaria",
-          "Esercizi progressivi di calcolo a mente, problemi illustrati e geometria intuitiva",
-          "Approccio narrativo che mantiene alta la motivazione dei bambini",
-          "Soluzioni chiare e consigli metodologici per genitori e insegnanti"
-        ],
-        "en": [
-          "Aligned with grade 2 learning standards",
-          "Progressive calculation exercises and visual word problems",
-          "Narrative approach keeping young learners engaged",
-          "Clear solutions and tips for parents and educators"
-        ],
-        "fr": [
-          "Conforme aux programmes de cycle 2 (CE1)",
-          "Calcul mental, géométrie intuitive et résolution de problèmes",
-          "Trame narrative motivante et valorisante",
-          "Solutions claires et repères pour les parents"
-        ],
-        "es": [
-          "Adaptado al currículo escolar de 2º de Primaria",
-          "Problemas visuales y cálculo mental progresivo",
-          "Explicaciones amenas para el hogar y el aula"
-        ],
-        "de": [
-          "Orientiert an den Bildungsstandards der 2. Klasse",
-          "Anschauliche Rechenaufgaben und geometrische Rätsel",
-          "Fördert das Selbstvertrauen beim Lösen von Aufgaben"
-        ],
-        "nl": [
-          "Afgestemd op leerdoelen voor rekenen",
-          "Stapsgewijze opbouw van sommen en getalbegrip",
-          "Motiverend en kindvriendelijk"
-        ],
-        "pl": [
-          "Zgodny z podstawą programową klasy 2",
-          "Stopniowane zadania, arytmetyka i zadania z treścią",
-          "Wskazówki dla rodziców i nauczycieli"
-        ],
-        "se": [
-          "Anpassad för årskurs 2",
-          "Pedagogiska övningar i huvudräkning och geometri",
-          "Bygger självförtroende i matematik"
-        ],
-        "jp": [
-          "小学校2年生の学習指導要領に対応",
-          "計算力と論理的思考力をバランスよく伸ばす",
-          "保護者向けのわかりやすい解説付き"
+          "Per i bambini di 7–8 anni",
+          "Indizi e sfide di matematica per far avanzare la storia",
+          "Un’avventura da leggere da soli o insieme"
         ]
       },
       "editions": {
         "it": {
           "languageName": "Italiano",
-          "title": "La Bussola Misteriosa — Matematica 2ª Primaria",
-          "available": false,
-          "note": "In preparazione per il nuovo anno scolastico",
-          "amazon": {}
+          "title": "Missione Matematica · Seconda primaria: La bussola misteriosa",
+          "available": true,
+          "asin": "B0HVDV3V2Z",
+          "amazon": {
+            "it": "https://www.amazon.it/dp/B0HVDV3V2Z"
+          },
+          "interiorsFolder": "colori",
+          "printVariants": {
+            "bn": {
+              "asin": "B0HVF5C43K",
+              "amazon": {
+                "it": "https://www.amazon.it/dp/B0HVF5C43K"
+              },
+              "interiorsFolder": "bn"
+            }
+          }
         }
       },
-      "catalogVisible": false
+      "featuredLanguages": [
+        "it"
+      ]
     },
     {
       "id": "csa-01-benny-collina",

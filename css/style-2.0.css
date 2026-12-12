@@ -680,6 +680,12 @@ h1, h2, h3, h4, .csa-heading {
   gap: 32px;
 }
 
+@media (min-width: 1025px) {
+  #csa-featured-books-grid:has(> .csa-featured-card:nth-child(4):last-child) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
 .csa-book-card {
   background: var(--csa-surface);
   border-radius: var(--csa-radius-lg);
@@ -1180,7 +1186,7 @@ body.csa-modal-open {
   color: var(--csa-primary);
 }
 
-.csa-badge-paperback {
+.csa-badge-print-edition {
   background: #fef3c7;
   color: #b45309;
 }
