@@ -35,7 +35,8 @@
     se: 'se',
     be: 'com.be',
     ie: 'ie',
-    jp: 'co.jp'
+    jp: 'co.jp',
+    mx: 'com.mx'
   };
 
   const LANG_MARKET_MAP = {
@@ -373,6 +374,82 @@
   }
   window.getAmazonPaperbackUrl = getAmazonPaperbackUrl;
 
+  const amazonPreferences = new WeakMap();
+  const amazonIcon = `<svg class="csa-amazon-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+    <text x="12" y="16" text-anchor="middle" fill="currentColor" font-family="Georgia, serif" font-size="21" font-weight="bold">a</text>
+    <path d="M4.5 18.5c4.2 2.8 9.5 3.2 14 .3m-2.2-.5 2.6.1-.6 2.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>`;
+
+  function configureAmazonButton(button, book, edition) {
+    if (!button?.hasAttribute('href') || !book || !edition) return;
+    const offers = new Map();
+    const addOffer = (href) => {
+      const match = href.match(/^https:\/\/(?:www\.)?(amazon\.[a-z.]+)\/dp\/[a-z0-9]{10}(?:[/?#]|$)/i);
+      if (match) offers.set(match[1], href);
+    };
+    addOffer(button.getAttribute('href'));
+    for (const [market, value] of Object.entries(edition.amazon || {})) {
+      if (value.startsWith('https://')) addOffer(value);
+      else if (MARKET_DOMAINS[market]) addOffer(`https://www.amazon.${MARKET_DOMAINS[market]}/dp/${value}`);
+    }
+    if (!offers.size) return;
+
+    let controls = button.parentElement;
+    if (!controls.classList.contains('csa-amazon-controls')) {
+      controls = document.createElement('div');
+      controls.className = 'csa-amazon-controls';
+      button.before(controls);
+      controls.append(button);
+    }
+    controls.querySelector('.csa-amazon-market')?.remove();
+
+    button.innerHTML = amazonIcon + '<span></span>';
+    const label = button.querySelector('span');
+    const applyOffer = (domain) => {
+      button.href = offers.get(domain);
+      const displayDomain = domain.replace(/^amazon/, 'Amazon');
+      label.textContent = t('featured.buyAmazon').replace(/amazon/i, displayDomain);
+      button.onclick = () => trackAmazonClick(book.id, button.href);
+    };
+    const preferred = amazonPreferences.get(edition);
+    const selected = offers.has(preferred) ? preferred : offers.keys().next().value;
+    applyOffer(selected);
+
+    if (offers.size < 2) return;
+    const market = document.createElement('div');
+    market.className = 'csa-amazon-market';
+    const pickerLabel = t('featured.amazonMarketplace');
+    market.title = pickerLabel;
+    market.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+      <circle cx="10" cy="12" r="6.5"/><path d="M3.5 12h13M10 5.5c3 3.5 3 9.5 0 13-3-3.5-3-9.5 0-13m8 6.5 2 2 2-2"/>
+    </svg>`;
+    const select = document.createElement('select');
+    select.setAttribute('aria-label', pickerLabel);
+    for (const domain of offers.keys()) {
+      const option = document.createElement('option');
+      option.value = domain;
+      option.textContent = domain.replace(/^amazon/, 'Amazon');
+      select.append(option);
+    }
+    select.value = selected;
+    select.addEventListener('change', () => {
+      amazonPreferences.set(edition, select.value);
+      applyOffer(select.value);
+    });
+    market.append(select);
+    controls.append(market);
+  }
+
+  function configureCardAmazonButtons(grid) {
+    if (!grid.querySelectorAll) return;
+    const { books } = window.CSA_BOOKS_DATA;
+    for (const card of grid.querySelectorAll('[data-book-id]')) {
+      const book = books.find(item => item.id === card.dataset.bookId);
+      const choice = card.querySelector('[data-card-edition][aria-pressed="true"]');
+      configureAmazonButton(card.querySelector('.csa-btn-amazon'), book, book?.editions[choice?.dataset.cardEdition]);
+    }
+  }
+
   // Language Badges Renderer for Cards
   function renderCardLanguageBadges(book, targetLang = currentLang) {
     if (!book || !book.editions) return '';
@@ -380,29 +457,66 @@
     if (avail.length === 0) return '';
 
     const flagCodeMap = { it: 'it', en: 'gb', fr: 'fr', de: 'de', es: 'es', nl: 'nl', pl: 'pl', se: 'se', jp: 'jp' };
-    const nameMap = { it: 'IT', en: 'EN', fr: 'FR', de: 'DE', es: 'ES', nl: 'NL', pl: 'PL', se: 'SE', jp: 'JP' };
+    const selected = avail.includes(targetLang) ? targetLang : (avail.includes('en') ? 'en' : avail[0]);
 
     const labelText = t('catalog.availableEditions') || 'Disponibile in:';
     const pillsHtml = avail.map(k => {
-      const isCur = (k === targetLang) || (k === 'en' && ['nl', 'pl', 'se', 'jp', 'de', 'es'].includes(targetLang) && !avail.includes(targetLang));
       const flagCode = flagCodeMap[k] || k;
-      const codeLabel = nameMap[k] || k.toUpperCase();
+      const codeLabel = k.toUpperCase();
+      const languageName = book.editions[k].languageName || codeLabel;
       return `
-        <span class="csa-lang-pill ${isCur ? 'active' : ''}">
-          <img src="https://flagcdn.com/24x18/${flagCode}.png" srcset="https://flagcdn.com/48x36/${flagCode}.png 2x" width="15" height="11" alt="${codeLabel}" class="csa-pill-flag">
+        <button type="button" class="csa-lang-pill" data-card-edition="${k}" aria-pressed="${k === selected}"
+          aria-label="${languageName}" title="${languageName}" onclick="window.selectCardEdition(this)">
+          <img src="https://flagcdn.com/24x18/${flagCode}.png" srcset="https://flagcdn.com/48x36/${flagCode}.png 2x" width="15" height="11" alt="" class="csa-pill-flag">
           <span>${codeLabel}</span>
-        </span>
+        </button>
       `;
     }).join('');
 
     return `
       <div class="csa-card-languages">
         <span class="csa-lang-label">${labelText}</span>
-        ${pillsHtml}
+        <div class="csa-card-language-options">${pillsHtml}</div>
       </div>
     `;
   }
   window.renderCardLanguageBadges = renderCardLanguageBadges;
+
+  window.selectCardEdition = function(button) {
+    const card = button.closest('[data-book-id]');
+    const book = window.CSA_BOOKS_DATA.books.find(item => item.id === card.dataset.bookId);
+    const lang = button.dataset.cardEdition;
+    const edition = book?.editions?.[lang];
+    if (!edition?.available) return;
+
+    for (const option of card.querySelectorAll('[data-card-edition]')) {
+      option.setAttribute('aria-pressed', String(option === button));
+    }
+
+    const title = edition.title || book.title[lang] || book.title.it;
+    const cover = card.querySelector('.csa-card-cover-img');
+    cover.src = getBookCover(book.id, lang);
+    cover.alt = title;
+    card.querySelector('.csa-card-title').textContent = title;
+
+    for (const field of ['subtitle', 'pitch']) {
+      const element = card.querySelector(`.csa-card-${field}`);
+      if (element && book[field]?.[lang]) element.textContent = book[field][lang];
+    }
+
+    const amazon = card.querySelector('.csa-btn-amazon');
+    const url = getAmazonPaperbackUrl(book, lang);
+    if (amazon && url) {
+      amazon.href = url;
+      configureAmazonButton(amazon, book, edition);
+    }
+  };
+
+  window.openCardPreview = function(control) {
+    const card = control.closest('[data-book-id]');
+    const selected = card.querySelector('[data-card-edition][aria-pressed="true"]');
+    openBookModal(card.dataset.bookId, selected?.dataset.cardEdition);
+  };
 
   // Outbound tracking helper
   function trackAmazonClick(bookId, url) {
@@ -720,7 +834,6 @@
         <div class="csa-modal-info-col">
           <div class="csa-modal-badges">
             <span class="csa-badge csa-badge-age">${formatAgeBadge(book.age, currentLang)}</span>
-            ${hasPrintVariants ? `<span class="csa-badge csa-badge-print-edition">${t('modal.print.' + printVariant)}</span>` : ''}
           </div>
           
           <h2 class="csa-modal-title"${hasPrintVariants ? ' lang="it"' : ''}>${bookTitle}</h2>
@@ -747,7 +860,7 @@
                 class="csa-btn csa-btn-amazon csa-btn-lg"
                 onclick="window.trackAmazonClick('${bookId}', '${amazonUrl}')"
               >
-                <span>${t('modal.buyAmazonPaperback')}${availableEditions.length === 1 && availableEditions[0] === 'it' && currentLang !== 'it' ? ' (IT)' : ''}</span>
+                <span>${t('modal.buyAmazonPaperback')}</span>
               </a>
             ` : `
               <button type="button" class="csa-btn csa-btn-disabled csa-btn-lg" disabled>
@@ -758,6 +871,8 @@
         </div>
       </div>
     `;
+
+    configureAmazonButton(body.querySelector('.csa-btn-amazon'), book, hasPrintVariants ? getPrintEdition(edition, printVariant) : edition);
 
     // Attach touch gestures for mobile swiping
     const frame = document.getElementById('csa-viewer-frame');
@@ -880,18 +995,14 @@
       const title = (book.title && (book.title[currentLang] || book.title[effLang] || book.title.it)) || '';
       const subtitle = (book.subtitle && (book.subtitle[currentLang] || book.subtitle[effLang] || book.subtitle.it)) || '';
       const amazonUrl = getAmazonPaperbackUrl(book, currentLang);
-      const coverUrl = getBookCover(book.id, currentLang);
-      const langBadgesHtml = renderCardLanguageBadges(book, currentLang);
-
       const availLangs = Object.keys(book.editions || {}).filter(k => book.editions[k]?.available);
       const edKey = availLangs.includes(currentLang) ? currentLang : (availLangs.includes('en') ? 'en' : availLangs[0]);
-      const buyLabel = (edKey && edKey !== currentLang) 
-        ? `${t('featured.buyAmazon')} (${edKey.toUpperCase()})` 
-        : t('featured.buyAmazon');
+      const coverUrl = getBookCover(book.id, edKey);
+      const langBadgesHtml = renderCardLanguageBadges(book, edKey);
 
       return `
         <article class="csa-book-card csa-featured-card" id="book-${book.id}" data-book-id="${book.id}">
-          <div class="csa-card-media" onclick="window.openBookModal('${book.id}')">
+          <div class="csa-card-media" onclick="window.openCardPreview(this)">
             <img 
               src="${coverUrl}" 
               alt="${title}" 
@@ -899,15 +1010,11 @@
               loading="lazy" 
               onerror="this.onerror=null; this.src='books/${book.id}/it/cover.png';"
             />
-            <button type="button" class="csa-card-preview-btn" aria-label="${t('featured.readSample')} - ${title}">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
-              <span>${t('featured.readSample')}</span>
-            </button>
           </div>
 
           <div class="csa-card-content">
             <span class="csa-card-author">${book.author}</span>
-            <h3 class="csa-card-title" onclick="window.openBookModal('${book.id}')">${title}</h3>
+            <h3 class="csa-card-title" onclick="window.openCardPreview(this)">${title}</h3>
             <p class="csa-card-subtitle">${subtitle}</p>
             ${langBadgesHtml}
 
@@ -920,14 +1027,14 @@
                   class="csa-btn csa-btn-amazon csa-btn-block"
                   onclick="window.trackAmazonClick('${book.id}', '${amazonUrl}')"
                 >
-                  <span>${buyLabel}</span>
+                  <span>${t('featured.buyAmazon')}</span>
                 </a>
               ` : `
                 <button type="button" class="csa-btn csa-btn-disabled csa-btn-block" disabled>
                   <span>${t('featured.comingSoon')}</span>
                 </button>
               `}
-              <button type="button" class="csa-btn csa-btn-secondary csa-btn-block" onclick="window.openBookModal('${book.id}')">
+              <button type="button" class="csa-btn csa-btn-secondary csa-btn-block" onclick="window.openCardPreview(this)">
                 ${t('featured.viewDetails')}
               </button>
             </div>
@@ -935,6 +1042,7 @@
         </article>
       `;
     }).join('');
+    configureCardAmazonButtons(container);
   }
 
   // Render Full Catalog Section
@@ -996,18 +1104,14 @@
       const title = (book.title && (book.title[currentLang] || book.title[effLang] || book.title.it)) || '';
       const pitch = (book.pitch && (book.pitch[currentLang] || book.pitch[effLang] || book.pitch.it)) || '';
       const amazonUrl = getAmazonPaperbackUrl(book, currentLang);
-      const coverUrl = getBookCover(book.id, currentLang);
-      const langBadgesHtml = renderCardLanguageBadges(book, currentLang);
-
       const availLangs = Object.keys(book.editions || {}).filter(k => book.editions[k]?.available);
       const edKey = availLangs.includes(currentLang) ? currentLang : (availLangs.includes('en') ? 'en' : availLangs[0]);
-      const buyLabel = (edKey && edKey !== currentLang) 
-        ? `${t('featured.buyAmazon')} (${edKey.toUpperCase()})` 
-        : t('featured.buyAmazon');
+      const coverUrl = getBookCover(book.id, edKey);
+      const langBadgesHtml = renderCardLanguageBadges(book, edKey);
 
       return `
         <article class="csa-book-card" id="book-${book.id}" data-book-id="${book.id}">
-          <div class="csa-card-media" onclick="window.openBookModal('${book.id}')">
+          <div class="csa-card-media" onclick="window.openCardPreview(this)">
             <img 
               src="${coverUrl}" 
               alt="${title}" 
@@ -1015,17 +1119,13 @@
               loading="lazy" 
               onerror="this.onerror=null; this.src='books/${book.id}/it/cover.png';"
             />
-            <button type="button" class="csa-card-preview-btn" aria-label="${t('featured.readSample')} - ${title}">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
-              <span>${t('featured.readSample')}</span>
-            </button>
           </div>
 
           <div class="csa-card-content">
             <span class="csa-card-author">${book.author}</span>
-            <h3 class="csa-card-title" onclick="window.openBookModal('${book.id}')">${title}</h3>
+            <h3 class="csa-card-title" onclick="window.openCardPreview(this)">${title}</h3>            <p class="csa-card-pitch">${pitch}</p>
+
             ${langBadgesHtml}
-            <p class="csa-card-pitch">${pitch}</p>
 
             <div class="csa-card-actions">
               ${amazonUrl ? `
@@ -1036,14 +1136,14 @@
                   class="csa-btn csa-btn-amazon csa-btn-block"
                   onclick="window.trackAmazonClick('${book.id}', '${amazonUrl}')"
                 >
-                  <span>${buyLabel}</span>
+                  <span>${t('featured.buyAmazon')}</span>
                 </a>
               ` : `
                 <button type="button" class="csa-btn csa-btn-disabled csa-btn-block" disabled>
                   <span>${t('featured.comingSoon')}</span>
                 </button>
               `}
-              <button type="button" class="csa-btn csa-btn-secondary csa-btn-block" onclick="window.openBookModal('${book.id}')">
+              <button type="button" class="csa-btn csa-btn-secondary csa-btn-block" onclick="window.openCardPreview(this)">
                 ${t('featured.viewDetails')}
               </button>
             </div>
@@ -1051,6 +1151,7 @@
         </article>
       `;
     }).join('');
+    configureCardAmazonButtons(container);
   }
 
   window.setCatalogCatFilter = function(cat) {
@@ -1159,10 +1260,14 @@
     const vol1Langs = document.getElementById('csa-cantiere-vol1-langs');
     if (vol1Langs && b1) {
       vol1Langs.innerHTML = renderCardLanguageBadges(b1, currentLang);
+      const edition = b1.editions[currentLang]?.available ? b1.editions[currentLang] : b1.editions.en;
+      configureAmazonButton(vol1Btn, b1, edition);
     }
     const vol2Langs = document.getElementById('csa-cantiere-vol2-langs');
     if (vol2Langs && b2) {
       vol2Langs.innerHTML = renderCardLanguageBadges(b2, currentLang);
+      const edition = b2.editions[currentLang]?.available ? b2.editions[currentLang] : b2.editions.en;
+      configureAmazonButton(vol2Btn, b2, edition);
     }
 
     const grid = document.getElementById('cantiere-episodes-grid');
@@ -1173,19 +1278,15 @@
         const title = (book.title && (book.title[currentLang] || book.title[effLang] || book.title.it)) || '';
         const subtitle = (book.subtitle && (book.subtitle[currentLang] || book.subtitle[effLang] || book.subtitle.it)) || `Episodio ${idx + 1}`;
         const pitch = (book.pitch && (book.pitch[currentLang] || book.pitch[effLang] || book.pitch.it)) || '';
-        const coverUrl = getBookCover(book.id, currentLang);
         const amazonUrl = getAmazonPaperbackUrl(book, currentLang);
-        const langBadgesHtml = renderCardLanguageBadges(book, currentLang);
-
         const availLangs = Object.keys(book.editions || {}).filter(k => book.editions[k]?.available);
         const edKey = availLangs.includes(currentLang) ? currentLang : (availLangs.includes('en') ? 'en' : availLangs[0]);
-        const buyLabel = (edKey && edKey !== currentLang) 
-          ? `${t('featured.buyAmazon')} (${edKey.toUpperCase()})` 
-          : t('featured.buyAmazon');
+        const coverUrl = getBookCover(book.id, edKey);
+        const langBadgesHtml = renderCardLanguageBadges(book, edKey);
 
         return `
           <article class="csa-book-card" id="book-${book.id}" data-book-id="${book.id}">
-            <div class="csa-card-media" onclick="window.openBookModal('${book.id}')">
+            <div class="csa-card-media" onclick="window.openCardPreview(this)">
               <img 
                 src="${coverUrl}" 
                 alt="${title}" 
@@ -1193,18 +1294,14 @@
                 loading="lazy" 
                 onerror="this.onerror=null; this.src='books/${book.id}/it/cover.png';"
               />
-              <button type="button" class="csa-card-preview-btn" aria-label="${t('featured.readSample')} - ${title}">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
-                <span>${t('featured.readSample')}</span>
-              </button>
             </div>
 
             <div class="csa-card-content">
               <span class="csa-card-author">${book.author || 'Marco Salucci'}</span>
-              <h3 class="csa-card-title" onclick="window.openBookModal('${book.id}')">${title}</h3>
-              <p class="csa-card-subtitle">${subtitle}</p>
+              <h3 class="csa-card-title" onclick="window.openCardPreview(this)">${title}</h3>
+              <p class="csa-card-subtitle">${subtitle}</p>              <p class="csa-card-pitch">${pitch}</p>
+
               ${langBadgesHtml}
-              <p class="csa-card-pitch">${pitch}</p>
 
               <div class="csa-card-actions">
                 ${amazonUrl ? `
@@ -1215,14 +1312,14 @@
                     class="csa-btn csa-btn-amazon csa-btn-block"
                     onclick="window.trackAmazonClick('${book.id}', '${amazonUrl}')"
                   >
-                    <span>${buyLabel}</span>
+                    <span>${t('featured.buyAmazon')}</span>
                   </a>
                 ` : `
                   <button type="button" class="csa-btn csa-btn-disabled csa-btn-block" disabled>
                     <span>${t('featured.comingSoon')}</span>
                   </button>
                 `}
-                <button type="button" class="csa-btn csa-btn-secondary csa-btn-block" onclick="window.openBookModal('${book.id}')">
+                <button type="button" class="csa-btn csa-btn-secondary csa-btn-block" onclick="window.openCardPreview(this)">
                   ${t('featured.viewDetails')}
                 </button>
               </div>
@@ -1230,6 +1327,7 @@
           </article>
         `;
       }).join('');
+      configureCardAmazonButtons(grid);
     }
   }
 
@@ -1264,22 +1362,12 @@
     card.innerHTML = `
       <div class="csa-card-media" onclick="window.openSchoolSample()">
         <img src="${pages.cover}" alt="${book.title.it}" class="csa-card-cover-img">
-        <button type="button" class="csa-card-preview-btn">${t('featured.readSample')}</button>
-      </div>
-      <div class="csa-card-content">
-        <span class="csa-card-author">${book.author} · ${formatAgeBadge(book.age, currentLang)}</span>
-        <h3 class="csa-card-title" lang="it">${book.title.it}</h3>
-        <p class="csa-card-subtitle" lang="it">${book.subtitle.it}</p>
-        <p class="csa-card-pitch" lang="it">${book.pitch.it}</p>
-        <div><span class="csa-badge csa-badge-print-edition">${t('modal.print.' + selectedSchoolPrint)}</span></div>
-        ${renderPrintSelector(selectedSchoolPrint, 'switchSchoolPrint')}
-        <div class="csa-card-actions">
-          <button type="button" class="csa-btn csa-btn-secondary csa-btn-block" onclick="window.openSchoolSample()">${t('featured.readSample')}</button>
           <a class="csa-btn csa-btn-amazon csa-btn-block" href="${url}" target="_blank" rel="noopener noreferrer"
              onclick="window.trackAmazonClick('${book.id}', '${url}')">${t('featured.buyAmazon')}</a>
         </div>
       </div>
     `;
+    configureAmazonButton(card.querySelector('.csa-btn-amazon'), book, getPrintEdition(book.editions.it, selectedSchoolPrint));
   }
 
   window.openSchoolSample = function() {
@@ -1314,9 +1402,7 @@
         buyBtn.classList.remove('csa-btn-disabled');
         const avail = Object.keys(einstein.editions || {}).filter(k => einstein.editions[k]?.available);
         const edKey = avail.includes(currentLang) ? currentLang : 'en';
-        const label = (edKey !== currentLang) ? `${t('featured.buyAmazon')} (${edKey.toUpperCase()})` : t('featured.buyAmazon');
-        const span = buyBtn.querySelector('span');
-        if (span) span.textContent = label;
+        configureAmazonButton(buyBtn, einstein, einstein.editions[edKey]);
       } else {
         buyBtn.removeAttribute('href');
         buyBtn.classList.add('csa-btn-disabled');
@@ -1329,7 +1415,7 @@
   }
 
   function renderColorareSection() {
-    const buyBtns = document.querySelectorAll('a[onclick*="window.trackAmazonClick(\'fano\'"]');
+    const buyBtns = document.querySelectorAll('[data-amazon-book="fano"]');
     if (buyBtns.length > 0 && window.CSA_BOOKS_DATA) {
       const fano = window.CSA_BOOKS_DATA.books.find(b => b.id === 'fano');
       if (fano) {
@@ -1338,6 +1424,7 @@
           if (url) {
             btn.href = url;
             btn.classList.remove('csa-btn-disabled');
+            configureAmazonButton(btn, fano, fano.editions.it);
           }
         });
       }

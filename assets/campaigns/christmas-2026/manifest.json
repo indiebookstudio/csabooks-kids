@@ -3,6 +3,16 @@
   "slides": {
     "it": [
       {
+        "id": "05-bussola",
+        "covers": [
+          "covers/bussola-it.webp"
+        ],
+        "backgrounds": {
+          "desktop": "backgrounds/05-bussola-desktop.webp",
+          "mobile": "backgrounds/05-bussola-mobile.webp"
+        }
+      },
+      {
         "id": "01-raccolte",
         "covers": [
           "covers/csa-volume-1-it.png",

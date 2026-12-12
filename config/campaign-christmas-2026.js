@@ -5,7 +5,7 @@
  * 
  * - Gestione stato attivo/disattivo della campagna (enabled: true/false)
  * - Data di conclusione configurabile (endDate: "YYYY-MM-DD")
- * - Regole rigorose di selezione slide per le 9 lingue (IT: 5 slide, EN: 4 slide, FR: 2 slide, altre: 2 slide)
+ * - Regole rigorose di selezione slide per le 9 lingue (IT: 6 slide, EN: 4 slide, FR: 3 slide, altre: 2 slide)
  * - Singolo pulsante "Scopri" integrato perfettamente nel layout senza overflow
  */
 
@@ -134,6 +134,33 @@
                         "primary": true
                   }
             ]
+      },
+      {
+        "id": "05-bussola",
+        "type": "single",
+        "eyebrow": "Natale 2026",
+        "badge": "Seconda primaria",
+        "title": "La bussola misteriosa",
+        "body": "Regala una missione da leggere e giocare. Ogni sfida di matematica svela un nuovo indizio.",
+        "backgrounds": {
+          "desktop": "assets/campaigns/christmas-2026/backgrounds/05-bussola-desktop.webp",
+          "mobile": "assets/campaigns/christmas-2026/backgrounds/05-bussola-mobile.webp"
+        },
+        "covers": [
+          {
+            "src": "assets/campaigns/christmas-2026/covers/bussola-it.webp",
+            "alt": "Missione Matematica · Seconda primaria: La bussola misteriosa",
+            "label": "Copertina"
+          }
+        ],
+        "actions": [
+          {
+            "type": "link",
+            "text": "Scopri il libro",
+            "href": "scuola.html?lang=it#book-la-bussola-misteriosa-matematica-2",
+            "primary": true
+          }
+        ]
       },
       {
         "id": "01-raccolte",
