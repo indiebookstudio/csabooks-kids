@@ -125,7 +125,13 @@
                   "desktop": "assets/campaigns/christmas-2026/backgrounds/sos-natale-desktop.webp",
                   "mobile": "assets/campaigns/christmas-2026/backgrounds/sos-natale-mobile.webp"
             },
-            "covers": [],
+            "covers": [
+              {
+                "src": "assets/campaigns/christmas-2026/covers/sos-natale-it.webp",
+                "alt": "SOS Natale!",
+                "label": "Copertina"
+              }
+            ],
             "actions": [
                   {
                         "type": "link",
@@ -299,7 +305,13 @@
           "desktop": "assets/campaigns/christmas-2026/backgrounds/sos-natale-desktop.webp",
           "mobile": "assets/campaigns/christmas-2026/backgrounds/sos-natale-mobile.webp"
         },
-        "covers": [],
+        "covers": [
+          {
+            "src": "assets/campaigns/christmas-2026/covers/sos-natale-en.webp",
+            "alt": "Save Santa!",
+            "label": "Cover"
+          }
+        ],
         "actions": [
           {
             "type": "link",

@@ -3,6 +3,16 @@
   "slides": {
     "it": [
       {
+        "id": "sos-natale",
+        "covers": [
+          "covers/sos-natale-it.webp"
+        ],
+        "backgrounds": {
+          "desktop": "backgrounds/sos-natale-desktop.webp",
+          "mobile": "backgrounds/sos-natale-mobile.webp"
+        }
+      },
+      {
         "id": "05-bussola",
         "covers": [
           "covers/bussola-it.webp"
@@ -65,7 +75,9 @@
     "en": [
       {
         "id": "sos-natale",
-        "covers": [],
+        "covers": [
+          "covers/sos-natale-en.webp"
+        ],
         "backgrounds": {
           "desktop": "backgrounds/sos-natale-desktop.webp",
           "mobile": "backgrounds/sos-natale-mobile.webp"

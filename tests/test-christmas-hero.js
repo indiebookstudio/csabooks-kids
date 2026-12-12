@@ -66,6 +66,7 @@ console.log('\n--- 3. Regole di Selezione Slide per Tutte le 9 Lingue ---');
 const itSlides = config.getSlidesForLanguage('it');
 assert(itSlides.length === 6, `Italiano: 6 slide previste (trovate: ${itSlides.length})`);
 assert(itSlides[0].id === 'sos-natale', 'IT Slide 1: sos-natale');
+assert(itSlides[0].covers.length === 1 && itSlides[0].covers[0].src.endsWith('/sos-natale-it.webp'), 'IT Slide 1: copertina SOS Natale');
 assert(itSlides[0].title === 'SOS Natale!', 'IT Slide 1: Titolo "SOS Natale!"');
 assert(itSlides[0].eyebrow === 'NOVITÀ DI NATALE', 'IT Slide 1: Eyebrow "NOVITÀ DI NATALE"');
 assert(itSlides[0].badge === 'DAI 2 ANNI', 'IT Slide 1: Badge "DAI 2 ANNI"');
@@ -98,6 +99,7 @@ assert(itSlides[5].covers.length === 1 && itSlides[5].covers[0].src.includes('fa
 const enSlides = config.getSlidesForLanguage('en');
 assert(enSlides.length === 4, `Inglese: 4 slide previste (trovate: ${enSlides.length})`);
 assert(enSlides[0].id === 'sos-natale', 'EN Slide 1: sos-natale');
+assert(enSlides[0].covers.length === 1 && enSlides[0].covers[0].src.endsWith('/sos-natale-en.webp'), 'EN Slide 1: copertina SOS Natale');
 assert(enSlides[0].title === 'Save Santa!', 'EN Slide 1: Titolo "Save Santa!"');
 assert(enSlides[0].eyebrow === 'CHRISTMAS NEW RELEASE', 'EN Slide 1: Eyebrow "CHRISTMAS NEW RELEASE"');
 assert(enSlides[0].badge === 'AGES 2-5', 'EN Slide 1: Badge "AGES 2-5"');

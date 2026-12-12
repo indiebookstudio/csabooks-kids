@@ -129,7 +129,7 @@
   width: 100%;
   height: 100%;
   box-sizing: border-box;
-  padding: 24px 38px;
+  padding: 24px 64px;
   display: flex;
   align-items: center;
 }
@@ -207,7 +207,9 @@
 
 .csa-christmas-cover-wrapper {
   position: relative;
-  display: inline-block;
+  display: block;
+  flex: 0 1 auto;
+  min-width: 0;
   transition: transform 0.25s ease;
 }
 
@@ -216,9 +218,9 @@
 }
 
 .csa-christmas-cover-img {
-  height: clamp(80px, 9.5vw, 112px);
+  height: clamp(184px, 17vw, 210px);
   width: auto;
-  max-width: 105px;
+  max-width: 100%;
   object-fit: contain;
   border-radius: 5px;
   filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.5));
@@ -489,15 +491,12 @@
   .csa-christmas-covers-row {
     display: flex;
     align-items: flex-end;
-    flex-wrap: wrap;
     gap: 8px;
     margin-bottom: 4px;
   }
 
   .csa-christmas-cover-img {
-    height: 82px;
-    width: auto;
-    max-width: 76px;
+    height: 170px;
     border-radius: 5px;
     filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.5));
   }
@@ -581,8 +580,7 @@
   }
 
   .csa-christmas-cover-img {
-    height: 80px;
-    max-width: 74px;
+    height: 158px;
   }
 
   .csa-btn-christmas-amazon,
@@ -636,8 +634,7 @@
   }
 
   .csa-christmas-cover-img {
-    height: 72px;
-    max-width: 66px;
+    height: 142px;
   }
 
   .csa-btn-christmas-amazon,
@@ -669,7 +666,6 @@
    - Desktop: testo a sinistra (safe zone dark navy), illustrazione a destra
    - Telefono/Tablet: testo e pulsante nella fascia blu superiore,
      inquadratura calibrata per preservare Leo, Bruno, camino e stivali visibili
-   - Copertine escluse per dare risalto completo all'artwork
    ========================================================================== */
 
 [data-slide-id="sos-natale"] .csa-christmas-title {
@@ -689,7 +685,6 @@
   letter-spacing: 0.2px;
 }
 
-[data-slide-id="sos-natale"] .csa-christmas-covers-row,
 .csa-christmas-covers-row:empty {
   display: none !important;
   margin: 0 !important;
