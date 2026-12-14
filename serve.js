@@ -1,7 +1,7 @@
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
-const PORT = 8080;
+const PORT = Number(process.env.CSA_PREVIEW_PORT || 8080);
 
 const mimeTypes = {
   '.html': 'text/html; charset=utf-8',
@@ -15,6 +15,7 @@ const mimeTypes = {
   '.svg': 'image/svg+xml',
   '.ico': 'image/x-icon',
   '.webp': 'image/webp',
+  '.glb': 'model/gltf-binary',
   '.pdf': 'application/pdf',
   '.mp4': 'video/mp4',
   '.wav': 'audio/wav',
@@ -23,9 +24,24 @@ const mimeTypes = {
 };
 
 const server = http.createServer((req, res) => {
-  let reqPath = decodeURIComponent(req.url.split('?')[0]);
+  let reqPath;
+  try {
+    reqPath = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);
+  } catch {
+    res.writeHead(400).end();
+    return;
+  }
+  if (reqPath.startsWith('/api/') || !['GET', 'HEAD'].includes(req.method)) {
+    res.writeHead(404).end();
+    return;
+  }
   if (reqPath === '/') reqPath = '/index.html';
-  const filePath = path.join(__dirname, reqPath);
+  const filePath = path.resolve(__dirname, '.' + reqPath);
+  const relative = path.relative(__dirname, filePath);
+  if (relative.split(path.sep).some(segment => segment === '..' || segment.startsWith('.'))) {
+    res.writeHead(404).end();
+    return;
+  }
 
   let targetPath = filePath;
   if (!fs.existsSync(targetPath)) {
@@ -53,11 +69,33 @@ const server = http.createServer((req, res) => {
     }
     const ext = path.extname(targetPath).toLowerCase();
     const contentType = mimeTypes[ext] || 'application/octet-stream';
-    res.writeHead(200, { 'Content-Type': contentType });
-    fs.createReadStream(targetPath).pipe(res);
+    const headers = { 'Content-Type': contentType, 'Accept-Ranges': 'bytes' };
+    const range = req.headers.range?.match(/^bytes=(\d*)-(\d*)$/);
+    let start = 0;
+    let end = stats.size - 1;
+    if (range && (range[1] || range[2])) {
+      if (range[1]) {
+        start = Number(range[1]);
+        if (range[2]) end = Math.min(end, Number(range[2]));
+      } else {
+        start = Math.max(0, stats.size - Number(range[2]));
+      }
+      if (start > end) {
+        res.writeHead(416, { 'Content-Range': `bytes */${stats.size}` }).end();
+        return;
+      }
+      headers['Content-Range'] = `bytes ${start}-${end}/${stats.size}`;
+    }
+    headers['Content-Length'] = Math.max(0, end - start + 1);
+    res.writeHead(headers['Content-Range'] ? 206 : 200, headers);
+    if (req.method === 'HEAD' || end < start) {
+      res.end();
+    } else {
+      fs.createReadStream(targetPath, { start, end }).pipe(res);
+    }
   });
 });
 
-server.listen(PORT, () => {
-  console.log(`CSA Books 4 Kids server running at http://localhost:${PORT}`);
+server.listen(PORT, '127.0.0.1', () => {
+  console.log(`CSA Books 4 Kids server running at http://127.0.0.1:${PORT}`);
 });

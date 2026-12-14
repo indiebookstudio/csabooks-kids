@@ -17,3 +17,6 @@ yarn-error.log*
 # OS metadata
 .DS_Store
 Thumbs.db
+
+# Reference artwork used only by the loopback preview
+/assets/editorial/feltling-local/

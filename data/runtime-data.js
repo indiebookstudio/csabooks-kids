@@ -600,9 +600,9 @@
           "languageName": "Italiano",
           "title": "Le Avventure del Cantiere — Raccolta Vol. 2",
           "available": true,
-          "asin": "B0HRYHGF5K",
+          "asin": "B0HPB2L59F",
           "amazon": {
-            "it": "https://www.amazon.it/dp/B0HRYHGF5K",
+            "it": "https://www.amazon.it/dp/B0HPB2L59F",
             "com": "https://www.amazon.com/dp/B0HRYHGF5K",
             "de": "https://www.amazon.de/dp/B0HRYHGF5K",
             "fr": "https://www.amazon.fr/dp/B0HRYHGF5K",
@@ -2331,7 +2331,9 @@
       "resultsCount": "libri trovati",
       "availableEditions": "Disponibile in:",
       "italianEditionBadge": "Edizione Italiana",
-      "italianEditionOnly": "Edizione in lingua italiana"
+      "italianEditionOnly": "Edizione in lingua italiana",
+      "allBookLanguages": "Mostra libri in tutte le lingue",
+      "printFormat": "Formato di stampa"
     },
     "modal": {
       "close": "Chiudi finestra",
@@ -2361,15 +2363,15 @@
     },
     "about": {
       "eyebrow": "Chi Siamo",
-      "title": "Passione editoriale, storie vere e amore per la conoscenza",
-      "subtitle": "Un marchio editoriale indipendente nato dall'ispirazione familiare e dalla dedizione per la crescita dei bambini.",
+      "title": "Gli autori",
+      "subtitle": "Marco Salucci e Clara Musicco, le persone dietro CSA Books 4 Kids.",
       "intro": "Dietro ogni libro di CSA Books 4 Kids c'è una passione autentica: quella di genitori ed educatori desiderosi di offrire letture coinvolgenti, ricche di valore, illustrate con maestria e capaci di accompagnare i bambini alla scoperta del mondo.",
       "marcoTitle": "Marco Salucci",
-      "marcoRole": "Autore de «Le Avventure del Cantiere» e «Fano col naso all'insù»",
-      "marcoBio": "Autore e ideatore della collana 'Le Avventure del Cantiere', Marco ha trasformato la passione reale di suo figlio per escavatori, ruspe e camion in una serie internazionale di storie in rima amate da migliaia di famiglie. Con 'Fano col naso all'insù' ha unito l'arte dell'illustrazione alla riscoperta delle radici storiche e architettoniche della sua terra.",
+      "marcoRole": "Autore",
+      "marcoBio": "Da papà, ha riscoperto il gusto di fermarsi a osservare le cose insieme a suo figlio. Gli piace partire da un dettaglio della vita di tutti i giorni e vedere dove può portare una buona domanda.",
       "claraTitle": "Clara Musicco",
-      "claraRole": "Autrice di «Einstein, questa te la sei persa!» e della collana «Missione Matematica»",
-      "claraBio": "Autrice e appassionata divulgatrice scientifica, Clara cura le collane dedicate alla scoperta, alla scienza e al supporto scolastico. Con uno stile brillante, rigoroso e coinvolgente, traduce le grandi conquiste della ricerca e le sfide didattiche in avventure entusiasmanti per giovani menti curiose.",
+      "claraRole": "Autrice e divulgatrice scientifica",
+      "claraBio": "A Clara piace spiegare la scienza a partire dalle domande dei bambini. Cerca esempi vicini alla loro esperienza, controlla i dettagli e trova parole semplici per raccontare anche le idee più difficili. Le interessa lasciare spazio a quella voglia di chiedere ancora «perché?».",
       "valuesTitle": "I nostri pilastri editoriali",
       "val1Title": "Rigore e Meraviglia",
       "val1Desc": "Contenuti verificati con cura, capaci di stimolare l'intelligenza e la curiosità senza mai annoiare.",
@@ -2381,7 +2383,7 @@
       "roleAuthorCreator": "Autore & Creatore",
       "roleAuthorScience": "Autrice & Divulgatrice",
       "originsTitle": "La nascita delle storie",
-      "originsSubtitle": "Fotografie autentiche delle origini: pomeriggi trascorsi insieme a osservare i cantieri e momenti preziosi di lettura condivisa.",
+      "originsSubtitle": "Pomeriggi trascorsi insieme a osservare i cantieri e momenti di lettura in famiglia.",
       "cantiereBooksBtn": "I Libri del Cantiere",
       "fanoBookBtn": "Fano col naso all'insù",
       "scienceBooksBtn": "I Libri di Scienza",
@@ -2502,6 +2504,23 @@
       "featVisual": "Approccio visuale",
       "featSolutions": "Soluzioni guidate",
       "statusInWork": "In lavorazione — Disponibile a breve su Amazon"
+    },
+    "editorial": {
+      "homeTitle": "Libri per crescere curiosi.",
+      "homeIntro": "Storie illustrate, scienza e giochi da leggere insieme, dai primi libri alla scuola primaria.",
+      "cantiereIntro": "Benny e i suoi amici ti aspettano. Storie in rima da leggere insieme, con grandi macchine e piccole imprese.",
+      "collections": "Scopri le raccolte",
+      "gallery": "Illustrazioni del Cantiere",
+      "previousImage": "Immagine precedente",
+      "nextImage": "Immagine successiva",
+      "pauseGallery": "Pausa presentazione",
+      "playGallery": "Riprendi presentazione"
+    },
+    "bussolaPage": {
+      "series": "Missione Matematica · Seconda primaria",
+      "intro": "Una storia da leggere e giocare, per ripassare la matematica mentre si risolve un mistero.",
+      "insideTitle": "Dentro l’avventura",
+      "insideCopy": "Si legge un pezzo di storia, si risolve una sfida e si va avanti. Le attività di matematica servono a scoprire che cosa succede dopo."
     }
   },
   "en": {
@@ -2591,7 +2610,9 @@
       "resultsCount": "books found",
       "availableEditions": "Available in:",
       "italianEditionBadge": "Italian Edition",
-      "italianEditionOnly": "Italian language edition"
+      "italianEditionOnly": "Italian language edition",
+      "allBookLanguages": "Show books in all languages",
+      "printFormat": "Print format"
     },
     "modal": {
       "close": "Close window",
@@ -2621,15 +2642,15 @@
     },
     "about": {
       "eyebrow": "About Us",
-      "title": "Publishing passion, authentic stories, and a love for learning",
-      "subtitle": "An independent publishing house inspired by family life and dedicated to children's growth.",
+      "title": "Meet the authors",
+      "subtitle": "Marco Salucci and Clara Musicco, the people behind CSA Books 4 Kids.",
       "intro": "Behind every CSA Books 4 Kids title is a heartfelt journey: parents and educators committed to delivering captivating, value-packed, beautifully illustrated books that guide young minds to explore the world.",
       "marcoTitle": "Marco Salucci",
-      "marcoRole": "Author of «Construction Site Adventures» and «Fano Looking Up»",
-      "marcoBio": "Creator of the original Construction Site Adventures franchise, Marco turned his son's genuine fascination with diggers, bulldozers, and cranes into an international picture book series cherished by thousands of families. With 'Fano Looking Up', he blended coloring artistry with the historical roots of his home city.",
+      "marcoRole": "Author",
+      "marcoBio": "Becoming a father reminded him how much fun it is to slow down and notice things with his son. He likes to start with an everyday detail and see where a good question can lead.",
       "claraTitle": "Clara Musicco",
-      "claraRole": "Author of «Einstein, You Missed This!» and «The Mysterious Compass» series",
-      "claraBio": "Writer and passionate science communicator, Clara leads collections dedicated to science, curiosity, and educational learning for school-age children. With engaging storytelling and thorough factual documentation, she brings the wonder of science and mathematical discovery directly to eager young readers.",
+      "claraRole": "Author and science communicator",
+      "claraBio": "Clara likes to explain science by starting with the questions children ask. She draws examples from their own lives, checks the details and finds simple words for tricky ideas. She wants to leave room for children to ask «why?» one more time.",
       "valuesTitle": "Our Publishing Pillars",
       "val1Title": "Rigor & Wonder",
       "val1Desc": "Accurately researched content that respects children's intelligence while sparking genuine curiosity.",
@@ -2641,7 +2662,7 @@
       "roleAuthorCreator": "Author & Creator",
       "roleAuthorScience": "Author & Science Communicator",
       "originsTitle": "The birth of the stories",
-      "originsSubtitle": "Authentic photographs from the beginnings: afternoons spent observing construction sites together and precious moments of shared reading.",
+      "originsSubtitle": "Afternoons spent watching construction sites together and moments of reading as a family.",
       "cantiereBooksBtn": "Construction Site Books",
       "fanoBookBtn": "Fano with Your Nose in the Air",
       "scienceBooksBtn": "Science Books",
@@ -2762,6 +2783,23 @@
       "featVisual": "Visual approach",
       "featSolutions": "Step-by-step solutions",
       "statusInWork": "In preparation — Coming soon on Amazon"
+    },
+    "editorial": {
+      "homeTitle": "Books for curious kids.",
+      "homeIntro": "Picture books, science and activities to share, from first stories to the primary years.",
+      "cantiereIntro": "Meet Benny and friends in read-aloud rhymes about big machines and small acts of kindness.",
+      "collections": "Explore the collections",
+      "gallery": "Construction Site illustrations",
+      "previousImage": "Previous image",
+      "nextImage": "Next image",
+      "pauseGallery": "Pause slideshow",
+      "playGallery": "Resume slideshow"
+    },
+    "bussolaPage": {
+      "series": "Maths adventure · Second grade",
+      "intro": "Read and play your way through a mystery while practising maths.",
+      "insideTitle": "Inside the adventure",
+      "insideCopy": "Read a little of the story, solve a challenge and keep going. Each maths activity helps you find out what happens next."
     }
   },
   "de": {
@@ -2851,7 +2889,9 @@
       "resultsCount": "Bücher gefunden",
       "availableEditions": "Verfügbar in:",
       "italianEditionBadge": "Italienische Ausgabe",
-      "italianEditionOnly": "Italienische Sprachausgabe"
+      "italianEditionOnly": "Italienische Sprachausgabe",
+      "allBookLanguages": "Bücher in allen Sprachen anzeigen",
+      "printFormat": "Druckausgabe"
     },
     "modal": {
       "close": "Fenster schließen",
@@ -2881,15 +2921,15 @@
     },
     "about": {
       "eyebrow": "Über Uns",
-      "title": "Verlegerische Leidenschaft und Freude am Entdecken",
-      "subtitle": "Ein unabhängiger Verlag, gewidmet der kindlichen Entwicklung und Neugier.",
+      "title": "Die Autoren",
+      "subtitle": "Marco Salucci und Clara Musicco, die Menschen hinter CSA Books 4 Kids.",
       "intro": "Hinter jedem Titel von CSA Books 4 Kids steht echte Begeisterung: Eltern und Pädagogen, die warmherzige, lehrreiche und wunderschön illustrierte Bücher schaffen.",
       "marcoTitle": "Marco Salucci",
-      "marcoRole": "Autor der «Baustellen-Abenteuer» und «Fano mit Blick nach oben»",
-      "marcoBio": "Schöpfer der Baustellen-Abenteuer. Marco verwandelte die echte Begeisterung seines Sohnes für Bagger, Kräne und Laster in eine beliebte internationale Bilderbuchreihe.",
+      "marcoRole": "Autor",
+      "marcoBio": "Als Vater hat er wiederentdeckt, wie schön es ist, mit seinem Sohn innezuhalten und genau hinzuschauen. Ihn interessiert, wohin eine gute Frage zu einem alltäglichen Detail führen kann.",
       "claraTitle": "Clara Musicco",
-      "claraRole": "Autorin von «Einstein, das hast du verpasst!» und «Der Geheimnisvolle Kompass»",
-      "claraBio": "Autorin und Wissenschaftsvermittlerin. Clara betreut Sach- und Lernbücher für neugierige Schulkinder und verbindet gründliche Recherche mit fesselnder Erzählkunst.",
+      "claraRole": "Autorin und Wissenschaftsvermittlerin",
+      "claraBio": "Clara erklärt Wissenschaft am liebsten anhand der Fragen, die Kinder stellen. Sie sucht Beispiele aus ihrem Alltag, prüft die Details und findet einfache Worte für schwierige Ideen. Dabei lässt sie Raum für ein weiteres «Warum?».",
       "valuesTitle": "Unsere verlegerischen Werte",
       "val1Title": "Gründlichkeit & Staunen",
       "val1Desc": "Geprüfte Inhalte, die kindgerecht faszinieren und zum Weiterfragen ermutigen.",
@@ -2901,7 +2941,7 @@
       "roleAuthorCreator": "Autor & Schöpfer",
       "roleAuthorScience": "Autorin & Wissenschaftskommunikatorin",
       "originsTitle": "Die Entstehung der Geschichten",
-      "originsSubtitle": "Authentische Fotos aus den Anfängen: Nachmittage beim gemeinsamen Beobachten von Baustellen und kostbare Lesemomente.",
+      "originsSubtitle": "Gemeinsame Nachmittage an Baustellen und Lesemomente in der Familie.",
       "cantiereBooksBtn": "Die Baustellen-Bücher",
       "fanoBookBtn": "Fano mit der Nase im Wind",
       "scienceBooksBtn": "Wissenschaftsbücher",
@@ -3022,6 +3062,23 @@
       "featVisual": "Anschaulicher Zugang",
       "featSolutions": "Geführte Lösungen",
       "statusInWork": "In Vorbereitung — Bald auf Amazon erhältlich"
+    },
+    "editorial": {
+      "homeTitle": "Bücher für neugierige Kinder.",
+      "homeIntro": "Bilderbücher, Wissen und Spiele zum gemeinsamen Entdecken, von den ersten Geschichten bis zur Grundschule.",
+      "cantiereIntro": "Benny und seine Freunde erwarten dich mit Reimgeschichten über große Maschinen und kleine Heldentaten.",
+      "collections": "Sammelbände entdecken",
+      "gallery": "Illustrationen der Baustelle",
+      "previousImage": "Vorheriges Bild",
+      "nextImage": "Nächstes Bild",
+      "pauseGallery": "Diashow anhalten",
+      "playGallery": "Diashow fortsetzen"
+    },
+    "bussolaPage": {
+      "series": "Matheabenteuer · Zweite Klasse",
+      "intro": "Ein Rätsel zum Lesen, Spielen und Üben von Mathematik.",
+      "insideTitle": "Mitten im Abenteuer",
+      "insideCopy": "Lies ein Stück der Geschichte, löse eine Aufgabe und finde heraus, was als Nächstes passiert."
     }
   },
   "fr": {
@@ -3111,7 +3168,9 @@
       "resultsCount": "livres trouvés",
       "availableEditions": "Disponible en :",
       "italianEditionBadge": "Édition Italienne",
-      "italianEditionOnly": "Édition en langue italienne"
+      "italianEditionOnly": "Édition en langue italienne",
+      "allBookLanguages": "Afficher les livres dans toutes les langues",
+      "printFormat": "Format imprimé"
     },
     "modal": {
       "close": "Fermer la fenêtre",
@@ -3141,15 +3200,15 @@
     },
     "about": {
       "eyebrow": "Qui Sommes-Nous",
-      "title": "Passion d'éditer, récits authentiques et amour de la transmission",
-      "subtitle": "Une maison d'édition jeunesse indépendante dédiée à l'éveil et à la créativité des enfants.",
+      "title": "Les auteurs",
+      "subtitle": "Marco Salucci et Clara Musicco, les deux personnes derrière CSA Books 4 Kids.",
       "intro": "Derrière chaque publication de CSA Books 4 Kids se trouvent des parents et des auteurs passionnés, désireux d'offrir des histoires enrichissantes, chaleureuses et merveilleusement illustrées.",
       "marcoTitle": "Marco Salucci",
-      "marcoRole": "Auteur des «Aventures du Chantier» et de «Fano le nez en l'air»",
-      "marcoBio": "Créateur de la série à succès Les Aventures du Chantier, Marco a transformé la fascination de son fils pour les engins en récits rimés traduits en plusieurs langues.",
+      "marcoRole": "Auteur",
+      "marcoBio": "En devenant père, il a redécouvert le plaisir de prendre le temps d’observer les choses avec son fils. Il aime partir d’un détail du quotidien et voir où une bonne question peut mener.",
       "claraTitle": "Clara Musicco",
-      "claraRole": "Auteure de «Einstein, tu as manqué ça !» et de la collection «La Boussole Mystérieuse»",
-      "claraBio": "Auteure et médiatrice scientifique, Clara conçoit des livres captivants qui rendent la science, l'histoire et les mathématiques accessibles et passionnantes pour les enfants.",
+      "claraRole": "Autrice et vulgarisatrice scientifique",
+      "claraBio": "Clara aime expliquer les sciences en partant des questions des enfants. Elle cherche des exemples proches de leur quotidien, vérifie les détails et trouve des mots simples pour expliquer les idées difficiles. Elle tient à leur laisser l’envie de demander encore « pourquoi ? ».",
       "valuesTitle": "Nos engagements éditoriaux",
       "val1Title": "Rigueur et Émerveillement",
       "val1Desc": "Des contenus vérifiés scientifiquement qui répondent aux vraies questions des enfants.",
@@ -3161,7 +3220,7 @@
       "roleAuthorCreator": "Auteur & Créateur",
       "roleAuthorScience": "Auteure & Vulgarisatrice",
       "originsTitle": "La naissance des histoires",
-      "originsSubtitle": "Photographies authentiques des origines : après-midis passés ensemble à observer les chantiers et moments précieux de lecture partagée.",
+      "originsSubtitle": "Des après-midi à observer les chantiers ensemble et des moments de lecture en famille.",
       "cantiereBooksBtn": "Les Livres du Chantier",
       "fanoBookBtn": "Fano le nez en l'air",
       "scienceBooksBtn": "Les Livres de Science",
@@ -3282,6 +3341,23 @@
       "featVisual": "Approche visuelle",
       "featSolutions": "Solutions guidées",
       "statusInWork": "En préparation — Bientôt disponible sur Amazon"
+    },
+    "editorial": {
+      "homeTitle": "Des livres pour grandir curieux.",
+      "homeIntro": "Des histoires illustrées, de la science et des jeux à partager, des premières lectures à l’école primaire.",
+      "cantiereIntro": "Retrouvez Benny et ses amis dans des histoires en rimes, entre grandes machines et petits exploits.",
+      "collections": "Découvrir les recueils",
+      "gallery": "Illustrations du chantier",
+      "previousImage": "Image précédente",
+      "nextImage": "Image suivante",
+      "pauseGallery": "Mettre le diaporama en pause",
+      "playGallery": "Reprendre le diaporama"
+    },
+    "bussolaPage": {
+      "series": "Mission maths · Deuxième année de primaire",
+      "intro": "Une histoire à lire et à jouer pour réviser les maths en résolvant un mystère.",
+      "insideTitle": "Au cœur de l’aventure",
+      "insideCopy": "Lis un bout de l’histoire, relève un défi et découvre ce qui se passe ensuite."
     }
   },
   "es": {
@@ -3371,7 +3447,9 @@
       "resultsCount": "libros encontrados",
       "availableEditions": "Disponible en:",
       "italianEditionBadge": "Edición Italiana",
-      "italianEditionOnly": "Edición en lengua italiana"
+      "italianEditionOnly": "Edición en lengua italiana",
+      "allBookLanguages": "Mostrar libros en todos los idiomas",
+      "printFormat": "Formato impreso"
     },
     "modal": {
       "close": "Cerrar ventana",
@@ -3401,15 +3479,15 @@
     },
     "about": {
       "eyebrow": "Quiénes Somos",
-      "title": "Pasión editorial, historias reales y amor por el conocimiento",
-      "subtitle": "Un sello editorial independiente dedicado al crecimiento y aprendizaje de los niños.",
+      "title": "Los autores",
+      "subtitle": "Marco Salucci y Clara Musicco, las personas detrás de CSA Books 4 Kids.",
       "intro": "Detrás de cada libro de CSA Books 4 Kids hay padres y autores comprometidos en ofrecer lecturas hermosas, constructivas e ilustradas con talento.",
       "marcoTitle": "Marco Salucci",
-      "marcoRole": "Autor de «Las Aventuras de la Construcción» y «Fano con la nariz hacia arriba»",
-      "marcoBio": "Creador de la serie Las Aventuras de la Construcción. Inspirado por la curiosidad de su hijo, dio vida a una colección de cuentos en rima con vehículos de obra.",
+      "marcoRole": "Autor",
+      "marcoBio": "Al convertirse en padre, redescubrió el placer de detenerse a observar las cosas con su hijo. Le gusta partir de un detalle cotidiano y ver adónde puede llevar una buena pregunta.",
       "claraTitle": "Clara Musicco",
-      "claraRole": "Autora de «¡Einstein, esta te la perdiste!» y la serie «La Brújula Misteriosa»",
-      "claraBio": "Autora y divulgadora científica, Clara acerca grandes descubrimientos de la ciencia y retos matemáticos a las mentes jóvenes con estilo ameno y riguroso.",
+      "claraRole": "Autora y divulgadora científica",
+      "claraBio": "A Clara le gusta explicar la ciencia a partir de las preguntas de los niños. Busca ejemplos cercanos a su experiencia, comprueba los detalles y encuentra palabras sencillas para las ideas difíciles. Quiere dejar espacio para que los niños vuelvan a preguntar «¿por qué?».",
       "valuesTitle": "Nuestros valores editoriales",
       "val1Title": "Rigor y Asombro",
       "val1Desc": "Contenidos verificados con esmero que estimulan la curiosidad innata de los niños.",
@@ -3421,7 +3499,7 @@
       "roleAuthorCreator": "Autor & Creador",
       "roleAuthorScience": "Autora & Divulgadora científica",
       "originsTitle": "El nacimiento de las historias",
-      "originsSubtitle": "Fotografías auténticas de los orígenes: tardes juntos observando las obras y momentos preciosos de lectura compartida.",
+      "originsSubtitle": "Tardes observando las obras juntos y ratos de lectura en familia.",
       "cantiereBooksBtn": "Los Libros de la Construcción",
       "fanoBookBtn": "Fano con la nariz hacia arriba",
       "scienceBooksBtn": "Los Libros de Ciencia",
@@ -3542,6 +3620,23 @@
       "featVisual": "Enfoque visual",
       "featSolutions": "Soluciones guiadas",
       "statusInWork": "En preparación — Muy pronto en Amazon"
+    },
+    "editorial": {
+      "homeTitle": "Libros para crecer con curiosidad.",
+      "homeIntro": "Cuentos ilustrados, ciencia y juegos para compartir, desde las primeras lecturas hasta primaria.",
+      "cantiereIntro": "Benny y sus amigos te esperan con cuentos en rima, grandes máquinas y pequeñas hazañas.",
+      "collections": "Descubre las colecciones",
+      "gallery": "Ilustraciones de la obra",
+      "previousImage": "Imagen anterior",
+      "nextImage": "Imagen siguiente",
+      "pauseGallery": "Pausar la presentación",
+      "playGallery": "Reanudar la presentación"
+    },
+    "bussolaPage": {
+      "series": "Misión Matemáticas · Segundo de primaria",
+      "intro": "Una historia para leer y jugar, y repasar matemáticas mientras resuelves un misterio.",
+      "insideTitle": "Dentro de la aventura",
+      "insideCopy": "Lee una parte de la historia, resuelve un reto y descubre qué sucede después."
     }
   },
   "nl": {
@@ -3631,7 +3726,9 @@
       "resultsCount": "boeken gevonden",
       "availableEditions": "Beschikbaar in:",
       "italianEditionBadge": "Italiaanse Editie",
-      "italianEditionOnly": "Italiaanse taaleditie"
+      "italianEditionOnly": "Italiaanse taaleditie",
+      "allBookLanguages": "Toon boeken in alle talen",
+      "printFormat": "Gedrukte editie"
     },
     "modal": {
       "close": "Venster sluiten",
@@ -3661,15 +3758,15 @@
     },
     "about": {
       "eyebrow": "Over Ons",
-      "title": "Passie voor boeken, authentieke verhalen en liefde voor leren",
-      "subtitle": "Een onafhankelijke kinderboekenuitgeverij gewijd aan de groei en nieuwsgierigheid van kinderen.",
+      "title": "De auteurs",
+      "subtitle": "Marco Salucci en Clara Musicco, de mensen achter CSA Books 4 Kids.",
       "intro": "Achter elk boek van CSA Books 4 Kids schuilt een warm verhaal van ouders en auteurs die waardevolle, prachtig geïllustreerde verhalen willen delen met jonge lezers.",
       "marcoTitle": "Marco Salucci",
-      "marcoRole": "Auteur van «Bouwplaats Avonturen» en «Fano met de neus omhoog»",
-      "marcoBio": "Bedenker van Bouwplaats Avonturen. Marco vertaalde de fascinatie van zijn zoontje voor graafmachines en kranen naar een internationale reeks vrolijke prentenboeken.",
+      "marcoRole": "Auteur",
+      "marcoBio": "Als vader ontdekte hij opnieuw hoe leuk het is om samen met zijn zoon stil te staan en goed te kijken. Hij begint graag bij iets alledaags en kijkt waar een goede vraag toe leidt.",
       "claraTitle": "Clara Musicco",
-      "claraRole": "Auteur van «Einstein, dit heb je gemist!» en «Het Mystieke Kompas»",
-      "claraBio": "Auteur en wetenschapscommunicator. Clara brengt wetenschappelijke ontdekkingen en rekenkundige uitdagingen op een speelse manier tot leven voor nieuwsgierige kinderen.",
+      "claraRole": "Auteur en wetenschapscommunicator",
+      "claraBio": "Clara legt wetenschap graag uit aan de hand van vragen van kinderen. Ze zoekt voorbeelden uit hun dagelijks leven, controleert de details en kiest eenvoudige woorden voor lastige ideeën. Zo blijft er ruimte om nog eens te vragen: «Waarom?»",
       "valuesTitle": "Onze uitgeefpijlers",
       "val1Title": "Kennis & Verwondering",
       "val1Desc": "Wetenschappelijk betrouwbare inhoud die kinderen inspireert om vragen te blijven stellen.",
@@ -3681,7 +3778,7 @@
       "roleAuthorCreator": "Auteur & Bedenker",
       "roleAuthorScience": "Auteur & Wetenschapscommunicator",
       "originsTitle": "Het ontstaan van de verhalen",
-      "originsSubtitle": "Authentieke foto's uit het begin: samen middagen doorbrengen met kijken naar bouwplaatsen en dierbare voorleesmomenten.",
+      "originsSubtitle": "Middagen samen kijken op de bouwplaats en leesmomenten met het gezin.",
       "cantiereBooksBtn": "De Bouwplaatsboeken",
       "fanoBookBtn": "Fano met de neus in de lucht",
       "scienceBooksBtn": "Wetenschapsboeken",
@@ -3802,6 +3899,23 @@
       "featVisual": "Visuele aanpak",
       "featSolutions": "Stap-voor-stap antwoorden",
       "statusInWork": "In voorbereiding — Binnenkort op Amazon"
+    },
+    "editorial": {
+      "homeTitle": "Boeken voor nieuwsgierige kinderen.",
+      "homeIntro": "Prentenboeken, wetenschap en spelletjes voor samen, van de eerste verhaaltjes tot de basisschool.",
+      "cantiereIntro": "Benny en zijn vrienden wachten op je met rijmverhalen over grote machines en kleine heldendaden.",
+      "collections": "Ontdek de bundels",
+      "gallery": "Illustraties van de bouwplaats",
+      "previousImage": "Vorige afbeelding",
+      "nextImage": "Volgende afbeelding",
+      "pauseGallery": "Diavoorstelling pauzeren",
+      "playGallery": "Diavoorstelling hervatten"
+    },
+    "bussolaPage": {
+      "series": "Rekenavontuur · Tweede leerjaar",
+      "intro": "Lees en speel terwijl je een raadsel oplost en oefent met rekenen.",
+      "insideTitle": "Midden in het avontuur",
+      "insideCopy": "Lees een stukje van het verhaal, los een rekenraadsel op en ontdek hoe het verdergaat."
     }
   },
   "pl": {
@@ -3891,7 +4005,9 @@
       "resultsCount": "znalezionych książek",
       "availableEditions": "Dostępne w:",
       "italianEditionBadge": "Wydanie Włoskie",
-      "italianEditionOnly": "Wydanie w języku włoskim"
+      "italianEditionOnly": "Wydanie w języku włoskim",
+      "allBookLanguages": "Pokaż książki we wszystkich językach",
+      "printFormat": "Wydanie drukowane"
     },
     "modal": {
       "close": "Zamknij okno",
@@ -3921,15 +4037,15 @@
     },
     "about": {
       "eyebrow": "O Nas",
-      "title": "Pasja wydawnicza, autentyczność i miłość do nauki",
-      "subtitle": "Niezależne wydawnictwo dziecięce stworzone, by wspierać rozwój i ciekawość najmłodszych.",
+      "title": "Autorzy",
+      "subtitle": "Marco Salucci i Clara Musicco, osoby stojące za CSA Books 4 Kids.",
       "intro": "Za każdą książką CSA Books 4 Kids stoją rodzice i autorzy, którzy pragną dzielić się z dziećmi mądrymi, ciepłymi i wspaniale zilustrowanymi historiami.",
       "marcoTitle": "Marco Salucci",
-      "marcoRole": "Autor «Przygód na Placu Budowy» oraz «Fano z nosem do góry»",
-      "marcoBio": "Twórca serii Przygody na Placu Budowy. Przekształcił fascynację swojego synka maszynami w rymowane, międzynarodowe bajki uwielbiane przez rodziny.",
+      "marcoRole": "Autor",
+      "marcoBio": "Jako tata na nowo odkrył radość z uważnego przyglądania się światu razem z synem. Lubi zaczynać od drobiazgu z codziennego życia i sprawdzać, dokąd może zaprowadzić dobre pytanie.",
       "claraTitle": "Clara Musicco",
-      "claraRole": "Autorka «Einsteinie, to cię ominęło!» oraz serii «Tajemniczy Kompas»",
-      "claraBio": "Autorka i popularyzatorka nauki. W lekki i wciągający sposób tłumaczy dzieciom wielkie odkrycia naukowe oraz tajniki matematyki.",
+      "claraRole": "Autorka i popularyzatorka nauki",
+      "claraBio": "Clara lubi wyjaśniać naukę, wychodząc od pytań dzieci. Szuka przykładów z ich życia, sprawdza szczegóły i znajduje proste słowa dla trudnych zagadnień. Zależy jej, by dzieci nadal miały ochotę zapytać «dlaczego?».",
       "valuesTitle": "Nasze zasady wydawnicze",
       "val1Title": "Rzetelność i Zachwyt",
       "val1Desc": "Sprawdzona wiedza naukowa przekazana z pasją, która inspiruje do zadawania pytań.",
@@ -3941,7 +4057,7 @@
       "roleAuthorCreator": "Autor & Twórca",
       "roleAuthorScience": "Autorka & Popularyzatorka nauki",
       "originsTitle": "Narodziny opowieści",
-      "originsSubtitle": "Autentyczne zdjęcia z początków: popołudnia spędzone na wspólnym obserwowaniu budowy i cenne chwile czytania.",
+      "originsSubtitle": "Popołudnia spędzone na wspólnym oglądaniu placów budowy i chwile rodzinnego czytania.",
       "cantiereBooksBtn": "Książki z placu budowy",
       "fanoBookBtn": "Fano z zadartym nosem",
       "scienceBooksBtn": "Książki o nauce",
@@ -4062,6 +4178,23 @@
       "featVisual": "Podejście wizualne",
       "featSolutions": "Wskazówki i rozwiązania",
       "statusInWork": "W przygotowaniu — Wkrótce na Amazon"
+    },
+    "editorial": {
+      "homeTitle": "Książki dla ciekawych świata.",
+      "homeIntro": "Ilustrowane opowieści, nauka i zabawy do wspólnego odkrywania, od pierwszych lektur po szkołę podstawową.",
+      "cantiereIntro": "Benny i przyjaciele zapraszają do rymowanych opowieści o wielkich maszynach i małych wyczynach.",
+      "collections": "Odkryj zbiory",
+      "gallery": "Ilustracje z placu budowy",
+      "previousImage": "Poprzedni obraz",
+      "nextImage": "Następny obraz",
+      "pauseGallery": "Wstrzymaj pokaz slajdów",
+      "playGallery": "Wznów pokaz slajdów"
+    },
+    "bussolaPage": {
+      "series": "Matematyczna przygoda · Druga klasa",
+      "intro": "Czytaj, baw się i ćwicz matematykę, rozwiązując zagadkę.",
+      "insideTitle": "W środku przygody",
+      "insideCopy": "Przeczytaj fragment historii, rozwiąż zadanie i odkryj, co wydarzy się dalej."
     }
   },
   "se": {
@@ -4151,7 +4284,9 @@
       "resultsCount": "böcker hittades",
       "availableEditions": "Tillgänglig på:",
       "italianEditionBadge": "Italiensk Utgåva",
-      "italianEditionOnly": "Italiensk språkutgåva"
+      "italianEditionOnly": "Italiensk språkutgåva",
+      "allBookLanguages": "Visa böcker på alla språk",
+      "printFormat": "Tryckt utgåva"
     },
     "modal": {
       "close": "Stäng fönster",
@@ -4181,15 +4316,15 @@
     },
     "about": {
       "eyebrow": "Om Oss",
-      "title": "Bokpassion, äkta historier och glädjen att lära",
-      "subtitle": "Ett oberoende barnboksförlag dedikerat till barns växande och nyfikenhet.",
+      "title": "Författarna",
+      "subtitle": "Marco Salucci och Clara Musicco, personerna bakom CSA Books 4 Kids.",
       "intro": "Bakom varje CSA Books 4 Kids-bok finns föräldrar och författare som brinner för att skapa meningsfulla, varma och vackert illustrerade böcker för barn.",
       "marcoTitle": "Marco Salucci",
-      "marcoRole": "Författare till «Byggarbetsplatsens Äventyr» och «Fano med näsan i vädret»",
-      "marcoBio": "Skaparen av Byggarbetsplatsens Äventyr. Marco inspirerades av sin sons passion för grävmaskiner och kranar och skapade en uppskattad internationell serie.",
+      "marcoRole": "Författare",
+      "marcoBio": "Som pappa har han återupptäckt glädjen i att stanna upp och titta närmare på saker tillsammans med sin son. Han börjar gärna med något vardagligt och ser vart en bra fråga kan leda.",
       "claraTitle": "Clara Musicco",
-      "claraRole": "Författare till «Einstein, det här missade du!» och «Den Mystiska Kompassen»",
-      "claraBio": "Författare och vetenskapskommunikatör. Clara förklarar vetenskap och matematik på ett lättsamt och spännande sätt för unga nyfikna hjärnor.",
+      "claraRole": "Författare och vetenskapskommunikatör",
+      "claraBio": "Clara tycker om att förklara vetenskap med utgångspunkt i barnens frågor. Hon letar efter exempel i deras vardag, kontrollerar detaljerna och hittar enkla ord för svåra idéer. Hon vill ge barnen utrymme att fråga «varför?» en gång till.",
       "valuesTitle": "Våra förlagsprinciper",
       "val1Title": "Kunskap & Förundran",
       "val1Desc": "Faktagranskat innehåll som väcker nyfikenhet och stimulerar självständigt tänkande.",
@@ -4201,7 +4336,7 @@
       "roleAuthorCreator": "Författare & Skapare",
       "roleAuthorScience": "Författare & Vetenskapsförmedlare",
       "originsTitle": "Hur berättelserna föddes",
-      "originsSubtitle": "Autentiska fotografier från början: eftermiddagar tillsammans vid byggarbetsplatser och värdefulla stunder av gemensam läsning.",
+      "originsSubtitle": "Eftermiddagar då vi tittade på byggarbetsplatser tillsammans och stunder då vi läste som familj.",
       "cantiereBooksBtn": "Byggarbetsplatsens böcker",
       "fanoBookBtn": "Fano med näsan i vädret",
       "scienceBooksBtn": "Vetenskapsböcker",
@@ -4322,6 +4457,23 @@
       "featVisual": "Visuellt lärande",
       "featSolutions": "Guidade facit",
       "statusInWork": "Under förberedelse — Snart på Amazon"
+    },
+    "editorial": {
+      "homeTitle": "Böcker för nyfikna barn.",
+      "homeIntro": "Bilderböcker, vetenskap och lekar att upptäcka tillsammans, från de första sagorna till lågstadiet.",
+      "cantiereIntro": "Benny och hans vänner bjuder på rimmade berättelser om stora maskiner och små hjältedåd.",
+      "collections": "Upptäck samlingarna",
+      "gallery": "Illustrationer från byggplatsen",
+      "previousImage": "Föregående bild",
+      "nextImage": "Nästa bild",
+      "pauseGallery": "Pausa bildspelet",
+      "playGallery": "Återuppta bildspelet"
+    },
+    "bussolaPage": {
+      "series": "Matteäventyr · Årskurs två",
+      "intro": "Läs, lek och träna matte medan du löser ett mysterium.",
+      "insideTitle": "Mitt i äventyret",
+      "insideCopy": "Läs en bit av berättelsen, lös en matteuppgift och upptäck vad som händer sedan."
     }
   },
   "jp": {
@@ -4411,7 +4563,9 @@
       "resultsCount": "冊の本が見つかりました",
       "availableEditions": "対応言語：",
       "italianEditionBadge": "イタリア語版",
-      "italianEditionOnly": "イタリア語版"
+      "italianEditionOnly": "イタリア語版",
+      "allBookLanguages": "すべての言語の本を表示",
+      "printFormat": "印刷版"
     },
     "modal": {
       "close": "閉じる",
@@ -4441,15 +4595,15 @@
     },
     "about": {
       "eyebrow": "出版社について",
-      "title": "出版への情熱、本物の物語、そして学ぶ喜び",
-      "subtitle": "子どもの成長と好奇心を支えるインディペンデントな児童書レーベル。",
+      "title": "著者紹介",
+      "subtitle": "CSA Books 4 Kids を手がけるマルコ・サルッチとクララ・ムジッコをご紹介します。",
       "intro": "CSA Books 4 Kidsのすべての本の背景には、子どもたちに楽しく価値ある読書体験を届けたいと願う親とクリエイターたちの想いがあります。",
       "marcoTitle": "マルコ・サルッチ (Marco Salucci)",
-      "marcoRole": "「工事現場の冒険」シリーズおよび「ファーノを見上げて」著者",
-      "marcoBio": "「工事現場の冒険」シリーズの生みの親。息子の工事車両への純粋な情熱から着想を得て、世界中で愛される絵本シリーズを執筆。",
+      "marcoRole": "作家",
+      "marcoBio": "父親になってから、息子と立ち止まり、身の回りのものをじっくり観察する楽しさを再発見しました。日常の小さな気づきから、ひとつの疑問がどこへつながるのかを考えるのが好きです。",
       "claraTitle": "クララ・ムシッコ (Clara Musicco)",
-      "claraRole": "「アインシュタイン、これを見逃したね！」および「ふしぎなコンパス」著者",
-      "claraBio": "作家・科学コミュニケーター。子どもたちに向けて科学の驚きや算数の面白さを生き生きと伝える作品を手がけています。",
+      "claraRole": "作家・サイエンスコミュニケーター",
+      "claraBio": "クララは、子どもたちの疑問から科学を説明することが好きです。身近な例を探し、事実を確かめ、難しいことも分かりやすい言葉で伝えます。子どもたちがもう一度「どうして？」と聞きたくなる余地を大切にしています。",
       "valuesTitle": "私たちの3つのこだわり",
       "val1Title": "確かな知識と驚き",
       "val1Desc": "学術的根拠に基づいた内容で、子どもたちの知的好奇心を刺激します。",
@@ -4461,7 +4615,7 @@
       "roleAuthorCreator": "著者＆クリエイター",
       "roleAuthorScience": "著者＆サイエンスコミュニケーター",
       "originsTitle": "物語の誕生",
-      "originsSubtitle": "原点となった本物の写真：工事現場を一緒に眺めて過ごした午後と、家族で本を読んだかけがえのない時間。",
+      "originsSubtitle": "一緒に工事現場を眺めた午後や、家族で本を読んだひととき。",
       "cantiereBooksBtn": "工事現場の絵本",
       "fanoBookBtn": "見上げてごらんファーノの街",
       "scienceBooksBtn": "科学の絵本",
@@ -4582,9 +4736,27 @@
       "featVisual": "視覚的で直感的な解説",
       "featSolutions": "丁寧なガイド付き解答",
       "statusInWork": "刊行準備中 — まもなくAmazonにて発売"
+    },
+    "editorial": {
+      "homeTitle": "好奇心を育てる本。",
+      "homeIntro": "はじめての絵本から小学生まで。物語や科学、遊びを親子で楽しめます。",
+      "cantiereIntro": "ベニーと仲間たちが待っています。大きな働く車の小さな冒険を、一緒に読みましょう。",
+      "collections": "シリーズを見る",
+      "gallery": "工事現場のイラスト",
+      "previousImage": "前の画像",
+      "nextImage": "次の画像",
+      "pauseGallery": "スライドショーを一時停止",
+      "playGallery": "スライドショーを再開"
+    },
+    "bussolaPage": {
+      "series": "算数の冒険 · 小学2年生",
+      "intro": "謎を解きながら、読むことと遊ぶことを通じて算数を復習できる物語。",
+      "insideTitle": "冒険の中へ",
+      "insideCopy": "物語を少し読み、算数の問題を解いて、その先に何が起こるかを見つけましょう。"
     }
   }
 };
+  window.CSA_COVER_THUMBNAILS = {"books/csa-01-benny-collina/en/cover.png":"csa-01-benny-collina-en.webp","books/csa-01-benny-collina/fr/cover.png":"csa-01-benny-collina-fr.webp","books/csa-01-benny-collina/it/cover.png":"csa-01-benny-collina-it.webp","books/csa-02-rudy-spiaggia/en/cover.png":"csa-02-rudy-spiaggia-en.webp","books/csa-02-rudy-spiaggia/fr/cover.png":"csa-02-rudy-spiaggia-fr.webp","books/csa-02-rudy-spiaggia/it/cover.png":"csa-02-rudy-spiaggia-it.webp","books/csa-03-leo-montagna/en/cover.png":"csa-03-leo-montagna-en.webp","books/csa-03-leo-montagna/fr/cover.png":"csa-03-leo-montagna-fr.webp","books/csa-03-leo-montagna/it/cover.png":"csa-03-leo-montagna-it.webp","books/csa-04-bruno-papere/en/cover.png":"csa-04-bruno-papere-en.webp","books/csa-04-bruno-papere/fr/cover.png":"csa-04-bruno-papere-fr.webp","books/csa-04-bruno-papere/it/cover.png":"csa-04-bruno-papere-it.webp","books/csa-05-benny-roma/en/cover.png":"csa-05-benny-roma-en.webp","books/csa-05-benny-roma/fr/cover.png":"csa-05-benny-roma-fr.webp","books/csa-05-benny-roma/it/cover.png":"csa-05-benny-roma-it.webp","books/csa-06-nina-conigli/en/cover.png":"csa-06-nina-conigli-en.webp","books/csa-06-nina-conigli/fr/cover.png":"csa-06-nina-conigli-fr.webp","books/csa-06-nina-conigli/it/cover.png":"csa-06-nina-conigli-it.webp","books/csa-07-rino-ladri/en/cover.png":"csa-07-rino-ladri-en.webp","books/csa-07-rino-ladri/fr/cover.png":"csa-07-rino-ladri-fr.webp","books/csa-07-rino-ladri/it/cover.png":"csa-07-rino-ladri-it.webp","books/csa-08-leo-cinciallegra/en/cover.png":"csa-08-leo-cinciallegra-en.webp","books/csa-08-leo-cinciallegra/fr/cover.png":"csa-08-leo-cinciallegra-fr.webp","books/csa-08-leo-cinciallegra/it/cover.png":"csa-08-leo-cinciallegra-it.webp","books/csa-09-leo-rudy-savana/it/cover.png":"csa-09-leo-rudy-savana-it.webp","books/csa-10-leo-bruno-natale/en/cover.png":"csa-10-leo-bruno-natale-en.webp","books/csa-10-leo-bruno-natale/it/cover.png":"csa-10-leo-bruno-natale-it.webp","books/csa-vol1/en/cover.png":"csa-vol1-en.webp","books/csa-vol1/es/cover.png":"csa-vol1-es.webp","books/csa-vol1/fr/cover.png":"csa-vol1-fr.webp","books/csa-vol1/it/cover.png":"csa-vol1-it.webp","books/csa-vol2/en/cover.png":"csa-vol2-en.webp","books/csa-vol2/es/cover.png":"csa-vol2-es.webp","books/csa-vol2/fr/cover.png":"csa-vol2-fr.webp","books/csa-vol2/it/cover.png":"csa-vol2-it.webp","books/einstein/en/cover.png":"einstein-en.webp","books/einstein/es/cover.png":"einstein-es.webp","books/einstein/fr/cover.png":"einstein-fr.webp","books/einstein/it/cover.png":"einstein-it.webp","books/fano/it/cover.png":"fano-it.webp","books/la-bussola-misteriosa-matematica-2/it/cover.jpg":"la-bussola-misteriosa-matematica-2-it.webp"};
   window.CSA_AMAZON_REVIEWS = [
   {
     "reviewer": "Stefania Omiccioli",

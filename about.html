@@ -27,15 +27,13 @@
   <meta property="og:image" content="assets/author/SALUCCI.Marco.png" />
 
   <!-- Google Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
   <!-- Stylesheets -->
   <link rel="stylesheet" href="css/style.css" />
   <link rel="stylesheet" href="css/style-2.0.css" />
+  <link rel="stylesheet" href="css/editorial.css" />
 </head>
-<body>
+<body class="editorial-page editorial-about">
 
   <!-- ======================================================================
        HEADER: BARRA SUPERIORE ORIGINALE (Preservata al 100%)
@@ -71,97 +69,28 @@
           </a>
         </div>
 
-        <div class="lang-switcher-wrapper">
-          <div class="lang-switcher lang-switcher-desktop" role="group" aria-label="Language Selector">
-            <button type="button" class="lang-btn" data-lang="en" onclick="setLanguage('en')"><img src="https://flagcdn.com/24x18/gb.png" width="18" height="13" alt="EN" class="lang-flag-img"><span class="lang-code">EN</span></button>
-            <button type="button" class="lang-btn active" data-lang="it" onclick="setLanguage('it')"><img src="https://flagcdn.com/24x18/it.png" width="18" height="13" alt="IT" class="lang-flag-img"><span class="lang-code">IT</span></button>
-            <button type="button" class="lang-btn" data-lang="de" onclick="setLanguage('de')"><img src="https://flagcdn.com/24x18/de.png" width="18" height="13" alt="DE" class="lang-flag-img"><span class="lang-code">DE</span></button>
-            <button type="button" class="lang-btn" data-lang="fr" onclick="setLanguage('fr')"><img src="https://flagcdn.com/24x18/fr.png" width="18" height="13" alt="FR" class="lang-flag-img"><span class="lang-code">FR</span></button>
-            <button type="button" class="lang-btn" data-lang="es" onclick="setLanguage('es')"><img src="https://flagcdn.com/24x18/es.png" width="18" height="13" alt="ES" class="lang-flag-img"><span class="lang-code">ES</span></button>
-            <button type="button" class="lang-btn" data-lang="nl" onclick="setLanguage('nl')"><img src="https://flagcdn.com/24x18/nl.png" width="18" height="13" alt="NL" class="lang-flag-img"><span class="lang-code">NL</span></button>
-            <button type="button" class="lang-btn" data-lang="pl" onclick="setLanguage('pl')"><img src="https://flagcdn.com/24x18/pl.png" width="18" height="13" alt="PL" class="lang-flag-img"><span class="lang-code">PL</span></button>
-            <button type="button" class="lang-btn" data-lang="se" onclick="setLanguage('se')"><img src="https://flagcdn.com/24x18/se.png" width="18" height="13" alt="SE" class="lang-flag-img"><span class="lang-code">SE</span></button>
-            <button type="button" class="lang-btn" data-lang="jp" onclick="setLanguage('jp')"><img src="https://flagcdn.com/24x18/jp.png" width="18" height="13" alt="JP" class="lang-flag-img"><span class="lang-code">JP</span></button>
-          </div>
-          <!-- Mobile Dropdown (<= 900px) -->
-          <div class="lang-mobile-select" id="lang-mobile-select">
-            <button type="button" class="lang-mobile-trigger" id="lang-mobile-trigger" aria-haspopup="listbox" aria-expanded="false" onclick="window.toggleMobileLangDropdown && window.toggleMobileLangDropdown(event)">
-              <img src="https://flagcdn.com/24x18/it.png" alt="IT" class="lang-mobile-flag" id="lang-mobile-flag">
-              <span class="lang-mobile-code" id="lang-mobile-code">IT</span>
-              <svg class="lang-mobile-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
-            </button>
-            <div class="lang-mobile-dropdown" id="lang-mobile-dropdown" role="listbox">
-              <button type="button" class="lang-mobile-item lang-btn" data-lang="it" role="option" onclick="setLanguage('it')">
-                <img src="https://flagcdn.com/24x18/it.png" alt="Italiano" class="lang-flag-img">
-                <span class="lang-mobile-name">Italiano</span>
-                <span class="lang-mobile-short">IT</span>
-              </button>
-              <button type="button" class="lang-mobile-item lang-btn" data-lang="en" role="option" onclick="setLanguage('en')">
-                <img src="https://flagcdn.com/24x18/gb.png" alt="English" class="lang-flag-img">
-                <span class="lang-mobile-name">English</span>
-                <span class="lang-mobile-short">EN</span>
-              </button>
-              <button type="button" class="lang-mobile-item lang-btn" data-lang="de" role="option" onclick="setLanguage('de')">
-                <img src="https://flagcdn.com/24x18/de.png" alt="Deutsch" class="lang-flag-img">
-                <span class="lang-mobile-name">Deutsch</span>
-                <span class="lang-mobile-short">DE</span>
-              </button>
-              <button type="button" class="lang-mobile-item lang-btn" data-lang="fr" role="option" onclick="setLanguage('fr')">
-                <img src="https://flagcdn.com/24x18/fr.png" alt="Français" class="lang-flag-img">
-                <span class="lang-mobile-name">Français</span>
-                <span class="lang-mobile-short">FR</span>
-              </button>
-              <button type="button" class="lang-mobile-item lang-btn" data-lang="es" role="option" onclick="setLanguage('es')">
-                <img src="https://flagcdn.com/24x18/es.png" alt="Español" class="lang-flag-img">
-                <span class="lang-mobile-name">Español</span>
-                <span class="lang-mobile-short">ES</span>
-              </button>
-              <button type="button" class="lang-mobile-item lang-btn" data-lang="nl" role="option" onclick="setLanguage('nl')">
-                <img src="https://flagcdn.com/24x18/nl.png" alt="Nederlands" class="lang-flag-img">
-                <span class="lang-mobile-name">Nederlands</span>
-                <span class="lang-mobile-short">NL</span>
-              </button>
-              <button type="button" class="lang-mobile-item lang-btn" data-lang="pl" role="option" onclick="setLanguage('pl')">
-                <img src="https://flagcdn.com/24x18/pl.png" alt="Polski" class="lang-flag-img">
-                <span class="lang-mobile-name">Polski</span>
-                <span class="lang-mobile-short">PL</span>
-              </button>
-              <button type="button" class="lang-mobile-item lang-btn" data-lang="se" role="option" onclick="setLanguage('se')">
-                <img src="https://flagcdn.com/24x18/se.png" alt="Svenska" class="lang-flag-img">
-                <span class="lang-mobile-name">Svenska</span>
-                <span class="lang-mobile-short">SE</span>
-              </button>
-              <button type="button" class="lang-mobile-item lang-btn" data-lang="jp" role="option" onclick="setLanguage('jp')">
-                <img src="https://flagcdn.com/24x18/jp.png" alt="日本語" class="lang-flag-img">
-                <span class="lang-mobile-name">日本語</span>
-                <span class="lang-mobile-short">JP</span>
-              </button>
-            </div>
-          </div>
-</div>
+        <div class="editorial-language">
+          <select id="mobile-lang-select" aria-label="Lingua / Language">
+            <option value="it" lang="it">Italiano</option>
+            <option value="en" lang="en">English</option>
+            <option value="de" lang="de">Deutsch</option>
+            <option value="fr" lang="fr">Français</option>
+            <option value="es" lang="es">Español</option>
+            <option value="nl" lang="nl">Nederlands</option>
+            <option value="pl" lang="pl">Polski</option>
+            <option value="se" lang="sv">Svenska</option>
+            <option value="jp" lang="ja">日本語</option>
+          </select>
+        </div>
       </div>
     </div>
 
     <nav class="csa-navbar" aria-label="Navigazione Principale">
       <div class="csa-container csa-nav-container">
-        <!-- Tasto Home a sinistra per Mobile -->
-        <a href="index.html" class="csa-mobile-home-btn" aria-label="Home" title="Torna alla Home">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
-            <polyline points="9 22 9 12 15 12 15 22"></polyline>
-          </svg>
-          <span>Home</span>
+        <a class="editorial-wordmark" href="index.html" aria-label="Home" data-i18n="nav.home" data-i18n-attr="aria-label">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7M5 9v11h5v-6h4v6h5V9"/></svg><span data-i18n="nav.home">Home</span>
         </a>
         <ul class="csa-nav-menu">
-          <li class="csa-nav-item">
-            <a href="index.html" class="csa-nav-link csa-nav-home-link " aria-label="Home" title="Home">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
-                <polyline points="9 22 9 12 15 12 15 22"></polyline>
-              </svg>
-              <span>Home</span>
-            </a>
-          </li>
           <li class="csa-nav-item"><a href="catalogo.html" class="csa-nav-link" data-i18n="nav.allBooks">Tutti i libri</a></li>
           <li class="csa-nav-item"><a href="cantiere.html" class="csa-nav-link" data-i18n="nav.cantiere">Il Cantiere</a></li>
           <li class="csa-nav-item"><a href="scienza.html" class="csa-nav-link" data-i18n="nav.scienza">Scienza e curiosità</a></li>
@@ -169,7 +98,7 @@
           <li class="csa-nav-item"><a href="colorare.html" class="csa-nav-link" data-i18n="nav.colorare">Da colorare</a></li>
           <li class="csa-nav-item"><a href="about.html" class="csa-nav-link active" data-i18n="nav.about">Chi siamo</a></li>
         </ul>
-        <button type="button" class="csa-menu-toggle" id="csa-menu-toggle" aria-label="Menu" aria-expanded="false">
+        <button type="button" class="csa-menu-toggle" id="csa-menu-toggle" aria-controls="csa-mobile-drawer" aria-label="Menu" aria-expanded="false">
           <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
         </button>
       </div>
@@ -179,7 +108,6 @@
   <!-- Mobile Drawer -->
   <div class="csa-mobile-drawer" id="csa-mobile-drawer">
     <div class="csa-drawer-header">
-      <span class="csa-brand-name">CSA Books <span class="highlight">4 Kids</span></span>
       <button type="button" class="csa-drawer-close" id="csa-drawer-close" aria-label="Chiudi"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
     </div>
     <div class="csa-drawer-nav">
@@ -202,112 +130,68 @@
   </div>
 
   <main>
-    <section class="csa-hero-section" style="background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);">
+    <section class="about-intro" aria-labelledby="about-title">
       <div class="csa-container">
-        <div style="max-width: 760px; margin: 0 auto; text-align: center;">
-          <span class="csa-hero-badge" data-i18n="about.eyebrow">Chi Siamo</span>
-          <h1 class="csa-hero-title" data-i18n="about.title">Passione editoriale, storie vere e amore per la conoscenza</h1>
-          <p class="csa-hero-subtitle" style="margin-left: auto; margin-right: auto;" data-i18n="about.subtitle">
-            Un marchio editoriale indipendente nato dall'ispirazione familiare e dalla dedizione per la crescita dei bambini.
-          </p>
-        </div>
+        <h1 id="about-title" class="csa-hero-title" data-i18n="about.title">Gli autori</h1>
+        <p class="csa-hero-subtitle" data-i18n="about.subtitle">Marco Salucci e Clara Musicco, le persone dietro CSA Books 4 Kids.</p>
       </div>
     </section>
 
-    <!-- I Nostri Autori: Marco Salucci & Clara Musicco -->
-    <section class="csa-section" style="background: #ffffff; padding-top: 40px;">
-      <div class="csa-container">
-        <!-- Autore 1: Marco Salucci -->
-        <div style="display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 48px; align-items: center; margin-bottom: 72px;">
-          <div style="text-align: center;">
-            <img src="assets/author/SALUCCI.Marco.png" alt="Marco Salucci" style="max-width: 280px; width: 100%; border-radius: 24px; box-shadow: var(--csa-shadow-lg); border: 4px solid #fff;" />
-          </div>
-          <div>
-            <span class="csa-badge" style="background: #fef3c7; color: #b45309; margin-bottom: 12px;" data-i18n="about.roleAuthorCreator">Autore &amp; Creatore</span>
-            <h2 style="font-size: 2.2rem; margin-bottom: 6px;">Marco Salucci</h2>
-            <p style="font-size: 1.05rem; font-weight: 700; color: var(--csa-cantiere); margin-bottom: 16px;" data-i18n="about.marcoRole">
-              Autore de «Le Avventure del Cantiere» e «Fano col naso all'insù»
-            </p>
-            <p style="font-size: 1rem; color: #334155; line-height: 1.7; margin-bottom: 16px;" data-i18n="about.marcoBio">
-              Autore e ideatore della collana 'Le Avventure del Cantiere', Marco ha trasformato la passione reale di suo figlio per escavatori, ruspe e camion in una serie internazionale di storie in rima amate da migliaia di famiglie. Con 'Fano col naso all'insù' ha unito l'arte dell'illustrazione alla riscoperta delle radici storiche e architettoniche della sua terra.
-            </p>
-            <div style="display: flex; gap: 12px; flex-wrap: wrap;">
-              <a href="cantiere.html" class="csa-btn csa-btn-cantiere csa-btn-sm" data-i18n="about.cantiereBooksBtn">I Libri del Cantiere</a>
-              <a href="colorare.html" class="csa-btn csa-btn-secondary csa-btn-sm" data-i18n="about.fanoBookBtn">Fano col naso all'insù</a>
-            </div>
-          </div>
+    <section class="about-profiles csa-container" aria-labelledby="about-title">
+      <article class="about-profile" aria-labelledby="marco-title">
+        <img class="about-portrait" src="assets/editorial/portrait-salucci-marco.webp"
+             srcset="assets/editorial/portrait-salucci-marco.webp 520w, assets/editorial/portrait-salucci-marco-1040.webp 1040w"
+             sizes="(min-width: 760px) 42vw, 94vw" width="520" height="520" alt="Marco Salucci" fetchpriority="high" decoding="async">
+        <div class="about-bio">
+          <h2 id="marco-title">Marco Salucci</h2>
+          <p class="about-role" data-i18n="about.marcoRole">Autore</p>
+          <p data-i18n="about.marcoBio">Da papà, ha riscoperto il gusto di fermarsi a osservare le cose insieme a suo figlio. Gli piace partire da un dettaglio della vita di tutti i giorni e vedere dove può portare una buona domanda.</p>
         </div>
-
-        <!-- Autore 2: Clara Musicco -->
-        <div style="display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 48px; align-items: center; border-top: 1px solid var(--csa-border); padding-top: 72px; margin-bottom: 72px;">
-          <div>
-            <span class="csa-badge" style="background: #e0f2fe; color: #0369a1; margin-bottom: 12px;" data-i18n="about.roleAuthorScience">Autrice &amp; Divulgatrice</span>
-            <h2 style="font-size: 2.2rem; margin-bottom: 6px;">Clara Musicco</h2>
-            <p style="font-size: 1.05rem; font-weight: 700; color: var(--csa-scienza); margin-bottom: 16px;" data-i18n="about.claraRole">
-              Autrice di «Einstein, questa te la sei persa!» e della collana «Missione Matematica»
-            </p>
-            <p style="font-size: 1rem; color: #334155; line-height: 1.7; margin-bottom: 16px;" data-i18n="about.claraBio">
-              Autrice e appassionata divulgatrice scientifica, Clara cura le collane dedicate alla scoperta, alla scienza e al supporto scolastico. Con uno stile brillante, rigoroso e coinvolgente, traduce le grandi conquiste della ricerca e le sfide didattiche in avventure entusiasmanti per giovani menti curiose.
-            </p>
-            <div style="display: flex; gap: 12px; flex-wrap: wrap;">
-              <a href="scienza.html" class="csa-btn csa-btn-primary csa-btn-sm" data-i18n="about.scienceBooksBtn">I Libri di Scienza</a>
-              <a href="scuola.html" class="csa-btn csa-btn-secondary csa-btn-sm" data-i18n="about.schoolBooksBtn">Per la scuola</a>
-            </div>
-          </div>
-          <div style="text-align: center;">
-            <img src="assets/author/MUSICCO.Clara.png" alt="Clara Musicco" style="max-width: 280px; width: 100%; border-radius: 24px; box-shadow: var(--csa-shadow-lg); border: 4px solid #fff;" />
-          </div>
+      </article>
+      <article class="about-profile" aria-labelledby="clara-title">
+        <img class="about-portrait" src="assets/editorial/portrait-musicco-clara.webp"
+             srcset="assets/editorial/portrait-musicco-clara.webp 520w, assets/editorial/portrait-musicco-clara-1040.webp 1040w"
+             sizes="(min-width: 760px) 42vw, 94vw" width="520" height="520" alt="Clara Musicco" loading="lazy" decoding="async">
+        <div class="about-bio">
+          <h2 id="clara-title">Clara Musicco</h2>
+          <p class="about-role" data-i18n="about.claraRole">Autrice e divulgatrice scientifica</p>
+          <p data-i18n="about.claraBio">A Clara piace spiegare la scienza a partire dalle domande dei bambini. Cerca esempi vicini alla loro esperienza, controlla i dettagli e trova parole semplici per raccontare anche le idee più difficili. Le interessa lasciare spazio a quella voglia di chiedere ancora «perché?».</p>
         </div>
-      </div>
+      </article>
     </section>
 
-    <!-- La Galleria Fotografica Autentica delle Origini -->
-    <section class="csa-section" style="background: #f8fafc;">
+    <section class="csa-section about-origins" aria-labelledby="about-origins-title">
       <div class="csa-container">
         <div class="csa-section-header">
-          <h2 class="csa-section-title" data-i18n="about.originsTitle">La nascita delle storie</h2>
-          <p class="csa-section-subtitle" data-i18n="about.originsSubtitle">
-            Fotografie autentiche delle origini: pomeriggi trascorsi insieme a osservare i cantieri e momenti preziosi di lettura condivisa.
-          </p>
+          <h2 id="about-origins-title" class="csa-section-title" data-i18n="about.originsTitle">La nascita delle storie</h2>
+          <p class="csa-section-subtitle" data-i18n="about.originsSubtitle">Pomeriggi trascorsi insieme a osservare i cantieri e momenti di lettura in famiglia.</p>
         </div>
-
-        <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 24px;">
-          <img src="assets/author/foto.01.jpg" alt="Bambino vicino all'escavatore" style="width: 100%; height: 260px; object-fit: cover; border-radius: 14px; box-shadow: var(--csa-shadow-sm);" />
-          <img src="assets/author/foto.03.jpg" alt="Bambino osserva le macchine da cantiere" style="width: 100%; height: 260px; object-fit: cover; border-radius: 14px; box-shadow: var(--csa-shadow-sm);" />
-          <img src="assets/author/foto.04.jpg" alt="Escavatore gommato" style="width: 100%; height: 260px; object-fit: cover; border-radius: 14px; box-shadow: var(--csa-shadow-sm);" />
-          <img src="assets/author/foto.a.jpg" alt="Lettura condivisa in famiglia" style="width: 100%; height: 260px; object-fit: cover; border-radius: 14px; box-shadow: var(--csa-shadow-sm);" />
+        <div class="about-photo-grid">
+          <img loading="lazy" decoding="async" src="assets/editorial/portrait-foto-01.webp" alt="Bambino vicino all'escavatore">
+          <img loading="lazy" decoding="async" src="assets/editorial/portrait-foto-03.webp" alt="Bambino osserva le macchine da cantiere">
+          <img loading="lazy" decoding="async" src="assets/editorial/portrait-foto-04.webp" alt="Escavatore gommato">
+          <img loading="lazy" decoding="async" src="assets/editorial/portrait-foto-a.webp" alt="Lettura condivisa in famiglia">
         </div>
       </div>
     </section>
 
-    <!-- Pilastri Editoriali -->
-    <section class="csa-section" style="background: #ffffff;">
+    <section class="csa-section about-values" aria-labelledby="about-values-title">
       <div class="csa-container">
         <div class="csa-section-header">
-          <h2 class="csa-section-title" data-i18n="about.valuesTitle">I nostri pilastri editoriali</h2>
+          <h2 id="about-values-title" class="csa-section-title" data-i18n="about.valuesTitle">I nostri pilastri editoriali</h2>
         </div>
-
-        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px;">
-          <div style="background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 16px; padding: 28px;">
-            <div style="font-size: 2rem; margin-bottom: 12px;">🌟</div>
-            <h3 style="font-size: 1.2rem; margin-bottom: 8px;" data-i18n="about.val1Title">Rigore e Meraviglia</h3>
-            <p style="font-size: 0.95rem; color: #64748b; line-height: 1.6;" data-i18n="about.val1Desc">
-              Contenuti verificati con cura, capaci di stimolare l'intelligenza e la curiosità senza mai annoiare.
-            </p>
+        <div class="editorial-notes">
+          <div>
+            <h3 data-i18n="about.val1Title">Rigore e meraviglia</h3>
+            <p data-i18n="about.val1Desc">Contenuti verificati con cura, capaci di stimolare l'intelligenza e la curiosità senza mai annoiare.</p>
           </div>
-          <div style="background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 16px; padding: 28px;">
-            <div style="font-size: 2rem; margin-bottom: 12px;">🎨</div>
-            <h3 style="font-size: 1.2rem; margin-bottom: 8px;" data-i18n="about.val2Title">Qualità Illustrata</h3>
-            <p style="font-size: 0.95rem; color: #64748b; line-height: 1.6;" data-i18n="about.val2Desc">
-              Disegni e impaginazione studiati per emozionare, facilitare la comprensione visiva e favorire la concentrazione.
-            </p>
+          <div>
+            <h3 data-i18n="about.val2Title">Qualità illustrata</h3>
+            <p data-i18n="about.val2Desc">Disegni e impaginazione studiati per emozionare, facilitare la comprensione visiva e favorire la concentrazione.</p>
           </div>
-          <div style="background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 16px; padding: 28px;">
-            <div style="font-size: 2rem; margin-bottom: 12px;">🤝</div>
-            <h3 style="font-size: 1.2rem; margin-bottom: 8px;" data-i18n="about.val3Title">Valori Positivi</h3>
-            <p style="font-size: 0.95rem; color: #64748b; line-height: 1.6;" data-i18n="about.val3Desc">
-              Empatia, collaborazione, rispetto per l'ambiente e amore per la scoperta al centro di ogni pubblicazione.
-            </p>
+          <div>
+            <h3 data-i18n="about.val3Title">Valori positivi</h3>
+            <p data-i18n="about.val3Desc">Empatia, collaborazione, rispetto per l'ambiente e amore per la scoperta al centro di ogni pubblicazione.</p>
           </div>
         </div>
       </div>

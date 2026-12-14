@@ -171,30 +171,18 @@ const homeLanguages = Object.keys(config.slidesData).filter(lang => lang !== 'it
 assert(homeLanguages.every(lang => config.getSlidesForLanguage(lang).every(s => s.id !== bussola.id)),
   'La Bussola compare solo nella campagna italiana');
 
-// 5. Verifica Integrazione File HTML
-console.log('\n--- 5. Verifica Integrazione HTML (index.html e cantiere.html) ---');
+// The historical campaign data remains available to its standalone preview.
 const indexHtml = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
-assert(indexHtml.includes('campaign.css'), 'index.html include campaign.css');
-assert(indexHtml.includes('config/campaign-christmas-2026.js'), 'index.html include config/campaign-christmas-2026.js');
-assert(indexHtml.includes('campaign.js'), 'index.html include campaign.js');
-assert(indexHtml.includes('id="christmas-hero-container"'), 'index.html include #christmas-hero-container');
-assert(indexHtml.includes('id="hero-banner"') && indexHtml.includes('display: none'), 'index.html mantiene hero ordinario con fallback');
-
 const cantiereHtml = fs.readFileSync(path.join(__dirname, '..', 'cantiere.html'), 'utf8');
-assert(cantiereHtml.includes('id="hero-banner"'), 'cantiere.html include #hero-banner trasferito da home');
-assert(cantiereHtml.includes('id="hero-carousel"'), 'cantiere.html include #hero-carousel con tutte le 13 slide');
-assert(cantiereHtml.includes('assets/banner/banners.js'), 'cantiere.html include assets/banner/banners.js');
-
-// 6. Verifica Simulazione Engine campaign.js e Transizione Lingua
-console.log('\n--- 6. Verifica Simulazione Engine e Cambio Lingua ---');
-const campaignPath = fs.existsSync(path.join(__dirname, '..', 'js', 'campaign.js'))
-  ? path.join(__dirname, '..', 'js', 'campaign.js')
-  : path.join(__dirname, '..', 'campaign.js');
-const campaignJs = fs.readFileSync(campaignPath, 'utf8');
-assert(campaignJs.includes('renderChristmasHero'), 'campaign.js definisce renderChristmasHero');
-assert(campaignJs.includes('goToSlide'), 'campaign.js definisce goToSlide');
-assert(campaignJs.includes('prefers-reduced-motion'), 'campaign.js rispetta prefers-reduced-motion');
-assert(campaignJs.includes('inert'), 'campaign.js applica inert e tabindex=-1 a slide inattive');
+const editorialJs = fs.readFileSync(path.join(__dirname, '..', 'js', 'editorial.js'), 'utf8');
+assert(!indexHtml.includes('id="editorial-seasonal"') && !indexHtml.includes('config/campaign-christmas-2026.js'), 'The home does not load the Christmas campaign');
+assert(indexHtml.includes('data-character="reader"'), 'Home has its own character');
+assert(cantiereHtml.includes('data-gallery') && cantiereHtml.includes('cantiere-benny-520.webp'), 'Cantiere opens with the original illustrated gallery');
+for (const html of [indexHtml, cantiereHtml]) {
+  assert(!html.includes('id="hero-carousel"') && !html.includes('<video'), 'Opening has no legacy campaign carousel or eager video');
+  assert(html.includes('fetchpriority="high"') && html.includes('srcset='), 'Opening illustration is responsive and prioritized');
+}
+assert(editorialJs.includes('prefers-reduced-motion'), 'Character movement respects reduced motion');
 
 console.log('----------------------------------------------------');
 if (errors > 0) {

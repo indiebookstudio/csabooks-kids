@@ -1,0 +1,166 @@
+{
+  "books/csa-01-benny-collina/en/cover.png": {
+    "filename": "csa-01-benny-collina-en.webp",
+    "sha256": "24cd7ad11a09ef0a5cf861bcb0be26852514417b2b0a87581a313e1bf77e6be9"
+  },
+  "books/csa-01-benny-collina/fr/cover.png": {
+    "filename": "csa-01-benny-collina-fr.webp",
+    "sha256": "ff29976d0003a9b68babe50d8852050533774f83d435c71fe470209520a747e8"
+  },
+  "books/csa-01-benny-collina/it/cover.png": {
+    "filename": "csa-01-benny-collina-it.webp",
+    "sha256": "9b2c99bf8c9574131b8d5ed13a750e6530bbd9072a7b5d89d1880c5f35aa63a9"
+  },
+  "books/csa-02-rudy-spiaggia/en/cover.png": {
+    "filename": "csa-02-rudy-spiaggia-en.webp",
+    "sha256": "0d31d021095f4d1edef935cd639abeb5bf48c1b54367028a9cded34357bf4d11"
+  },
+  "books/csa-02-rudy-spiaggia/fr/cover.png": {
+    "filename": "csa-02-rudy-spiaggia-fr.webp",
+    "sha256": "265f38ff2036df148a9c46b209c7410b08e574936f7df04eac6976d23faf702a"
+  },
+  "books/csa-02-rudy-spiaggia/it/cover.png": {
+    "filename": "csa-02-rudy-spiaggia-it.webp",
+    "sha256": "51c64ad133fa91e42daac75ab6bcf64297d288c20206781ff3a3a568737730dc"
+  },
+  "books/csa-03-leo-montagna/en/cover.png": {
+    "filename": "csa-03-leo-montagna-en.webp",
+    "sha256": "96630722070382cbef1a172297bb9142a2b259a91b48ac73c8ade14f50ca4eea"
+  },
+  "books/csa-03-leo-montagna/fr/cover.png": {
+    "filename": "csa-03-leo-montagna-fr.webp",
+    "sha256": "99b7300b5eac6d37cfb310c3704e2200fff6c71aeaf15e09ac9a154b5ba447d8"
+  },
+  "books/csa-03-leo-montagna/it/cover.png": {
+    "filename": "csa-03-leo-montagna-it.webp",
+    "sha256": "1b1f2166db22d0a5f59817e658f894b6d1b9b94226ecbe15dce331492d0ee78a"
+  },
+  "books/csa-04-bruno-papere/en/cover.png": {
+    "filename": "csa-04-bruno-papere-en.webp",
+    "sha256": "809b4381062c043f766c1de8beb5cb06b903b0faf2c3ba1e45f93e38ee72a77c"
+  },
+  "books/csa-04-bruno-papere/fr/cover.png": {
+    "filename": "csa-04-bruno-papere-fr.webp",
+    "sha256": "95be0bd791bb35edd4e2d5aa73d2f7e6a40aafb3018b0a4c6fc91da22f3d3b87"
+  },
+  "books/csa-04-bruno-papere/it/cover.png": {
+    "filename": "csa-04-bruno-papere-it.webp",
+    "sha256": "f65a302ea7b7c5832ef2b9f18fad6b28f22a7f17169544a45b50748fdfbe66d9"
+  },
+  "books/csa-05-benny-roma/en/cover.png": {
+    "filename": "csa-05-benny-roma-en.webp",
+    "sha256": "e41f7981b22761072b32247bad56c68109526c379d626a8b8cbcc858af945b69"
+  },
+  "books/csa-05-benny-roma/fr/cover.png": {
+    "filename": "csa-05-benny-roma-fr.webp",
+    "sha256": "0159b87ff5f81eee60583a2cd684e23b90de91b34fe6c0c46314705c71b5b710"
+  },
+  "books/csa-05-benny-roma/it/cover.png": {
+    "filename": "csa-05-benny-roma-it.webp",
+    "sha256": "2f4476cece4c1f4c4d8bd4a73efeff7b811e3782ec5e33c08127eafd70483862"
+  },
+  "books/csa-06-nina-conigli/en/cover.png": {
+    "filename": "csa-06-nina-conigli-en.webp",
+    "sha256": "22727e1ec291283e81dd03c84934ea92b07cc025cfd49da7adb8f9a6aab94aa5"
+  },
+  "books/csa-06-nina-conigli/fr/cover.png": {
+    "filename": "csa-06-nina-conigli-fr.webp",
+    "sha256": "23733393add80c8bc993815f340a149cd980017c4750062925e8d305f1295d41"
+  },
+  "books/csa-06-nina-conigli/it/cover.png": {
+    "filename": "csa-06-nina-conigli-it.webp",
+    "sha256": "6bfac0171ef0f9c48c317d2de3193902dd2b2229fde4b4fd953f10669a30c7ff"
+  },
+  "books/csa-07-rino-ladri/en/cover.png": {
+    "filename": "csa-07-rino-ladri-en.webp",
+    "sha256": "b9184d5c8ae29c4a889843f4fdd19b852b8f909ebeed428644b4da3509f3d3ec"
+  },
+  "books/csa-07-rino-ladri/fr/cover.png": {
+    "filename": "csa-07-rino-ladri-fr.webp",
+    "sha256": "282ed10e0c5540825c26e07befb8bee9168c207995f1d54b00066417c1db6e1f"
+  },
+  "books/csa-07-rino-ladri/it/cover.png": {
+    "filename": "csa-07-rino-ladri-it.webp",
+    "sha256": "54394d068d8d92b3ce3ba90468e6de57e0eed684afac2f566b4741adb11cc90f"
+  },
+  "books/csa-08-leo-cinciallegra/en/cover.png": {
+    "filename": "csa-08-leo-cinciallegra-en.webp",
+    "sha256": "d1876b3c600b48e8542c341567ab4489f189ca065b350829619d3083e0ec6309"
+  },
+  "books/csa-08-leo-cinciallegra/fr/cover.png": {
+    "filename": "csa-08-leo-cinciallegra-fr.webp",
+    "sha256": "3ee0fac5e6a64cc20e166a5d8999bf70fc1ccc05c4f1ae813a70ed9c71d32ac6"
+  },
+  "books/csa-08-leo-cinciallegra/it/cover.png": {
+    "filename": "csa-08-leo-cinciallegra-it.webp",
+    "sha256": "af3bd78c62eb85af39799ffdda29d47b3adca00d91af90344511460731e03327"
+  },
+  "books/csa-09-leo-rudy-savana/it/cover.png": {
+    "filename": "csa-09-leo-rudy-savana-it.webp",
+    "sha256": "b3741441ad20ba53e94060c7741f3720f3967fa34d3685423747ba8a831480c7"
+  },
+  "books/csa-10-leo-bruno-natale/en/cover.png": {
+    "filename": "csa-10-leo-bruno-natale-en.webp",
+    "sha256": "9397cc24e68bf0d44e60b9b6a4991d356bb0e3f4db0a47e3c80b5fb442f8772c"
+  },
+  "books/csa-10-leo-bruno-natale/it/cover.png": {
+    "filename": "csa-10-leo-bruno-natale-it.webp",
+    "sha256": "1f3283b28751ca40a4aaf474a84b4fbabd8b40ccb0a2f25237a4c5d23684c840"
+  },
+  "books/csa-vol1/en/cover.png": {
+    "filename": "csa-vol1-en.webp",
+    "sha256": "bf403ce6d991ea0cb3d9b4c307499d5976fc6dc2e3c90c699520fbbf23a26ff6"
+  },
+  "books/csa-vol1/es/cover.png": {
+    "filename": "csa-vol1-es.webp",
+    "sha256": "82967be8540146e3359941f7246dca9bd0795e826975605749863d5f34f92d27"
+  },
+  "books/csa-vol1/fr/cover.png": {
+    "filename": "csa-vol1-fr.webp",
+    "sha256": "12bcac1ae559a603e8b16042f97322091fd8f15d0eddc841631de11d8ddbda66"
+  },
+  "books/csa-vol1/it/cover.png": {
+    "filename": "csa-vol1-it.webp",
+    "sha256": "7279ec301dc1e464c6ee9b2120dcdb94deb723db230c28ea6bf18453c8e121a8"
+  },
+  "books/csa-vol2/en/cover.png": {
+    "filename": "csa-vol2-en.webp",
+    "sha256": "f6a0a1a7f2ca34e2d8a09f82785da2fcf6fd92daa7c7ab29d04f4e8a6e5fbe0c"
+  },
+  "books/csa-vol2/es/cover.png": {
+    "filename": "csa-vol2-es.webp",
+    "sha256": "d726885baa1b31eba58baa88cc6edd789bfa98d38c846154aabf045975a15704"
+  },
+  "books/csa-vol2/fr/cover.png": {
+    "filename": "csa-vol2-fr.webp",
+    "sha256": "f9707d511e556a3148f807bc7ed4eb28fe132ea8b59514232960804b1371545c"
+  },
+  "books/csa-vol2/it/cover.png": {
+    "filename": "csa-vol2-it.webp",
+    "sha256": "cd3cb76af5463f6cbd81f8029380114468df4a13c75781316e76d3be181faa81"
+  },
+  "books/einstein/en/cover.png": {
+    "filename": "einstein-en.webp",
+    "sha256": "e09920a2aa5a01fe6c964fa9464d1db8ba00cdfea0184585b4307205adc2cc6a"
+  },
+  "books/einstein/es/cover.png": {
+    "filename": "einstein-es.webp",
+    "sha256": "a5d9601dec7c7e41c6cbd4791caf6cf58395f161dd7e625a71268ea9be2cc3a9"
+  },
+  "books/einstein/fr/cover.png": {
+    "filename": "einstein-fr.webp",
+    "sha256": "df223b5b308e0ee7b9a091d5ac4c8dcafb8b6701888ba6bc50dc29f8c609d9d3"
+  },
+  "books/einstein/it/cover.png": {
+    "filename": "einstein-it.webp",
+    "sha256": "689b779728d346207ea563820b25db79c266b6fae609d5df181f4efb3ee84d1b"
+  },
+  "books/fano/it/cover.png": {
+    "filename": "fano-it.webp",
+    "sha256": "b512d5b8b21934f539e3eea17c89d5fa525c52cbfd5318f6aaef6698021b2abb"
+  },
+  "books/la-bussola-misteriosa-matematica-2/it/cover.jpg": {
+    "filename": "la-bussola-misteriosa-matematica-2-it.webp",
+    "sha256": "ea557443857c613acc269c4c727b35c1739eed3ed50c30f96774d37df4d79a3e"
+  }
+}

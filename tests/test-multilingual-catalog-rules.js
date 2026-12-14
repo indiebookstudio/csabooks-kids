@@ -51,7 +51,7 @@ console.log('\n--- 1. Verifica Mappatura Lingue (NL, PL, SE, JP -> EN) ---');
 assert(getEffectiveBookLang('it') === 'it', "IT maps to 'it'");
 assert(getEffectiveBookLang('en') === 'en', "EN maps to 'en'");
 assert(getEffectiveBookLang('fr') === 'fr', "FR maps to 'fr'");
-assert(getEffectiveBookLang('de') === 'de', "DE maps to 'de'");
+assert(getEffectiveBookLang('de') === 'en', "DE maps to 'en'");
 assert(getEffectiveBookLang('es') === 'es', "ES maps to 'es'");
 assert(getEffectiveBookLang('nl') === 'en', "NL maps to 'en'");
 assert(getEffectiveBookLang('pl') === 'en', "PL maps to 'en'");

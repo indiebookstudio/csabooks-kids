@@ -27,7 +27,7 @@ console.log('\n--- 1. Verifica Integrità ASIN Paperback in books.json ---');
 const expectedAsins = {
   'einstein': { it: 'B0HP6YD1CM', en: 'B0HPG9WFSR', fr: 'B0HQ1F1HX8', es: 'B0HQZJB7V4' },
   'csa-vol1': { it: 'B0HN4QMLV1', en: 'B0HR9DZ64D', fr: 'B0HSC66326', es: 'B0HTRTPQR3' },
-  'csa-vol2': { it: 'B0HRYHGF5K', en: 'B0HRYHGF5K', fr: 'B0HSRVBBL6', es: 'B0HVKTZ862' },
+  'csa-vol2': { it: 'B0HPB2L59F', en: 'B0HRYHGF5K', fr: 'B0HSRVBBL6', es: 'B0HVKTZ862' },
   'la-bussola-misteriosa-matematica-2': { it: 'B0HVDV3V2Z' },
   'fano': { it: 'B0HD2X6HVJ' },
   'csa-01-benny-collina': { it: 'B0H6MN4LW7', en: 'B0H6SBPNM5', fr: 'B0HJM5R74L' },
@@ -109,8 +109,13 @@ languages.forEach(lang => {
   assert(featuredIds.join(',') === expectedFeatured.join(','), `[${lang.toUpperCase()}] Libri in primo piano e ordine corretti`);
 
   // Check catalog items rendered
+  const expectedLanguage = ['it', 'fr', 'es'].includes(lang) ? lang : 'en';
   const articles = catalogInner.match(/<article\b[^>]*>/g) || [];
-  assert(articles.length === 15, `[${lang.toUpperCase()}] Catalogo mostra esattamente 15 libri pubblicati (trovati: ${articles.length})`);
+  const expectedCount = booksData.books.filter(book => book.editions[expectedLanguage]?.available).length;
+  assert(articles.length === expectedCount, `[${lang.toUpperCase()}] Il catalogo parte dalle edizioni ${expectedLanguage.toUpperCase()}`);
+  sandbox.setCatalogAllLanguages(true);
+  assert((catalogInner.match(/<article\b[^>]*>/g) || []).length === 15,
+    `[${lang.toUpperCase()}] Tutti i 15 titoli sono accessibili dal catalogo`);
 
   // Verify all 13 books have Amazon URL and correct Paperback ASIN
   booksData.books.forEach(b => {
@@ -135,6 +140,7 @@ languages.forEach(lang => {
     if (b.id === 'csa-vol2') {
       const expected = expectedAsins[b.id][lang] || expectedAsins[b.id].en;
       assert(url.includes(expected), `[${lang.toUpperCase()}] CSA Vol 2 punta a ${expected}: ${url}`);
+      if (lang === 'se') assert(url === 'https://www.amazon.se/dp/B0HRYHGF5K', 'La Svezia parte da Amazon.se con il Volume 2 inglese');
     }
 
     if (b.id === 'csa-10-leo-bruno-natale') {
@@ -158,7 +164,7 @@ htmlFiles.forEach(f => {
   const content = fs.readFileSync(path.join(__dirname, '..', f), 'utf8');
   assert(!content.includes('B0HN9G1V81'), `${f} NON contiene il vecchio ASIN Kindle B0HN9G1V81`);
   if (content.includes('csa-cantiere-vol2-buy')) {
-    assert(content.includes('B0HRYHGF5K'), `${f} contiene il corretto ASIN Paperback B0HRYHGF5K per csa-cantiere-vol2-buy`);
+    assert(content.includes('B0HPB2L59F'), `${f} contiene il corretto ASIN Paperback B0HPB2L59F per csa-cantiere-vol2-buy`);
     verifiedButtonsCount++;
   }
 });

@@ -19,7 +19,7 @@
     return l;
   }
 
-  // Supported Amazon Marketplaces (US, UK, DE, FR, ES, IT, NL, PL, SE, BE, IE, JP, CA, AU)
+  // Market aliases used by the catalog and locale detection.
   const MARKET_DOMAINS = {
     us: 'com',
     com: 'com',
@@ -54,11 +54,14 @@
   // Client-side detection of Amazon marketplace based on active navigation language and location
   function detectUserMarketplace(contextLang = currentLang) {
     const lang = normalizeLang(contextLang || currentLang || DEFAULT_LANG);
+    const locale = (navigator.language || '').toLowerCase();
 
     // If navigation is in a language with its own primary Amazon store,
     // the marketplace of navigation MUST correspond to that country/store!
     if (lang === 'it') return 'it';
     if (lang === 'fr') {
+      if (locale === 'fr-ca') return 'ca';
+      if (locale === 'fr-be') return 'be';
       try {
         const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
         if (tz.includes('Montreal') || tz.includes('Canada')) return 'ca';
@@ -68,18 +71,24 @@
     }
     if (lang === 'de') return 'de';
     if (lang === 'es') {
+      if (locale === 'es-mx') return 'mx';
       try {
         const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
         if (tz.includes('Mexico') || tz.includes('America/Mexico_City')) return 'mx';
       } catch(e) {}
       return 'es';
     }
-    if (lang === 'nl') return 'nl';
+    if (lang === 'nl') return locale === 'nl-be' ? 'be' : 'nl';
     if (lang === 'pl') return 'pl';
     if (lang === 'se') return 'se';
     if (lang === 'jp') return 'jp';
 
     // English / international: check if visitor is from UK, Canada, Australia or US
+    try {
+      const region = new Intl.Locale(locale).region?.toLowerCase();
+      const market = region === 'gb' ? 'uk' : region;
+      if (market && MARKET_DOMAINS[market]) return market;
+    } catch (error) {}
     try {
       const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
       const navLangs = (navigator.languages && navigator.languages.length) ? Array.from(navigator.languages) : [navigator.language || ''];
@@ -89,6 +98,7 @@
       if (tz.includes('Dublin') || langsLower.some(l => /-ie\b/.test(l))) return 'ie';
       if (tz.includes('Australia') || tz.includes('Sydney') || tz.includes('Melbourne') || langsLower.some(l => /-au\b/.test(l))) return 'au';
       if (tz.includes('Canada') || tz.includes('Toronto') || tz.includes('Vancouver') || langsLower.some(l => /-ca\b/.test(l))) return 'ca';
+      if (tz === 'Europe/Stockholm') return 'se';
     } catch(e) {}
 
     return 'com';
@@ -99,6 +109,7 @@
   let currentLang = DEFAULT_LANG;
   let selectedSchoolPrint = 'colori';
   let activeModalState = null;
+  let modalOpener = null;
 
   // Initialize language from URL, localStorage or browser
   function initLanguage() {
@@ -122,7 +133,7 @@
       if (SUPPORTED_LANGS.includes(browserLang)) {
         currentLang = normalizeLang(browserLang);
       } else {
-        currentLang = DEFAULT_LANG;
+        currentLang = 'en';
       }
     }
     applyLanguage(currentLang, false);
@@ -252,17 +263,21 @@
     });
 
     // Update dynamic sections if present
+    document.querySelectorAll('a[href]').forEach(link => {
+      const href = link.getAttribute('href');
+      if (!/^(index|catalogo|cantiere|scienza|scuola|colorare|about)\.html(?:[?#]|$)/.test(href)) return;
+      const url = new URL(href, location.href);
+      url.searchParams.set('lang', lang);
+      link.setAttribute('href', href.split(/[?#]/)[0] + url.search + url.hash);
+    });
+    renderHomeCovers();
     renderFeaturedSection();
     renderCatalogSection();
     renderCantiereSection();
-    renderScienzaSection();
+    renderBookHero('einstein');
     renderSchoolBook();
-    renderColorareSection();
+    renderBookHero('fano');
     renderReviewCards();
-    updateHeroCarouselTranslations(lang);
-    if (typeof window.renderChristmasHero === 'function') {
-      window.renderChristmasHero(lang);
-    }
 
     // If modal is open, re-render modal with new language
     if (activeModalState) {
@@ -274,125 +289,55 @@
     }
   }
 
-  // For book editions/content, treat NL, PL, SE, JP as English ('en')
   function getEffectiveBookLang(lang = currentLang) {
-    if (['nl', 'pl', 'se', 'jp'].includes(lang)) {
-      return 'en';
-    }
-    return lang;
+    const normalized = normalizeLang(lang);
+    return ['it', 'fr', 'es'].includes(normalized) ? normalized : 'en';
   }
   window.getEffectiveBookLang = getEffectiveBookLang;
 
-  // Central Amazon Link Helper (Auto Geo-Targeted to User Country / Marketplace)
+  function selectBookLanguage(book, lang = currentLang) {
+    const editions = book?.editions || {};
+    return [getEffectiveBookLang(lang), 'en', 'it'].find(key => editions[key]?.available) ||
+      Object.keys(editions).find(key => editions[key]?.available);
+  }
+
+  let selectedAmazonMarket = '';
+  try {
+    selectedAmazonMarket = localStorage.getItem('csa_amazon_domain') || '';
+  } catch (error) {}
+
+  const amazonMarketplaces = Object.entries(MARKET_DOMAINS)
+    .filter(([market]) => market !== 'com')
+    .map(([market, suffix]) => ({ domain: 'amazon.' + suffix, flag: market === 'uk' ? 'gb' : market }));
+  const amazonMarketFlags = new Map(amazonMarketplaces.map(({ domain, flag }) => [domain, flag]));
+  const marketPickerUpdates = new WeakMap();
+
+  function defaultAmazonDomain() {
+    return amazonMarketFlags.has(selectedAmazonMarket) ? selectedAmazonMarket :
+      'amazon.' + MARKET_DOMAINS[detectUserMarketplace()];
+  }
+
+  function amazonUrlForEdition(edition, domain = defaultAmazonDomain()) {
+    if (!edition || !amazonMarketFlags.has(domain)) return null;
+    const values = [edition.asin, ...Object.values(edition.amazon || {})];
+    const asin = values.filter(value => typeof value === 'string').map(value =>
+      value.match(/^(?:https:\/\/(?:www\.)?amazon\.[a-z.]+\/dp\/)?([a-z0-9]{10})(?:[/?#]|$)/i)?.[1]
+    ).find(Boolean);
+    return asin ? `https://www.${domain}/dp/${asin}` : null;
+  }
+
   function getAmazonPaperbackUrl(book, lang = currentLang) {
-    if (!book || !book.editions) return null;
-    const reqLang = normalizeLang(lang || currentLang || DEFAULT_LANG);
-
-    // 1. Choose appropriate edition for the requested language
-    let edKey = reqLang;
-    if (!book.editions[edKey] || !book.editions[edKey].available) {
-      if (['nl', 'pl', 'se', 'jp', 'de'].includes(reqLang) && book.editions.en?.available) {
-        edKey = 'en';
-      } else if (book.editions.en && book.editions.en.available) {
-        edKey = 'en';
-      } else if (book.editions.it && book.editions.it.available) {
-        edKey = 'it';
-      } else {
-        const availKeys = Object.keys(book.editions).filter(k => book.editions[k]?.available);
-        if (availKeys.length === 0) return null;
-        edKey = availKeys[0];
-      }
-    }
-
-    const edition = book.editions[edKey];
-    if (!edition || !edition.available) return null;
-
-    // 2. Marketplace del paese di navigazione
-    // Se la lingua richiesta corrisponde a un'edizione specifica (es. nella modale o nella vista libro),
-    // usiamo la lingua di destinazione per identificare il marketplace target.
-    const navMarket = detectUserMarketplace(reqLang);
-    const editionMarket = LANG_MARKET_MAP[edKey] || 'com';
-
-    // Determina il marketplace preferito:
-    // Se l'edizione è specifica per una lingua (es. fr, es, it, de):
-    // Deve puntare al marketplace proprio di quella lingua/edizione (es. fr -> amazon.fr, it -> amazon.it, es -> amazon.es)
-    // a meno che la navigazione non sia già in un marketplace supportato direttamente nei link dell'edizione.
-    let targetMarket = navMarket;
-    if (['fr', 'es', 'it', 'de'].includes(edKey)) {
-      if (reqLang === edKey || currentLang === edKey) {
-        targetMarket = editionMarket;
-      } else if (edition.amazon && !edition.amazon[navMarket]) {
-        targetMarket = editionMarket;
-      }
-    }
-
-    // 3. Match diretto in edition.amazon
-    if (edition.amazon) {
-      if (edition.amazon[targetMarket]) {
-        const val = edition.amazon[targetMarket];
-        const domain = MARKET_DOMAINS[targetMarket] || 'com';
-        return val.startsWith('http') ? val : `https://www.amazon.${domain}/dp/${val}`;
-      }
-      if (edition.amazon[editionMarket]) {
-        const val = edition.amazon[editionMarket];
-        const domain = MARKET_DOMAINS[editionMarket] || 'com';
-        return val.startsWith('http') ? val : `https://www.amazon.${domain}/dp/${val}`;
-      }
-      if (edition.amazon.com) {
-        const val = edition.amazon.com;
-        return val.startsWith('http') ? val : `https://www.amazon.com/dp/${val}`;
-      }
-    }
-
-    // 4. Se abbiamo l'ASIN, genera il link sullo store corretto
-    let asin = edition.asin || null;
-    if (!asin && edition.amazon) {
-      for (const k of Object.keys(edition.amazon)) {
-        const val = edition.amazon[k];
-        if (typeof val === 'string') {
-          const match = val.match(/\/dp\/([A-Z0-9]{10})/i);
-          if (match) { asin = match[1]; break; }
-          if (/^[A-Z0-9]{10}$/i.test(val)) { asin = val; break; }
-        }
-      }
-    }
-
-    if (asin) {
-      const finalMarket = (edition.amazon && edition.amazon[targetMarket]) ? targetMarket : editionMarket;
-      const domain = MARKET_DOMAINS[finalMarket] || 'com';
-      return `https://www.amazon.${domain}/dp/${asin}`;
-    }
-
-    // 5. Fallback a primo link valido
-    if (edition.amazon) {
-      const firstKey = Object.keys(edition.amazon)[0];
-      const val = edition.amazon[firstKey];
-      if (val && val.startsWith('http')) return val;
-    }
-
-    return null;
+    return amazonUrlForEdition(book?.editions?.[selectBookLanguage(book, lang)]);
   }
   window.getAmazonPaperbackUrl = getAmazonPaperbackUrl;
 
-  const amazonPreferences = new WeakMap();
   const amazonIcon = `<svg class="csa-amazon-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
     <text x="12" y="16" text-anchor="middle" fill="currentColor" font-family="Georgia, serif" font-size="21" font-weight="bold">a</text>
     <path d="M4.5 18.5c4.2 2.8 9.5 3.2 14 .3m-2.2-.5 2.6.1-.6 2.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
   </svg>`;
 
   function configureAmazonButton(button, book, edition) {
-    if (!button?.hasAttribute('href') || !book || !edition) return;
-    const offers = new Map();
-    const addOffer = (href) => {
-      const match = href.match(/^https:\/\/(?:www\.)?(amazon\.[a-z.]+)\/dp\/[a-z0-9]{10}(?:[/?#]|$)/i);
-      if (match) offers.set(match[1], href);
-    };
-    addOffer(button.getAttribute('href'));
-    for (const [market, value] of Object.entries(edition.amazon || {})) {
-      if (value.startsWith('https://')) addOffer(value);
-      else if (MARKET_DOMAINS[market]) addOffer(`https://www.amazon.${MARKET_DOMAINS[market]}/dp/${value}`);
-    }
-    if (!offers.size) return;
+    if (!button || !book || !amazonUrlForEdition(edition)) return;
 
     let controls = button.parentElement;
     if (!controls.classList.contains('csa-amazon-controls')) {
@@ -406,38 +351,49 @@
     button.innerHTML = amazonIcon + '<span></span>';
     const label = button.querySelector('span');
     const applyOffer = (domain) => {
-      button.href = offers.get(domain);
+      button.href = amazonUrlForEdition(edition, domain);
       const displayDomain = domain.replace(/^amazon/, 'Amazon');
       label.textContent = t('featured.buyAmazon').replace(/amazon/i, displayDomain);
       button.onclick = () => trackAmazonClick(book.id, button.href);
     };
-    const preferred = amazonPreferences.get(edition);
-    const selected = offers.has(preferred) ? preferred : offers.keys().next().value;
-    applyOffer(selected);
-
-    if (offers.size < 2) return;
     const market = document.createElement('div');
     market.className = 'csa-amazon-market';
     const pickerLabel = t('featured.amazonMarketplace');
-    market.title = pickerLabel;
-    market.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
-      <circle cx="10" cy="12" r="6.5"/><path d="M3.5 12h13M10 5.5c3 3.5 3 9.5 0 13-3-3.5-3-9.5 0-13m8 6.5 2 2 2-2"/>
-    </svg>`;
+    const flag = document.createElement('img');
+    flag.width = 20;
+    flag.height = 15;
+    flag.loading = 'lazy';
+    flag.alt = '';
     const select = document.createElement('select');
     select.setAttribute('aria-label', pickerLabel);
-    for (const domain of offers.keys()) {
+    const showFlag = () => {
+      const code = amazonMarketFlags.get(select.value);
+      flag.hidden = !code;
+      if (code) flag.src = 'https://flagcdn.com/24x18/' + code + '.png';
+    };
+    for (const { domain } of amazonMarketplaces) {
       const option = document.createElement('option');
       option.value = domain;
       option.textContent = domain.replace(/^amazon/, 'Amazon');
       select.append(option);
     }
-    select.value = selected;
+    const updateMarket = domain => {
+      select.value = domain;
+      applyOffer(domain);
+      showFlag();
+    };
+    marketPickerUpdates.set(select, updateMarket);
+    updateMarket(defaultAmazonDomain());
     select.addEventListener('change', () => {
-      amazonPreferences.set(edition, select.value);
-      applyOffer(select.value);
+      selectedAmazonMarket = select.value;
+      try {
+        localStorage.setItem('csa_amazon_domain', selectedAmazonMarket);
+      } catch (error) {}
+      document.querySelectorAll('.csa-amazon-market select').forEach(picker =>
+        marketPickerUpdates.get(picker)?.(selectedAmazonMarket));
     });
-    market.append(select);
-    controls.append(market);
+    market.append(flag, select);
+    controls.prepend(market);
   }
 
   function configureCardAmazonButtons(grid) {
@@ -446,18 +402,20 @@
     for (const card of grid.querySelectorAll('[data-book-id]')) {
       const book = books.find(item => item.id === card.dataset.bookId);
       const choice = card.querySelector('[data-card-edition][aria-pressed="true"]');
-      configureAmazonButton(card.querySelector('.csa-btn-amazon'), book, book?.editions[choice?.dataset.cardEdition]);
+      const edition = book?.editions[choice?.dataset.cardEdition || selectBookLanguage(book)];
+      configureAmazonButton(card.querySelector('.csa-btn-amazon'), book, edition);
     }
   }
 
   // Language Badges Renderer for Cards
   function renderCardLanguageBadges(book, targetLang = currentLang) {
     if (!book || !book.editions) return '';
+    const printOptions = book.editions.it?.printVariants ? renderPrintSelector('colori', 'switchCardPrint') : '';
     const avail = Object.keys(book.editions).filter(k => book.editions[k]?.available);
     if (avail.length === 0) return '';
 
     const flagCodeMap = { it: 'it', en: 'gb', fr: 'fr', de: 'de', es: 'es', nl: 'nl', pl: 'pl', se: 'se', jp: 'jp' };
-    const selected = avail.includes(targetLang) ? targetLang : (avail.includes('en') ? 'en' : avail[0]);
+    const selected = selectBookLanguage(book, targetLang);
 
     const labelText = t('catalog.availableEditions') || 'Disponibile in:';
     const pillsHtml = avail.map(k => {
@@ -474,9 +432,12 @@
     }).join('');
 
     return `
-      <div class="csa-card-languages">
-        <span class="csa-lang-label">${labelText}</span>
-        <div class="csa-card-language-options">${pillsHtml}</div>
+      <div class="csa-card-language-slot">
+        ${printOptions}
+        <div class="csa-card-languages">
+          <span class="csa-lang-label">${labelText}</span>
+          <div class="csa-card-language-options">${pillsHtml}</div>
+        </div>
       </div>
     `;
   }
@@ -505,17 +466,15 @@
     }
 
     const amazon = card.querySelector('.csa-btn-amazon');
-    const url = getAmazonPaperbackUrl(book, lang);
-    if (amazon && url) {
-      amazon.href = url;
-      configureAmazonButton(amazon, book, edition);
-    }
+    const print = card.querySelector('[data-print][aria-pressed="true"]')?.dataset.print;
+    configureAmazonButton(amazon, book, getPrintEdition(edition, print));
   };
 
   window.openCardPreview = function(control) {
     const card = control.closest('[data-book-id]');
     const selected = card.querySelector('[data-card-edition][aria-pressed="true"]');
-    openBookModal(card.dataset.bookId, selected?.dataset.cardEdition);
+    const variant = card.querySelector('[data-print][aria-pressed="true"]')?.dataset.print;
+    openBookModal(card.dataset.bookId, selected?.dataset.cardEdition, variant);
   };
 
   // Outbound tracking helper
@@ -588,6 +547,7 @@
       }
     }
 
+    if (!activeModalState) modalOpener = document.activeElement;
     activeModalState = {
       bookId,
       editionKey,
@@ -618,6 +578,8 @@
     }
     document.body.classList.remove('csa-modal-open');
     activeModalState = null;
+    if (modalOpener?.isConnected) modalOpener.focus();
+    modalOpener = null;
   }
   window.closeBookModal = closeBookModal;
 
@@ -655,6 +617,7 @@
     modal.className = 'csa-modal-backdrop';
     modal.setAttribute('role', 'dialog');
     modal.setAttribute('aria-modal', 'true');
+    modal.setAttribute('aria-labelledby', 'csa-modal-title');
     modal.setAttribute('tabindex', '-1');
 
     modal.innerHTML = `
@@ -677,6 +640,18 @@
       if (e.key === 'Escape') closeBookModal();
       if (e.key === 'ArrowLeft') modalPrevPage();
       if (e.key === 'ArrowRight') modalNextPage();
+      if (e.key !== 'Tab') return;
+      const controls = [...modal.querySelectorAll('button:not(:disabled), a[href], select, [tabindex="0"]')]
+        .filter(control => control.getClientRects().length > 0);
+      const first = controls[0];
+      const last = controls.at(-1);
+      if (first && e.shiftKey && (document.activeElement === first || document.activeElement === modal)) {
+        e.preventDefault();
+        last.focus();
+      } else if (first && !e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
     });
 
     return modal;
@@ -701,7 +676,7 @@
     const edition = book.editions?.[editionKey];
     const hasPrintVariants = Boolean(edition?.printVariants);
     const amazonUrl = hasPrintVariants
-      ? getPrintEdition(edition, printVariant).amazon.it
+      ? amazonUrlForEdition(getPrintEdition(edition, printVariant))
       : isEditionAvailable ? getAmazonPaperbackUrl(book, editionKey) : null;
     const availableEditions = Object.keys(book.editions || {}).filter(k => book.editions[k].available || book.editions[k].comingSoon);
     const hasEditions = availableEditions.length > 1;
@@ -709,7 +684,7 @@
     let editionsHtml = '';
     const flagCodeMap = { it: 'it', en: 'gb', fr: 'fr', de: 'de', es: 'es', nl: 'nl', pl: 'pl', se: 'se', jp: 'jp' };
     if (hasPrintVariants) {
-      editionsHtml = renderPrintSelector(printVariant, 'switchModalPrintVariant');
+      editionsHtml = renderPrintSelector(printVariant, 'switchModalPrintVariant') + renderItalianEdition();
     } else if (hasEditions) {
       editionsHtml = `
         <div class="csa-modal-edition-selector">
@@ -822,9 +797,9 @@
             </div>
           </div>
           <div class="csa-viewer-thumbnails" id="csa-viewer-thumbnails" role="tablist" aria-label="Pagine disponibili">
-            ${pages.map((p, idx) => `
+            ${pages.map((_, idx) => `
               <button type="button" class="csa-thumb-btn ${idx === currentPage ? 'active' : ''}" data-idx="${idx}" onclick="window.modalGoToPage(${idx})" aria-label="${t('modal.page')} ${idx + 1}" role="tab" aria-selected="${idx === currentPage ? 'true' : 'false'}">
-                <img src="${p}" alt="" loading="lazy" onerror="this.style.display='none'" />
+                <span aria-hidden="true">${idx + 1}</span>
               </button>
             `).join('')}
           </div>
@@ -836,7 +811,7 @@
             <span class="csa-badge csa-badge-age">${formatAgeBadge(book.age, currentLang)}</span>
           </div>
           
-          <h2 class="csa-modal-title"${hasPrintVariants ? ' lang="it"' : ''}>${bookTitle}</h2>
+          <h2 class="csa-modal-title" id="csa-modal-title"${hasPrintVariants ? ' lang="it"' : ''}>${bookTitle}</h2>
           ${hasPrintVariants ? `<p lang="it">${book.subtitle.it}</p>` : ''}
           <p class="csa-modal-author">${t('modal.authorLabel')} <strong>${book.author}</strong></p>
 
@@ -979,68 +954,57 @@
       sectionEl.style.display = books.length > 0 ? '' : 'none';
     }
 
-    if (books.length === 1) {
-      container.style.gridTemplateColumns = 'minmax(280px, 420px)';
-      container.style.justifyContent = 'center';
-    } else if (books.length === 2) {
-      container.style.gridTemplateColumns = 'repeat(2, minmax(280px, 420px))';
-      container.style.justifyContent = 'center';
-    } else {
-      container.style.gridTemplateColumns = '';
-      container.style.justifyContent = '';
-    }
+    renderBookGrid(container, books);
+  }
 
+  function renderHomeCovers() {
+    const shelf = document.getElementById('home-cover-shelf');
+    if (!shelf || !window.CSA_BOOKS_DATA) return;
+    const lang = getEffectiveBookLang();
+    const volumes = ['csa-vol1', 'csa-vol2'];
+    const ids = lang === 'it' ? ['csa-vol1', 'einstein', 'la-bussola-misteriosa-matematica-2', 'fano'] :
+      lang === 'en' ? [...volumes, 'einstein'] : volumes;
+    const sections = {
+      'csa-vol1': 'cantiere.html#raccolte', 'csa-vol2': 'cantiere.html#raccolte',
+      einstein: 'scienza.html', fano: 'colorare.html', 'la-bussola-misteriosa-matematica-2': 'scuola.html'
+    };
+
+    shelf.innerHTML = ids.map(id => {
+      const book = window.CSA_BOOKS_DATA.books.find(item => item.id === id);
+      if (!book?.editions[lang]?.available) return '';
+      const url = new URL(sections[id], location.href);
+      url.searchParams.set('lang', currentLang);
+      return `<a href="${url.href}"><img src="${getBookCover(id, lang)}" alt="${book.title[lang]}" width="150" height="180" decoding="async"></a>`;
+    }).join('');
+  }
+
+  function renderBookGrid(container, books) {
+    if (!container) return;
     container.innerHTML = books.map(book => {
-      const effLang = getEffectiveBookLang(currentLang);
-      const title = (book.title && (book.title[currentLang] || book.title[effLang] || book.title.it)) || '';
-      const subtitle = (book.subtitle && (book.subtitle[currentLang] || book.subtitle[effLang] || book.subtitle.it)) || '';
-      const amazonUrl = getAmazonPaperbackUrl(book, currentLang);
-      const availLangs = Object.keys(book.editions || {}).filter(k => book.editions[k]?.available);
-      const edKey = availLangs.includes(currentLang) ? currentLang : (availLangs.includes('en') ? 'en' : availLangs[0]);
-      const coverUrl = getBookCover(book.id, edKey);
-      const langBadgesHtml = renderCardLanguageBadges(book, edKey);
-
+      const lang = selectBookLanguage(book);
+      const title = book.title[lang] || book.title.it;
+      const pitch = book.pitch?.[lang] || book.subtitle?.[lang] || '';
+      const amazonUrl = getAmazonPaperbackUrl(book, lang);
       return `
-        <article class="csa-book-card csa-featured-card" id="book-${book.id}" data-book-id="${book.id}">
-          <div class="csa-card-media" onclick="window.openCardPreview(this)">
-            <img 
-              src="${coverUrl}" 
-              alt="${title}" 
-              class="csa-card-cover-img" 
-              loading="lazy" 
-              onerror="this.onerror=null; this.src='books/${book.id}/it/cover.png';"
-            />
-          </div>
-
+        <article class="csa-book-card" id="book-${book.id}" data-book-id="${book.id}">
+          <button type="button" class="csa-card-media" aria-label="${t('featured.viewDetails')}" onclick="window.openCardPreview(this)">
+            <img src="${getBookCover(book.id, lang)}" alt="${title}" class="csa-card-cover-img" loading="lazy" decoding="async">
+          </button>
           <div class="csa-card-content">
             <span class="csa-card-author">${book.author}</span>
-            <h3 class="csa-card-title" onclick="window.openCardPreview(this)">${title}</h3>
-            <p class="csa-card-subtitle">${subtitle}</p>
-            ${langBadgesHtml}
-
+            <h3 class="csa-card-title">${title}</h3>
+            <p class="csa-card-pitch">${pitch}</p>
+            ${renderCardLanguageBadges(book, lang)}
             <div class="csa-card-actions">
-              ${amazonUrl ? `
-                <a 
-                  href="${amazonUrl}" 
-                  target="_blank" 
-                  rel="noopener noreferrer" 
-                  class="csa-btn csa-btn-amazon csa-btn-block"
-                  onclick="window.trackAmazonClick('${book.id}', '${amazonUrl}')"
-                >
-                  <span>${t('featured.buyAmazon')}</span>
-                </a>
-              ` : `
-                <button type="button" class="csa-btn csa-btn-disabled csa-btn-block" disabled>
-                  <span>${t('featured.comingSoon')}</span>
-                </button>
-              `}
+              ${amazonUrl ? `<a href="${amazonUrl}" target="_blank" rel="noopener noreferrer" class="csa-btn csa-btn-amazon csa-btn-block">
+                ${t('featured.buyAmazon')}
+              </a>` : `<button type="button" class="csa-btn csa-btn-disabled csa-btn-block" disabled>${t('featured.comingSoon')}</button>`}
               <button type="button" class="csa-btn csa-btn-secondary csa-btn-block" onclick="window.openCardPreview(this)">
                 ${t('featured.viewDetails')}
               </button>
             </div>
           </div>
-        </article>
-      `;
+        </article>`;
     }).join('');
     configureCardAmazonButtons(container);
   }
@@ -1049,6 +1013,11 @@
   let currentCatFilter = 'all';
   let currentAgeFilter = 'all';
   let currentSearchQuery = '';
+  let showAllBookLanguages = false;
+  window.setCatalogAllLanguages = show => {
+    showAllBookLanguages = show;
+    renderCatalogSection();
+  };
 
   function renderCatalogSection() {
     const container = document.getElementById('csa-catalog-grid');
@@ -1060,7 +1029,7 @@
     let filtered = data.books.filter(book => {
       // Must have at least one published edition
       const availLangs = Object.keys(book.editions || {}).filter(k => book.editions[k]?.available);
-      if (availLangs.length === 0) return false;
+      if (availLangs.length === 0 || (!showAllBookLanguages && !availLangs.includes(getEffectiveBookLang()))) return false;
 
       if (currentCatFilter !== 'all' && book.category !== currentCatFilter) return false;
       if (currentAgeFilter !== 'all') {
@@ -1099,59 +1068,7 @@
       return;
     }
 
-    container.innerHTML = filtered.map(book => {
-      const effLang = getEffectiveBookLang(currentLang);
-      const title = (book.title && (book.title[currentLang] || book.title[effLang] || book.title.it)) || '';
-      const pitch = (book.pitch && (book.pitch[currentLang] || book.pitch[effLang] || book.pitch.it)) || '';
-      const amazonUrl = getAmazonPaperbackUrl(book, currentLang);
-      const availLangs = Object.keys(book.editions || {}).filter(k => book.editions[k]?.available);
-      const edKey = availLangs.includes(currentLang) ? currentLang : (availLangs.includes('en') ? 'en' : availLangs[0]);
-      const coverUrl = getBookCover(book.id, edKey);
-      const langBadgesHtml = renderCardLanguageBadges(book, edKey);
-
-      return `
-        <article class="csa-book-card" id="book-${book.id}" data-book-id="${book.id}">
-          <div class="csa-card-media" onclick="window.openCardPreview(this)">
-            <img 
-              src="${coverUrl}" 
-              alt="${title}" 
-              class="csa-card-cover-img" 
-              loading="lazy" 
-              onerror="this.onerror=null; this.src='books/${book.id}/it/cover.png';"
-            />
-          </div>
-
-          <div class="csa-card-content">
-            <span class="csa-card-author">${book.author}</span>
-            <h3 class="csa-card-title" onclick="window.openCardPreview(this)">${title}</h3>            <p class="csa-card-pitch">${pitch}</p>
-
-            ${langBadgesHtml}
-
-            <div class="csa-card-actions">
-              ${amazonUrl ? `
-                <a 
-                  href="${amazonUrl}" 
-                  target="_blank" 
-                  rel="noopener noreferrer" 
-                  class="csa-btn csa-btn-amazon csa-btn-block"
-                  onclick="window.trackAmazonClick('${book.id}', '${amazonUrl}')"
-                >
-                  <span>${t('featured.buyAmazon')}</span>
-                </a>
-              ` : `
-                <button type="button" class="csa-btn csa-btn-disabled csa-btn-block" disabled>
-                  <span>${t('featured.comingSoon')}</span>
-                </button>
-              `}
-              <button type="button" class="csa-btn csa-btn-secondary csa-btn-block" onclick="window.openCardPreview(this)">
-                ${t('featured.viewDetails')}
-              </button>
-            </div>
-          </div>
-        </article>
-      `;
-    }).join('');
-    configureCardAmazonButtons(container);
+    renderBookGrid(container, filtered);
   }
 
   window.setCatalogCatFilter = function(cat) {
@@ -1185,6 +1102,11 @@
     renderCatalogSection();
   };
 
+  function getCoverThumbnail(original) {
+    const thumbnail = window.CSA_COVER_THUMBNAILS?.[original];
+    return thumbnail ? 'assets/editorial/' + thumbnail : original;
+  }
+
   // Helper: resolve book cover URL by language
   function getBookCover(bookId, lang = currentLang) {
     const data = window.CSA_BOOKS_DATA;
@@ -1194,7 +1116,7 @@
     const effLang = getEffectiveBookLang(lang);
     const hasLang = (book.editions && book.editions[effLang] && (book.editions[effLang].available || book.editions[effLang].comingSoon));
     const coverLang = hasLang ? effLang : 'it';
-    return window.BOOKS_MANIFEST?.[bookId]?.[coverLang]?.cover || `books/${bookId}/${coverLang}/cover.png`;
+    return getCoverThumbnail(window.BOOKS_MANIFEST?.[bookId]?.[coverLang]?.cover || `books/${bookId}/${coverLang}/cover.png`);
   }
   window.getBookCover = getBookCover;
 
@@ -1203,132 +1125,13 @@
     const data = window.CSA_BOOKS_DATA;
     if (!data) return;
 
-    const b1 = data.books.find(b => b.id === 'csa-vol1');
-    const b2 = data.books.find(b => b.id === 'csa-vol2');
-
-    const vol1Btn = document.getElementById('csa-cantiere-vol1-buy');
-    if (vol1Btn && b1) {
-      const url = getAmazonPaperbackUrl(b1, currentLang);
-      if (url) vol1Btn.href = url;
-    }
-    const vol2Btn = document.getElementById('csa-cantiere-vol2-buy');
-    if (vol2Btn && b2) {
-      const edition = b2.editions?.[currentLang];
-      if (edition?.comingSoon && !edition.available) {
-        vol2Btn.removeAttribute('href');
-        vol2Btn.setAttribute('disabled', 'true');
-        vol2Btn.setAttribute('aria-disabled', 'true');
-        vol2Btn.classList.add('csa-btn-disabled');
-        vol2Btn.innerHTML = `<span>${t('featured.comingSoon')}</span>`;
-      } else {
-        const url = getAmazonPaperbackUrl(b2, currentLang);
-        if (url) {
-          vol2Btn.href = url;
-          vol2Btn.removeAttribute('disabled');
-          vol2Btn.removeAttribute('aria-disabled');
-          vol2Btn.classList.remove('csa-btn-disabled');
-          vol2Btn.innerHTML = `<span data-i18n="featured.buyAmazon">${t('featured.buyAmazon')}</span>`;
-        }
-      }
-    }
-
-    // Raccolte section (Vol. 1 and Vol. 2) is ALWAYS visible
-    const raccolteSection = document.getElementById('raccolte');
-    const heroCta = document.getElementById('csa-cantiere-hero-cta');
-    const heroImg1 = document.getElementById('csa-cantiere-hero-img1');
-    const heroImg2 = document.getElementById('csa-cantiere-hero-img2');
-
-    if (raccolteSection) {
-      raccolteSection.style.display = '';
-    }
-    if (heroCta) {
-      heroCta.href = '#raccolte';
-      heroCta.textContent = t('cantierePage.ctaRaccolte');
-    }
-    if (heroImg1 && heroImg2) {
-      heroImg1.src = getBookCover('csa-vol1', currentLang);
-      heroImg2.src = getBookCover('csa-vol2', currentLang);
-    }
-    const vol1CardImg = document.getElementById('csa-cantiere-vol1-card-img');
-    if (vol1CardImg) {
-      vol1CardImg.src = getBookCover('csa-vol1', currentLang);
-    }
-    const vol2CardImg = document.getElementById('csa-cantiere-vol2-card-img');
-    if (vol2CardImg) {
-      vol2CardImg.src = getBookCover('csa-vol2', currentLang);
-    }
-    const vol1Langs = document.getElementById('csa-cantiere-vol1-langs');
-    if (vol1Langs && b1) {
-      vol1Langs.innerHTML = renderCardLanguageBadges(b1, currentLang);
-      const edition = b1.editions[currentLang]?.available ? b1.editions[currentLang] : b1.editions.en;
-      configureAmazonButton(vol1Btn, b1, edition);
-    }
-    const vol2Langs = document.getElementById('csa-cantiere-vol2-langs');
-    if (vol2Langs && b2) {
-      vol2Langs.innerHTML = renderCardLanguageBadges(b2, currentLang);
-      const edition = b2.editions[currentLang]?.available ? b2.editions[currentLang] : b2.editions.en;
-      configureAmazonButton(vol2Btn, b2, edition);
-    }
-
-    const grid = document.getElementById('cantiere-episodes-grid');
-    if (grid) {
-      const episodes = data.books.filter(b => b.category === 'cantiere' && b.id !== 'csa-vol1' && b.id !== 'csa-vol2');
-      grid.innerHTML = episodes.map((book, idx) => {
-        const effLang = getEffectiveBookLang(currentLang);
-        const title = (book.title && (book.title[currentLang] || book.title[effLang] || book.title.it)) || '';
-        const subtitle = (book.subtitle && (book.subtitle[currentLang] || book.subtitle[effLang] || book.subtitle.it)) || `Episodio ${idx + 1}`;
-        const pitch = (book.pitch && (book.pitch[currentLang] || book.pitch[effLang] || book.pitch.it)) || '';
-        const amazonUrl = getAmazonPaperbackUrl(book, currentLang);
-        const availLangs = Object.keys(book.editions || {}).filter(k => book.editions[k]?.available);
-        const edKey = availLangs.includes(currentLang) ? currentLang : (availLangs.includes('en') ? 'en' : availLangs[0]);
-        const coverUrl = getBookCover(book.id, edKey);
-        const langBadgesHtml = renderCardLanguageBadges(book, edKey);
-
-        return `
-          <article class="csa-book-card" id="book-${book.id}" data-book-id="${book.id}">
-            <div class="csa-card-media" onclick="window.openCardPreview(this)">
-              <img 
-                src="${coverUrl}" 
-                alt="${title}" 
-                class="csa-card-cover-img" 
-                loading="lazy" 
-                onerror="this.onerror=null; this.src='books/${book.id}/it/cover.png';"
-              />
-            </div>
-
-            <div class="csa-card-content">
-              <span class="csa-card-author">${book.author || 'Marco Salucci'}</span>
-              <h3 class="csa-card-title" onclick="window.openCardPreview(this)">${title}</h3>
-              <p class="csa-card-subtitle">${subtitle}</p>              <p class="csa-card-pitch">${pitch}</p>
-
-              ${langBadgesHtml}
-
-              <div class="csa-card-actions">
-                ${amazonUrl ? `
-                  <a 
-                    href="${amazonUrl}" 
-                    target="_blank" 
-                    rel="noopener noreferrer" 
-                    class="csa-btn csa-btn-amazon csa-btn-block"
-                    onclick="window.trackAmazonClick('${book.id}', '${amazonUrl}')"
-                  >
-                    <span>${t('featured.buyAmazon')}</span>
-                  </a>
-                ` : `
-                  <button type="button" class="csa-btn csa-btn-disabled csa-btn-block" disabled>
-                    <span>${t('featured.comingSoon')}</span>
-                  </button>
-                `}
-                <button type="button" class="csa-btn csa-btn-secondary csa-btn-block" onclick="window.openCardPreview(this)">
-                  ${t('featured.viewDetails')}
-                </button>
-              </div>
-            </div>
-          </article>
-        `;
-      }).join('');
-      configureCardAmazonButtons(grid);
-    }
+    const collectionIds = ['csa-vol1', 'csa-vol2'];
+    const collections = collectionIds.map(id => data.books.find(book => book.id === id)).filter(Boolean);
+    renderBookGrid(document.getElementById('cantiere-collections-grid'), collections);
+    const episodes = data.books.filter(book => book.category === 'cantiere' && !collectionIds.includes(book.id));
+    const localEpisodes = episodes.filter(book => book.editions[getEffectiveBookLang()]?.available);
+    renderBookGrid(document.getElementById('cantiere-episodes-grid'),
+      localEpisodes.length ? localEpisodes : episodes.filter(book => book.editions.en?.available));
   }
 
   function getPrintEdition(edition, variant) {
@@ -1337,12 +1140,13 @@
 
   function renderPrintSelector(selected, action) {
     return `
-      <div class="csa-modal-edition-selector">
-        <span class="csa-modal-edition-label">${t('modal.print.label')}</span>
-        <div class="csa-modal-edition-pills">
+      <div class="csa-card-languages csa-print-options">
+        <span class="csa-lang-label">${t('catalog.printFormat')}</span>
+        <div class="csa-card-language-options">
           ${['colori', 'bn'].map(key => `
-            <button type="button" class="csa-edition-pill ${key === selected ? 'active' : ''}"
-              aria-pressed="${key === selected}" data-print="${key}" onclick="window.${action}('${key}')">
+            <button type="button" class="csa-lang-pill" aria-pressed="${key === selected}"
+              data-print="${key}" onclick="window.${action}('${key}', this)">
+              <span class="csa-print-icon csa-print-${key}" aria-hidden="true"></span>
               ${t('modal.print.' + key)}
             </button>
           `).join('')}
@@ -1351,23 +1155,38 @@
     `;
   }
 
+  function renderItalianEdition() {
+    return `<div class="csa-card-languages">
+      <span class="csa-lang-label">${t('catalog.availableEditions')}</span>
+      <span class="csa-edition-badge single"><img src="https://flagcdn.com/24x18/it.png" width="15" height="11" alt=""> Italiano</span>
+    </div>`;
+  }
+
+  window.switchCardPrint = function(variant, control) {
+    const card = control.closest('[data-book-id]');
+    const book = window.CSA_BOOKS_DATA.books.find(item => item.id === card.dataset.bookId);
+    if (!book?.editions.it?.printVariants) return;
+    card.querySelectorAll('[data-print]').forEach(button => {
+      button.setAttribute('aria-pressed', String(button === control));
+    });
+    const edition = getPrintEdition(book.editions.it, variant);
+    const amazon = card.querySelector('.csa-btn-amazon');
+    configureAmazonButton(amazon, book, edition);
+  };
+
   function renderSchoolBook() {
     const card = document.getElementById('csa-school-book');
     if (!card) return;
     const book = window.CSA_BOOKS_DATA.books.find(book => book.id === card.dataset.bookId);
     if (!book) return;
-    const preview = window.BOOKS_MANIFEST[book.id].it;
-    const pages = preview.printVariants?.[selectedSchoolPrint] || preview;
-    const url = getPrintEdition(book.editions.it, selectedSchoolPrint).amazon.it;
-    card.innerHTML = `
-      <div class="csa-card-media" onclick="window.openSchoolSample()">
-        <img src="${pages.cover}" alt="${book.title.it}" class="csa-card-cover-img">
-          <a class="csa-btn csa-btn-amazon csa-btn-block" href="${url}" target="_blank" rel="noopener noreferrer"
-             onclick="window.trackAmazonClick('${book.id}', '${url}')">${t('featured.buyAmazon')}</a>
-        </div>
-      </div>
-    `;
-    configureAmazonButton(card.querySelector('.csa-btn-amazon'), book, getPrintEdition(book.editions.it, selectedSchoolPrint));
+    const edition = getPrintEdition(book.editions.it, selectedSchoolPrint);
+    card.querySelector('[data-school-editions]').innerHTML =
+      renderPrintSelector(selectedSchoolPrint, 'switchSchoolPrint') + renderItalianEdition();
+    const button = card.querySelector('.csa-btn-amazon');
+    configureAmazonButton(button, book, edition);
+    document.querySelectorAll('[data-school-page]').forEach(page => {
+      page.src = 'assets/editorial/bussola-' + selectedSchoolPrint + '-p' + page.dataset.schoolPage + '.webp';
+    });
   }
 
   window.openSchoolSample = function() {
@@ -1392,326 +1211,23 @@
     document.querySelector(`#csa-book-modal [data-print="${variant}"]`)?.focus();
   };
 
-  function renderScienzaSection() {
-    const buyBtn = document.getElementById('csa-einstein-buy-btn');
-    if (buyBtn && window.CSA_BOOKS_DATA) {
-      const einstein = window.CSA_BOOKS_DATA.books.find(b => b.id === 'einstein');
-      const url = getAmazonPaperbackUrl(einstein, currentLang);
-      if (url) {
-        buyBtn.href = url;
-        buyBtn.classList.remove('csa-btn-disabled');
-        const avail = Object.keys(einstein.editions || {}).filter(k => einstein.editions[k]?.available);
-        const edKey = avail.includes(currentLang) ? currentLang : 'en';
-        configureAmazonButton(buyBtn, einstein, einstein.editions[edKey]);
-      } else {
-        buyBtn.removeAttribute('href');
-        buyBtn.classList.add('csa-btn-disabled');
-      }
-    }
-    const coverImg = document.getElementById('csa-einstein-cover-img');
-    if (coverImg) {
-      coverImg.src = getBookCover('einstein', currentLang);
-    }
-  }
-
-  function renderColorareSection() {
-    const buyBtns = document.querySelectorAll('[data-amazon-book="fano"]');
-    if (buyBtns.length > 0 && window.CSA_BOOKS_DATA) {
-      const fano = window.CSA_BOOKS_DATA.books.find(b => b.id === 'fano');
-      if (fano) {
-        const url = getAmazonPaperbackUrl(fano, currentLang);
-        buyBtns.forEach(btn => {
-          if (url) {
-            btn.href = url;
-            btn.classList.remove('csa-btn-disabled');
-            configureAmazonButton(btn, fano, fano.editions.it);
-          }
-        });
-      }
-    }
-    const coverImg = document.querySelector('img[src*="books/fano/"]');
-    if (coverImg) {
-      coverImg.src = getBookCover('fano', currentLang);
-    }
-  }
-
-  // ======================================================================
-  // HERO BANNER CAROUSEL 16:9 (AUTO-SCROLLING, SWIPE & KEYBOARD)
-  // ======================================================================
-  const heroCarouselState = {
-    manifest: [],
-    currentIndex: 0,
-    timer: null,
-    intervalMs: 5000,
-    isPaused: false,
-    touchStartX: 0,
-    touchEndX: 0,
-    initialized: false
-  };
-
-  const HERO_SUBTITLES = {
-    it: "Storie per bambini, nate da un papà e una mamma.",
-    en: "Children's stories, made by a dad and a mom.",
-    de: "Kindergeschichten, von einem Papa und einer Mama.",
-    fr: "Histoires pour enfants, créées par un papa et une maman.",
-    es: "Cuentos infantiles, creados por un papá y una mamá.",
-    nl: "Kinderverhalen, gemaakt door een papa en een mama.",
-    pl: "Opowieści dla dzieci, stworzone przez tatę i mamę.",
-    se: "Barnberättelser, skapade av en pappa och en mamma.",
-    jp: "パパとママが作った、子どもたちのための物語。"
-  };
-
-  function updateHeroCarouselTranslations(lang) {
-    const titleEl = document.getElementById('hero-title');
-    const subtitleEl = document.getElementById('hero-subtitle');
-    const heroImg = document.getElementById('hero-banner-img');
-    const isCantiere = window.location.pathname.includes('cantiere');
-
-    if (titleEl) {
-      if (isCantiere) {
-        titleEl.innerHTML = (t('cantierePage.heroTitle', lang) || 'Le Avventure del Cantiere');
-      } else {
-        titleEl.innerHTML = 'CSA Books <span class="highlight">4 Kids</span>';
-      }
-    }
-    if (subtitleEl && HERO_SUBTITLES[lang]) {
-      subtitleEl.textContent = HERO_SUBTITLES[lang];
-    }
-    if (heroImg) {
-      heroImg.alt = `CSA Books 4 Kids - ${HERO_SUBTITLES[lang] || HERO_SUBTITLES.it}`;
-    }
-  }
-
-  function shuffleBanners(items) {
-    if (!Array.isArray(items) || items.length <= 1) return items;
-    const mainBannerIndex = items.findIndex(item => 
-      item.characterKey === 'banner' || 
-      (item.file && item.file.toLowerCase().includes('banner-csa-books-4-kids'))
-    );
-    let mainBanner = null;
-    let remaining = [...items];
-    if (mainBannerIndex !== -1) {
-      mainBanner = remaining.splice(mainBannerIndex, 1)[0];
-    }
-    for (let i = remaining.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [remaining[i], remaining[j]] = [remaining[j], remaining[i]];
-    }
-    return mainBanner ? [mainBanner, ...remaining] : remaining;
-  }
-
-  function goToHeroSlide(index) {
-    const total = heroCarouselState.manifest.length;
-    if (total <= 1) return;
-    const newIndex = (index + total) % total;
-    heroCarouselState.currentIndex = newIndex;
-
-    const slides = document.querySelectorAll('.hero-carousel-slide');
-    slides.forEach((slide, idx) => {
-      const isActive = idx === newIndex;
-      slide.classList.toggle('active', isActive);
-      if (isActive) {
-        slide.removeAttribute('aria-hidden');
-      } else {
-        slide.setAttribute('aria-hidden', 'true');
-      }
+  function renderBookHero(id) {
+    const hero = document.querySelector(`[data-book-hero="${id}"]`);
+    const book = window.CSA_BOOKS_DATA?.books.find(item => item.id === id);
+    if (!hero || !book) return;
+    const lang = selectBookLanguage(book);
+    const cover = hero.querySelector('.book-hero-cover');
+    cover.src = getBookCover(id, lang);
+    cover.alt = book.title[lang];
+    hero.querySelector('[data-hero-title]').textContent = book.title[lang];
+    hero.querySelector('[data-hero-preview]').onclick = () => openBookModal(id, lang);
+    document.querySelectorAll('[data-hero-spread]').forEach((page, index) => {
+      page.src = `assets/editorial/${id}-inside-${lang}-${index + 1}.webp`;
     });
-
-    const dots = document.querySelectorAll('.hero-carousel-dot');
-    dots.forEach((dot, idx) => {
-      const isActive = idx === newIndex;
-      dot.classList.toggle('active', isActive);
-      dot.setAttribute('aria-selected', isActive ? 'true' : 'false');
-    });
+    configureAmazonButton(hero.querySelector('.csa-btn-amazon'), book, book.editions[lang]);
   }
 
-  function startHeroAutoplay() {
-    clearTimeout(heroCarouselState.timer);
-    if (heroCarouselState.manifest.length <= 1) return;
-    if (heroCarouselState.isPaused) return;
-    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      return;
-    }
-    heroCarouselState.timer = setTimeout(() => {
-      goToHeroSlide(heroCarouselState.currentIndex + 1);
-      startHeroAutoplay();
-    }, heroCarouselState.intervalMs);
-  }
-
-  function resetHeroAutoplay() {
-    clearTimeout(heroCarouselState.timer);
-    startHeroAutoplay();
-  }
-
-  function setupHeroCarousel(items) {
-    const container = document.getElementById('hero-carousel');
-    const slidesTrack = document.getElementById('hero-carousel-slides');
-    const indicatorsContainer = document.getElementById('hero-carousel-indicators');
-    const prevBtn = document.getElementById('hero-carousel-prev');
-    const nextBtn = document.getElementById('hero-carousel-next');
-
-    if (!container || !slidesTrack) return;
-
-    const shuffled = shuffleBanners(items);
-    heroCarouselState.manifest = shuffled;
-    heroCarouselState.currentIndex = 0;
-    const total = shuffled.length;
-
-    slidesTrack.innerHTML = shuffled.map((item, idx) => {
-      const isActive = idx === 0;
-      const isPriority = idx === 0;
-      const alt = `CSA Books 4 Kids - ${item.title || 'Storie per bambini'}`;
-      return `
-        <div class="hero-carousel-slide ${isActive ? 'active' : ''}" 
-             data-index="${idx}" 
-             role="group" 
-             aria-roledescription="slide" 
-             aria-label="${idx + 1} di ${total}"
-             ${isActive ? '' : 'aria-hidden="true"'}>
-          <img 
-            src="${item.src}" 
-            alt="${alt}" 
-            class="hero-banner-img" 
-            ${isPriority ? 'id="hero-banner-img" fetchpriority="high" loading="eager"' : 'loading="lazy"'}
-          />
-        </div>
-      `;
-    }).join('');
-
-    if (indicatorsContainer) {
-      if (total <= 1) {
-        indicatorsContainer.style.display = 'none';
-        if (prevBtn) prevBtn.style.display = 'none';
-        if (nextBtn) nextBtn.style.display = 'none';
-      } else {
-        indicatorsContainer.style.display = 'flex';
-        if (prevBtn) prevBtn.style.display = 'flex';
-        if (nextBtn) nextBtn.style.display = 'flex';
-
-        indicatorsContainer.innerHTML = shuffled.map((item, idx) => {
-          const isActive = idx === 0;
-          return `
-            <button type="button" 
-                    class="hero-carousel-dot ${isActive ? 'active' : ''}" 
-                    data-slide-to="${idx}" 
-                    role="tab" 
-                    aria-selected="${isActive ? 'true' : 'false'}" 
-                    aria-label="Slide ${idx + 1} di ${total}">
-            </button>
-          `;
-        }).join('');
-
-        indicatorsContainer.querySelectorAll('.hero-carousel-dot').forEach(dot => {
-          dot.addEventListener('click', (e) => {
-            e.preventDefault();
-            const slideIdx = parseInt(dot.getAttribute('data-slide-to'), 10);
-            if (!isNaN(slideIdx)) {
-              goToHeroSlide(slideIdx);
-              resetHeroAutoplay();
-            }
-          });
-        });
-      }
-    }
-
-    if (prevBtn) {
-      prevBtn.onclick = (e) => {
-        e.preventDefault();
-        goToHeroSlide(heroCarouselState.currentIndex - 1);
-        resetHeroAutoplay();
-      };
-    }
-    if (nextBtn) {
-      nextBtn.onclick = (e) => {
-        e.preventDefault();
-        goToHeroSlide(heroCarouselState.currentIndex + 1);
-        resetHeroAutoplay();
-      };
-    }
-
-    if (!heroCarouselState.initialized) {
-      heroCarouselState.initialized = true;
-
-      container.addEventListener('keydown', (e) => {
-        if (e.key === 'ArrowLeft') {
-          goToHeroSlide(heroCarouselState.currentIndex - 1);
-          resetHeroAutoplay();
-        } else if (e.key === 'ArrowRight') {
-          goToHeroSlide(heroCarouselState.currentIndex + 1);
-          resetHeroAutoplay();
-        }
-      });
-
-      container.addEventListener('mouseenter', () => {
-        heroCarouselState.isPaused = true;
-        clearTimeout(heroCarouselState.timer);
-      });
-      container.addEventListener('mouseleave', () => {
-        heroCarouselState.isPaused = false;
-        startHeroAutoplay();
-      });
-
-      container.addEventListener('focusin', () => {
-        heroCarouselState.isPaused = true;
-        clearTimeout(heroCarouselState.timer);
-      });
-      container.addEventListener('focusout', (e) => {
-        if (!container.contains(e.relatedTarget)) {
-          heroCarouselState.isPaused = false;
-          startHeroAutoplay();
-        }
-      });
-
-      container.addEventListener('touchstart', (e) => {
-        if (e.touches && e.touches.length === 1) {
-          heroCarouselState.touchStartX = e.touches[0].clientX;
-        }
-      }, { passive: true });
-
-      container.addEventListener('touchend', (e) => {
-        if (e.changedTouches && e.changedTouches.length === 1) {
-          heroCarouselState.touchEndX = e.changedTouches[0].clientX;
-          const diff = heroCarouselState.touchStartX - heroCarouselState.touchEndX;
-          if (Math.abs(diff) > 40) {
-            if (diff > 0) {
-              goToHeroSlide(heroCarouselState.currentIndex + 1);
-            } else {
-              goToHeroSlide(heroCarouselState.currentIndex - 1);
-            }
-            resetHeroAutoplay();
-          }
-        }
-      }, { passive: true });
-    }
-
-    startHeroAutoplay();
-    updateHeroCarouselTranslations(currentLang);
-  }
-
-  function initHeroCarousel() {
-    const container = document.getElementById('hero-carousel');
-    if (!container) return;
-
-    if (Array.isArray(window.BANNER_MANIFEST) && window.BANNER_MANIFEST.length > 0) {
-      setupHeroCarousel(window.BANNER_MANIFEST);
-      return;
-    }
-
-    fetch('assets/banner/banners.json?t=' + Date.now())
-      .then(res => res.json())
-      .then(data => {
-        if (Array.isArray(data) && data.length > 0) {
-          setupHeroCarousel(data);
-        }
-      })
-      .catch(err => {
-        console.warn('[Carousel] Fallback static hero active');
-      });
-  }
-
-  // =========================================================================
-  // SEZIONE RECENSIONI AMAZON (Social Proof)
-  // =========================================================================
+  // Reader reviews
   const reviewsSliderState = {
     currentIndex: 0,
     touchStartX: 0,
@@ -1935,16 +1451,24 @@
     const closeBtn = document.getElementById('csa-drawer-close');
 
     if (toggle && drawer) {
+      const closeDrawer = () => {
+        drawer.classList.remove('open');
+        toggle.setAttribute('aria-expanded', 'false');
+        toggle.focus();
+      };
       toggle.addEventListener('click', () => {
-        const isOpen = drawer.classList.toggle('open');
-        toggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        if (drawer.classList.contains('open')) {
+          closeDrawer();
+          return;
+        }
+        drawer.classList.add('open');
+        toggle.setAttribute('aria-expanded', 'true');
+        closeBtn?.focus();
       });
-      if (closeBtn) {
-        closeBtn.addEventListener('click', () => {
-          drawer.classList.remove('open');
-          toggle.setAttribute('aria-expanded', 'false');
-        });
-      }
+      closeBtn?.addEventListener('click', closeDrawer);
+      drawer.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') closeDrawer();
+      });
     }
 
     // Catalog search input listener
@@ -1980,7 +1504,6 @@
   document.addEventListener('DOMContentLoaded', () => {
     initLanguage();
     initNavigation();
-    initHeroCarousel();
     initReviewsSlider();
     handleHashDeepLinks();
     window.addEventListener('hashchange', handleHashDeepLinks);

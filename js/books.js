@@ -449,9 +449,9 @@ const BOOKS = [
       "books/csa-vol2/it/interiors/10.png",
       "books/csa-vol2/it/back.png"
     ],
-    "asin": "B0HRYHGF5K",
+    "asin": "B0HPB2L59F",
     "amazon": {
-      "it": "B0HRYHGF5K",
+      "it": "B0HPB2L59F",
       "com": "B0HRYHGF5K"
     }
   },

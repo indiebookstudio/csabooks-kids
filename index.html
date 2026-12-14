@@ -29,16 +29,13 @@
   <meta property="og:url" content="https://csabookskids.com/" />
 
   <!-- Google Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
   <!-- Stylesheets -->
   <link rel="stylesheet" href="css/style.css" />
   <link rel="stylesheet" href="css/style-2.0.css?v=20261212-4" />
-  <link rel="stylesheet" href="css/campaign.css?v=20261212-6" />
+  <link rel="stylesheet" href="css/editorial.css" />
 </head>
-<body>
+<body class="editorial-page editorial-home">
 
   <!-- ======================================================================
        HEADER: BARRA SUPERIORE ORIGINALE (Preservata al 100%)
@@ -88,127 +85,29 @@
         </div>
 
         <!-- Selettore Lingua Interfaccia: Desktop Bandiere + Mobile Dropdown -->
-        <div class="lang-switcher-wrapper">
-          <!-- Desktop: Fila di Bandiere FlagCDN -->
-          <div class="lang-switcher lang-switcher-desktop" role="group" aria-label="Language Selector">
-            <button type="button" class="lang-btn" data-lang="en" onclick="setLanguage('en')" aria-pressed="false" title="English">
-              <img src="https://flagcdn.com/24x18/gb.png" srcset="https://flagcdn.com/48x36/gb.png 2x" width="18" height="13" alt="English" class="lang-flag-img" loading="eager">
-              <span class="lang-code">EN</span>
-            </button>
-            <button type="button" class="lang-btn active" data-lang="it" onclick="setLanguage('it')" aria-pressed="true" title="Italiano">
-              <img src="https://flagcdn.com/24x18/it.png" srcset="https://flagcdn.com/48x36/it.png 2x" width="18" height="13" alt="Italiano" class="lang-flag-img" loading="eager">
-              <span class="lang-code">IT</span>
-            </button>
-            <button type="button" class="lang-btn" data-lang="de" onclick="setLanguage('de')" aria-pressed="false" title="Deutsch">
-              <img src="https://flagcdn.com/24x18/de.png" srcset="https://flagcdn.com/48x36/de.png 2x" width="18" height="13" alt="Deutsch" class="lang-flag-img" loading="eager">
-              <span class="lang-code">DE</span>
-            </button>
-            <button type="button" class="lang-btn" data-lang="fr" onclick="setLanguage('fr')" aria-pressed="false" title="Français">
-              <img src="https://flagcdn.com/24x18/fr.png" srcset="https://flagcdn.com/48x36/fr.png 2x" width="18" height="13" alt="Français" class="lang-flag-img" loading="eager">
-              <span class="lang-code">FR</span>
-            </button>
-            <button type="button" class="lang-btn" data-lang="es" onclick="setLanguage('es')" aria-pressed="false" title="Español">
-              <img src="https://flagcdn.com/24x18/es.png" srcset="https://flagcdn.com/48x36/es.png 2x" width="18" height="13" alt="Español" class="lang-flag-img" loading="eager">
-              <span class="lang-code">ES</span>
-            </button>
-            <button type="button" class="lang-btn" data-lang="nl" onclick="setLanguage('nl')" aria-pressed="false" title="Nederlands">
-              <img src="https://flagcdn.com/24x18/nl.png" srcset="https://flagcdn.com/48x36/nl.png 2x" width="18" height="13" alt="Nederlands" class="lang-flag-img" loading="eager">
-              <span class="lang-code">NL</span>
-            </button>
-            <button type="button" class="lang-btn" data-lang="pl" onclick="setLanguage('pl')" aria-pressed="false" title="Polski">
-              <img src="https://flagcdn.com/24x18/pl.png" srcset="https://flagcdn.com/48x36/pl.png 2x" width="18" height="13" alt="Polski" class="lang-flag-img" loading="eager">
-              <span class="lang-code">PL</span>
-            </button>
-            <button type="button" class="lang-btn" data-lang="se" onclick="setLanguage('se')" aria-pressed="false" title="Svenska">
-              <img src="https://flagcdn.com/24x18/se.png" srcset="https://flagcdn.com/48x36/se.png 2x" width="18" height="13" alt="Svenska" class="lang-flag-img" loading="eager">
-              <span class="lang-code">SE</span>
-            </button>
-            <button type="button" class="lang-btn" data-lang="jp" onclick="setLanguage('jp')" aria-pressed="false" title="日本語">
-              <img src="https://flagcdn.com/24x18/jp.png" srcset="https://flagcdn.com/48x36/jp.png 2x" width="18" height="13" alt="日本語" class="lang-flag-img" loading="eager">
-              <span class="lang-code">JP</span>
-            </button>
-          </div>
-          <!-- Mobile Dropdown (<= 900px) -->
-          <div class="lang-mobile-select" id="lang-mobile-select">
-            <button type="button" class="lang-mobile-trigger" id="lang-mobile-trigger" aria-haspopup="listbox" aria-expanded="false" onclick="window.toggleMobileLangDropdown && window.toggleMobileLangDropdown(event)">
-              <img src="https://flagcdn.com/24x18/it.png" alt="IT" class="lang-mobile-flag" id="lang-mobile-flag">
-              <span class="lang-mobile-code" id="lang-mobile-code">IT</span>
-              <svg class="lang-mobile-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
-            </button>
-            <div class="lang-mobile-dropdown" id="lang-mobile-dropdown" role="listbox">
-              <button type="button" class="lang-mobile-item lang-btn" data-lang="it" role="option" onclick="setLanguage('it')">
-                <img src="https://flagcdn.com/24x18/it.png" alt="Italiano" class="lang-flag-img">
-                <span class="lang-mobile-name">Italiano</span>
-                <span class="lang-mobile-short">IT</span>
-              </button>
-              <button type="button" class="lang-mobile-item lang-btn" data-lang="en" role="option" onclick="setLanguage('en')">
-                <img src="https://flagcdn.com/24x18/gb.png" alt="English" class="lang-flag-img">
-                <span class="lang-mobile-name">English</span>
-                <span class="lang-mobile-short">EN</span>
-              </button>
-              <button type="button" class="lang-mobile-item lang-btn" data-lang="de" role="option" onclick="setLanguage('de')">
-                <img src="https://flagcdn.com/24x18/de.png" alt="Deutsch" class="lang-flag-img">
-                <span class="lang-mobile-name">Deutsch</span>
-                <span class="lang-mobile-short">DE</span>
-              </button>
-              <button type="button" class="lang-mobile-item lang-btn" data-lang="fr" role="option" onclick="setLanguage('fr')">
-                <img src="https://flagcdn.com/24x18/fr.png" alt="Français" class="lang-flag-img">
-                <span class="lang-mobile-name">Français</span>
-                <span class="lang-mobile-short">FR</span>
-              </button>
-              <button type="button" class="lang-mobile-item lang-btn" data-lang="es" role="option" onclick="setLanguage('es')">
-                <img src="https://flagcdn.com/24x18/es.png" alt="Español" class="lang-flag-img">
-                <span class="lang-mobile-name">Español</span>
-                <span class="lang-mobile-short">ES</span>
-              </button>
-              <button type="button" class="lang-mobile-item lang-btn" data-lang="nl" role="option" onclick="setLanguage('nl')">
-                <img src="https://flagcdn.com/24x18/nl.png" alt="Nederlands" class="lang-flag-img">
-                <span class="lang-mobile-name">Nederlands</span>
-                <span class="lang-mobile-short">NL</span>
-              </button>
-              <button type="button" class="lang-mobile-item lang-btn" data-lang="pl" role="option" onclick="setLanguage('pl')">
-                <img src="https://flagcdn.com/24x18/pl.png" alt="Polski" class="lang-flag-img">
-                <span class="lang-mobile-name">Polski</span>
-                <span class="lang-mobile-short">PL</span>
-              </button>
-              <button type="button" class="lang-mobile-item lang-btn" data-lang="se" role="option" onclick="setLanguage('se')">
-                <img src="https://flagcdn.com/24x18/se.png" alt="Svenska" class="lang-flag-img">
-                <span class="lang-mobile-name">Svenska</span>
-                <span class="lang-mobile-short">SE</span>
-              </button>
-              <button type="button" class="lang-mobile-item lang-btn" data-lang="jp" role="option" onclick="setLanguage('jp')">
-                <img src="https://flagcdn.com/24x18/jp.png" alt="日本語" class="lang-flag-img">
-                <span class="lang-mobile-name">日本語</span>
-                <span class="lang-mobile-short">JP</span>
-              </button>
-            </div>
-          </div>
-</div>
+        <div class="editorial-language">
+          <select id="mobile-lang-select" aria-label="Lingua / Language">
+            <option value="it" lang="it">Italiano</option>
+            <option value="en" lang="en">English</option>
+            <option value="de" lang="de">Deutsch</option>
+            <option value="fr" lang="fr">Français</option>
+            <option value="es" lang="es">Español</option>
+            <option value="nl" lang="nl">Nederlands</option>
+            <option value="pl" lang="pl">Polski</option>
+            <option value="se" lang="sv">Svenska</option>
+            <option value="jp" lang="ja">日本語</option>
+          </select>
+        </div>
       </div>
     </div>
 
     <!-- BARRA DI NAVIGAZIONE PRINCIPALE 2.0 -->
     <nav class="csa-navbar" aria-label="Navigazione Principale">
       <div class="csa-container csa-nav-container">
-        <!-- Tasto Home a sinistra per Mobile -->
-        <a href="index.html" class="csa-mobile-home-btn" aria-label="Home" title="Torna alla Home">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
-            <polyline points="9 22 9 12 15 12 15 22"></polyline>
-          </svg>
-          <span>Home</span>
+        <a class="editorial-wordmark" href="index.html" aria-label="Home" data-i18n="nav.home" data-i18n-attr="aria-label">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7M5 9v11h5v-6h4v6h5V9"/></svg><span data-i18n="nav.home">Home</span>
         </a>
-        <!-- Desktop Menu -->
         <ul class="csa-nav-menu">
-          <li class="csa-nav-item">
-            <a href="index.html" class="csa-nav-link csa-nav-home-link active" aria-label="Home" title="Home">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
-                <polyline points="9 22 9 12 15 12 15 22"></polyline>
-              </svg>
-              <span>Home</span>
-            </a>
-          </li>
           <li class="csa-nav-item">
             <a href="catalogo.html" class="csa-nav-link" data-i18n="nav.allBooks">Tutti i libri</a>
           </li>
@@ -221,7 +120,6 @@
           <li class="csa-nav-item">
             <a href="scuola.html" class="csa-nav-link" data-i18n="nav.scuola">
               Per la scuola
-              <span class="csa-nav-badge-new" data-i18n="worlds.schoolAgeBadge">6-8 ANNI</span>
             </a>
           </li>
           <li class="csa-nav-item">
@@ -233,7 +131,7 @@
         </ul>
 
         <!-- Hamburger Toggle Mobile -->
-        <button type="button" class="csa-menu-toggle" id="csa-menu-toggle" aria-label="Menu" aria-expanded="false">
+        <button type="button" class="csa-menu-toggle" id="csa-menu-toggle" aria-controls="csa-mobile-drawer" aria-label="Menu" aria-expanded="false">
           <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
             <line x1="3" y1="12" x2="21" y2="12"></line>
             <line x1="3" y1="6" x2="21" y2="6"></line>
@@ -247,7 +145,6 @@
   <!-- Mobile Drawer -->
   <div class="csa-mobile-drawer" id="csa-mobile-drawer">
     <div class="csa-drawer-header">
-      <span class="csa-brand-name">CSA Books <span class="highlight">4 Kids</span></span>
       <button type="button" class="csa-drawer-close" id="csa-drawer-close" aria-label="Chiudi">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
       </button>
@@ -272,62 +169,20 @@
   </div>
 
   <main>
-    <!-- ======================================================================
-         HERO CAMPAGNA NATALE 2026 (Attivo per impostazione predefinita)
-         ====================================================================== -->
-    <div id="christmas-hero-container">
-      <!-- Popolato dinamicamente da campaign.js -->
-    </div>
-
-    <!-- ======================================================================
-         HERO BANNER ORDINARIO DI RIPRISTINO (Mostrato se la campagna è disattivata)
-         ====================================================================== -->
-    <section class="hero-banner" id="hero-banner" aria-label="CSA Books 4 Kids Hero" style="display: none;">
-      <div class="hero-banner-wrapper">
-        <div class="hero-banner-container" id="hero-carousel" role="region" aria-roledescription="carousel" aria-label="CSA Books 4 Kids Carousel" tabindex="0">
-          <!-- Slides Track / Container -->
-          <div class="hero-carousel-slides" id="hero-carousel-slides" aria-live="polite">
-            <div class="hero-carousel-slide active" data-index="0" role="group" aria-roledescription="slide" aria-label="1 di 13">
-              <img 
-                src="assets/banner/banner-csa-books-4-kids.jpg" 
-                alt="CSA Books 4 Kids - Storie per bambini, nate da un papà e una mamma." 
-                class="hero-banner-img" 
-                id="hero-banner-img"
-                fetchpriority="high"
-                loading="eager"
-              />
-            </div>
-          </div>
-
-          <!-- Overlay con Titolo e Sottotitolo Localizzati -->
-          <div class="hero-banner-overlay">
-            <h1 class="hero-title" id="hero-title">CSA Books <span class="highlight">4 Kids</span></h1>
-            <p class="hero-subtitle" id="hero-subtitle">Storie per bambini, nate da un papà e una mamma.</p>
-          </div>
-
-          <!-- Controlli Navigazione Precedente / Successivo -->
-          <button type="button" class="hero-carousel-btn prev" id="hero-carousel-prev" aria-label="Slide precedente" title="Precedente">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <polyline points="15 18 9 12 15 6"></polyline>
-            </svg>
-          </button>
-          <button type="button" class="hero-carousel-btn next" id="hero-carousel-next" aria-label="Slide successiva" title="Successiva">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <polyline points="9 18 15 12 9 6"></polyline>
-            </svg>
-          </button>
-
-          <!-- Indicatori Slide (Dots) -->
-          <div class="hero-carousel-indicators" id="hero-carousel-indicators" role="tablist" aria-label="Seleziona slide">
-            <!-- Popolato dinamicamente -->
-          </div>
+    <section class="editorial-stage stage-home" aria-labelledby="stage-title" data-character="reader">
+      <div class="csa-container stage-grid">
+        <div class="stage-copy">
+          <h1 id="stage-title" data-i18n="editorial.homeTitle">Libri per crescere curiosi.</h1>
+          <p data-i18n="editorial.homeIntro">Storie illustrate, scienza e giochi da leggere insieme, dai primi libri alla scuola primaria.</p>
+          <a class="stage-action" href="catalogo.html"><span data-i18n="worlds.exploreBtn">Scopri i libri</span></a>
+        </div>
+        <div id="home-cover-shelf" class="home-cover-shelf"></div>
+        <div class="stage-art" aria-hidden="true">
+          <div class="stage-prop"><img class="editorial-character-lettore" src="assets/editorial/lettore-520.webp" srcset="assets/editorial/lettore-520.webp 190w, assets/editorial/lettore-900.webp 269w" sizes="(max-width: 700px) 190px, 269px" width="269" height="606" decoding="async" alt="" fetchpriority="high" /></div>
         </div>
       </div>
     </section>
 
-    <!-- ======================================================================
-         I NOSTRI MONDI (4 Card Categorie Editoriali)
-         ====================================================================== -->
     <section class="csa-section csa-worlds-section" id="mondi" aria-label="I nostri mondi editoriali">
       <div class="csa-container">
         <div class="csa-section-header">
@@ -342,7 +197,9 @@
           <article class="csa-world-card cantiere">
             <a href="cantiere.html" class="csa-world-media" tabindex="-1" aria-hidden="true">
               <img
-                src="assets/images/editorial-worlds/cantiere.png"
+                src="assets/editorial/world-cantiere-480.webp"
+                srcset="assets/editorial/world-cantiere-480.webp 480w, assets/editorial/world-cantiere-960.webp 960w"
+                sizes="(max-width: 640px) 92vw, 48vw"
                 alt="Le Avventure del Cantiere"
                 width="1536"
                 height="1024"
@@ -353,7 +210,7 @@
               />
             </a>
             <div class="csa-world-body">
-              <span class="csa-world-badge" data-i18n="ages.age2to5">2–5 anni</span>
+              <span class="editorial-age" data-i18n="ages.age2to5">2–5 anni</span>
               <h3 class="csa-world-title" data-i18n="worlds.cantiereTitle">Le Avventure del Cantiere</h3>
               <p class="csa-world-desc" data-i18n="worlds.cantiereDesc">
                 Benny, Rudy, Leo, Bruno, Nina e Rino. Raccolte speciali, storie illustrate in rima, amicizia e grandi macchine.
@@ -371,7 +228,9 @@
           <article class="csa-world-card scienza">
             <a href="scienza.html" class="csa-world-media" tabindex="-1" aria-hidden="true">
               <img
-                src="assets/images/editorial-worlds/scienza-museo.webp"
+                src="assets/editorial/world-scienza-480.webp"
+                srcset="assets/editorial/world-scienza-480.webp 480w, assets/editorial/world-scienza-960.webp 960w"
+                sizes="(max-width: 640px) 92vw, 48vw"
                 alt="Otto nel museo, tra un globo terrestre e uno scheletro fossile"
                 width="1536"
                 height="1024"
@@ -382,7 +241,7 @@
               />
             </a>
             <div class="csa-world-body">
-              <span class="csa-world-badge" data-i18n="ages.age7to12">7–12 anni</span>
+              <span class="editorial-age" data-i18n="ages.age7to12">7–12 anni</span>
               <h3 class="csa-world-title" data-i18n="worlds.scienzaTitle">Scienza e curiosità</h3>
               <p class="csa-world-desc" data-i18n="worlds.scienzaDesc">
                 Einstein, dinosauri, spazio e grandi misteri della natura documentati su fonti storiche e scientifiche reali.
@@ -400,7 +259,9 @@
           <article class="csa-world-card scuola">
             <a href="scuola.html" class="csa-world-media" tabindex="-1" aria-hidden="true">
               <img
-                src="assets/images/editorial-worlds/scuola.png"
+                src="assets/editorial/world-scuola-480.webp"
+                srcset="assets/editorial/world-scuola-480.webp 480w, assets/editorial/world-scuola-960.webp 960w"
+                sizes="(max-width: 640px) 92vw, 48vw"
                 alt="Per la scuola"
                 width="1536"
                 height="1024"
@@ -411,7 +272,7 @@
               />
             </a>
             <div class="csa-world-body">
-              <span class="csa-world-badge" data-i18n="worlds.schoolAgeBadge">6-8 ANNI</span>
+              <span class="editorial-age" data-i18n="worlds.schoolAgeBadge">6-8 ANNI</span>
               <h3 class="csa-world-title" data-i18n="worlds.scuolaTitle">Per la scuola</h3>
               <p class="csa-world-desc" data-i18n="worlds.scuolaDesc">
                 Missione Matematica: avventure da leggere e giocare per ripassare la matematica della scuola primaria.
@@ -429,7 +290,9 @@
           <article class="csa-world-card creativita">
             <a href="colorare.html" class="csa-world-media" tabindex="-1" aria-hidden="true">
               <img
-                src="assets/images/editorial-worlds/colorare.png"
+                src="assets/editorial/world-colorare-480.webp"
+                srcset="assets/editorial/world-colorare-480.webp 480w, assets/editorial/world-colorare-960.webp 960w"
+                sizes="(max-width: 640px) 92vw, 48vw"
                 alt="Da colorare e creare"
                 width="1536"
                 height="1024"
@@ -440,7 +303,7 @@
               />
             </a>
             <div class="csa-world-body">
-              <span class="csa-world-badge" data-i18n="ages.age5to10">5–10 anni</span>
+              <span class="editorial-age" data-i18n="ages.age5to10">5–10 anni</span>
               <h3 class="csa-world-title" data-i18n="worlds.creativitaTitle">Da colorare e creare</h3>
               <p class="csa-world-desc" data-i18n="worlds.creativitaDesc">
                 Fano col naso all'insù: oltre 40 disegni da colorare, giochi, labirinti e monumenti della città antica di Vitruvio.
@@ -460,6 +323,7 @@
     <!-- ======================================================================
          LIBRI IN PRIMO PIANO (Einstein, CSA Vol 1, CSA Vol 2)
          ====================================================================== -->
+
     <section class="csa-section csa-featured-section" id="in-primo-piano" aria-label="Libri in primo piano">
       <div class="csa-container">
         <div class="csa-section-header">
@@ -550,8 +414,8 @@
             <!-- Autori Foto Preview -->
             <div class="csa-banner-photo-col" style="text-align: center;">
               <div style="display: flex; gap: 16px; justify-content: center; align-items: center;">
-                <img src="assets/author/SALUCCI.Marco.png" alt="Marco Salucci" style="width: 130px; height: 130px; border-radius: 50%; object-fit: cover; border: 4px solid #fff; box-shadow: var(--csa-shadow-md);" />
-                <img src="assets/author/MUSICCO.Clara.png" alt="Clara Musicco" style="width: 130px; height: 130px; border-radius: 50%; object-fit: cover; border: 4px solid #fff; box-shadow: var(--csa-shadow-md);" />
+                <img loading="lazy" decoding="async" src="assets/editorial/portrait-salucci-marco.webp" alt="Marco Salucci" style="width: 130px; height: 130px; border-radius: 50%; object-fit: cover; border: 4px solid #fff; box-shadow: var(--csa-shadow-md);" />
+                <img loading="lazy" decoding="async" src="assets/editorial/portrait-musicco-clara.webp" alt="Clara Musicco" style="width: 130px; height: 130px; border-radius: 50%; object-fit: cover; border: 4px solid #fff; box-shadow: var(--csa-shadow-md);" />
               </div>
               <p style="margin-top: 14px; font-weight: 700; color: #1e293b; font-size: 1.05rem;">Marco Salucci &amp; Clara Musicco</p>
               <p style="font-size: 0.88rem; color: #64748b; margin-top: 2px;" data-i18n="brand.authorsRole">Gli autori di CSA Books 4 Kids</p>
@@ -618,10 +482,8 @@
   </footer>
 
   <!-- Scripts Runtime CSA 2.0 -->
-  <script src="assets/banner/banners.js?v=20261118"></script>
   <script src="data/runtime-data.js?v=20261212-4"></script>
-  <script src="config/campaign-christmas-2026.js?v=20261212-6"></script>
-  <script src="js/campaign.js?v=20261212"></script>
   <script src="js/app-2.0.js?v=20261212-4"></script>
+  <script src="js/editorial.js" defer></script>
 </body>
 </html>

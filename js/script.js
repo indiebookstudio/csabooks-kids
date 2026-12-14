@@ -3661,7 +3661,7 @@ function applyLanguage(lang) {
   const cantiereVol2Buy = document.getElementById('csa-cantiere-vol2-buy');
   if (cantiereVol2Buy) {
     const offers = {
-      it: ['https://www.amazon.it/dp/B0HRYHGF5K', 'Acquista su Amazon'],
+      it: ['https://www.amazon.it/dp/B0HPB2L59F', 'Acquista su Amazon'],
       en: ['https://www.amazon.com/dp/B0HRYHGF5K', 'Buy on Amazon'],
       fr: ['https://www.amazon.fr/dp/B0HSRVBBL6', 'Acheter sur Amazon'],
       es: ['https://www.amazon.es/dp/B0HVKTZ862', 'Comprar en Amazon']
