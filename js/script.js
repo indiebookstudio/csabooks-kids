@@ -1,7 +1,7 @@
 /**
  * CSA Books 4 Kids - Main Application Script
  * 14 Amazon Marketplaces with automatic country detection,
- * Multi-Language UI (flagcdn.com flags), secondary book language filter,
+ * Multi-Language UI (local flags), secondary book language filter,
  * uncropped full hero banner & Read Sample Viewer
  */
 
@@ -2818,8 +2818,7 @@ function initBonusFormEvents() {
         ? ['/api/send-bonus']
         : [
             '/api/send-bonus',
-            'https://csabooks-kids.vercel.app/api/send-bonus',
-            'https://csabooks-kids-saluccimarco-3318s-projects.vercel.app/api/send-bonus'
+            'https://csabooks-kids.vercel.app/api/send-bonus'
           ];
 
     let success = false;
@@ -3129,15 +3128,15 @@ function applyLanguage(lang) {
   const mobileFlag = document.getElementById('lang-mobile-selected-flag');
   const mobileCode = document.getElementById('lang-mobile-selected-code');
   const LANG_FLAGS = {
-    it: 'https://flagcdn.com/24x18/it.png',
-    en: 'https://flagcdn.com/24x18/gb.png',
-    de: 'https://flagcdn.com/24x18/de.png',
-    fr: 'https://flagcdn.com/24x18/fr.png',
-    es: 'https://flagcdn.com/24x18/es.png',
-    nl: 'https://flagcdn.com/24x18/nl.png',
-    pl: 'https://flagcdn.com/24x18/pl.png',
-    sv: 'https://flagcdn.com/24x18/se.png',
-    ja: 'https://flagcdn.com/24x18/jp.png'
+    it: 'assets/flags/it.svg',
+    en: 'assets/flags/gb.svg',
+    de: 'assets/flags/de.svg',
+    fr: 'assets/flags/fr.svg',
+    es: 'assets/flags/es.svg',
+    nl: 'assets/flags/nl.svg',
+    pl: 'assets/flags/pl.svg',
+    sv: 'assets/flags/se.svg',
+    ja: 'assets/flags/jp.svg'
   };
   const LANG_CODES = {
     it: 'IT', en: 'EN', de: 'DE', fr: 'FR', es: 'ES', nl: 'NL', pl: 'PL', sv: 'SE', ja: 'JP'
@@ -4233,7 +4232,7 @@ function renderBookCatalog(lang) {
       const isSelected = (key === marketKey);
       return `
         <div class="market-option ${isSelected ? 'selected' : ''}" data-market-key="${key}" role="option" aria-selected="${isSelected ? 'true' : 'false'}" onclick="selectBookMarket('${escapeJs(book.id)}', '${key}')">
-          <img src="https://flagcdn.com/24x18/${info.flagCode}.png" srcset="https://flagcdn.com/48x36/${info.flagCode}.png 2x" alt="" width="20" height="15" class="market-flag-img" loading="eager">
+          <img src="assets/flags/${info.flagCode}.svg" alt="" width="20" height="15" class="market-flag-img" loading="eager">
           <span class="market-option-name">${escapeHtml(info.name)}</span>
           ${isSelected ? '<span class="market-option-check"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span>' : ''}
         </div>
@@ -4278,7 +4277,7 @@ function renderBookCatalog(lang) {
                 aria-label="${escapeHtml(strings.selectStore)} - ${escapeHtml(book.title)}"
               >
                 <span class="market-trigger-content">
-                  <img src="https://flagcdn.com/24x18/${marketInfo.flagCode}.png" srcset="https://flagcdn.com/48x36/${marketInfo.flagCode}.png 2x" alt="" width="20" height="15" class="market-flag-img" loading="eager">
+                  <img src="assets/flags/${marketInfo.flagCode}.svg" alt="" width="20" height="15" class="market-flag-img" loading="eager">
                   <span class="market-selected-name">${escapeHtml(marketInfo.name)}</span>
                 </span>
                 <svg class="market-chevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -4455,7 +4454,7 @@ function renderCollectionsCatalog(lang) {
         const isSelected = (key === marketKey);
         return `
           <div class="market-option ${isSelected ? 'selected' : ''}" data-market-key="${key}" role="option" aria-selected="${isSelected ? 'true' : 'false'}" onclick="selectBookMarket('${escapeJs(book.id)}', '${key}')">
-            <img src="https://flagcdn.com/24x18/${info.flagCode}.png" srcset="https://flagcdn.com/48x36/${info.flagCode}.png 2x" alt="" width="20" height="15" class="market-flag-img" loading="eager">
+            <img src="assets/flags/${info.flagCode}.svg" alt="" width="20" height="15" class="market-flag-img" loading="eager">
             <span class="market-option-name">${escapeHtml(info.name)}</span>
             ${isSelected ? '<span class="market-option-check"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span>' : ''}
           </div>
@@ -4475,7 +4474,7 @@ function renderCollectionsCatalog(lang) {
                 aria-label="${escapeHtml(strings.selectStore)}: ${escapeHtml(marketInfo.name)}"
               >
                 <span class="market-trigger-content">
-                  <img src="https://flagcdn.com/24x18/${marketInfo.flagCode}.png" srcset="https://flagcdn.com/48x36/${marketInfo.flagCode}.png 2x" alt="" width="20" height="15" class="market-flag-img" loading="eager">
+                  <img src="assets/flags/${marketInfo.flagCode}.svg" alt="" width="20" height="15" class="market-flag-img" loading="eager">
                   <span class="market-selected-name">${escapeHtml(marketInfo.name)}</span>
                 </span>
                 <svg class="market-chevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -4616,8 +4615,8 @@ window.selectBookMarket = function(bookId, marketKey) {
       const flagImg = selectEl.querySelector('.market-flag-img');
       const nameSpan = selectEl.querySelector('.market-selected-name');
       if (flagImg) {
-        flagImg.src = `https://flagcdn.com/24x18/${marketInfo.flagCode}.png`;
-        flagImg.srcset = `https://flagcdn.com/48x36/${marketInfo.flagCode}.png 2x`;
+        flagImg.src = `assets/flags/${marketInfo.flagCode}.svg`;
+
         flagImg.alt = marketInfo.name;
       }
       if (nameSpan) {
@@ -4671,8 +4670,8 @@ window.selectBookMarket = function(bookId, marketKey) {
     const flagImg = selectEl.querySelector('.market-flag-img');
     const nameSpan = selectEl.querySelector('.market-selected-name');
     if (flagImg) {
-      flagImg.src = `https://flagcdn.com/24x18/${marketInfo.flagCode}.png`;
-      flagImg.srcset = `https://flagcdn.com/48x36/${marketInfo.flagCode}.png 2x`;
+      flagImg.src = `assets/flags/${marketInfo.flagCode}.svg`;
+
       flagImg.alt = marketInfo.name;
     }
     if (nameSpan) {
@@ -4719,7 +4718,7 @@ function renderFanoMarketSelector(lang) {
   if (triggerBtn) {
     triggerBtn.innerHTML = `
       <span class="market-trigger-content">
-        <img src="https://flagcdn.com/24x18/${marketInfo.flagCode}.png" srcset="https://flagcdn.com/48x36/${marketInfo.flagCode}.png 2x" alt="${escapeHtml(marketInfo.name)}" width="20" height="15" class="market-flag-img" loading="eager">
+        <img src="assets/flags/${marketInfo.flagCode}.svg" alt="${escapeHtml(marketInfo.name)}" width="20" height="15" class="market-flag-img" loading="eager">
         <span class="market-selected-name">${escapeHtml(marketInfo.name)}</span>
       </span>
       <svg class="market-chevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -4741,7 +4740,7 @@ function renderFanoMarketSelector(lang) {
           aria-selected="${isSelected ? 'true' : 'false'}"
           onclick="selectBookMarket('fano', '${key}')"
         >
-          <img src="https://flagcdn.com/24x18/${info.flagCode}.png" srcset="https://flagcdn.com/48x36/${info.flagCode}.png 2x" alt="" width="20" height="15" class="market-flag-img">
+          <img src="assets/flags/${info.flagCode}.svg" alt="" width="20" height="15" class="market-flag-img">
           <span class="market-option-name">${escapeHtml(info.name)}</span>
           ${isSelected ? '<span class="market-option-check"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span>' : ''}
         </div>
@@ -4865,7 +4864,7 @@ function buildModalAmazonAction(book, marketKey, lang) {
     const isSelected = (key === marketKey);
     return `
       <div class="market-option ${isSelected ? 'selected' : ''}" data-market-key="${key}" role="option" aria-selected="${isSelected ? 'true' : 'false'}" onclick="selectBookMarket('${escapeJs(book.id)}', '${key}')">
-        <img src="https://flagcdn.com/24x18/${info.flagCode}.png" srcset="https://flagcdn.com/48x36/${info.flagCode}.png 2x" alt="" width="20" height="15" class="market-flag-img" loading="eager">
+        <img src="assets/flags/${info.flagCode}.svg" alt="" width="20" height="15" class="market-flag-img" loading="eager">
         <span class="market-option-name">${escapeHtml(info.name)}</span>
         ${isSelected ? '<span class="market-option-check"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span>' : ''}
       </div>
@@ -4883,7 +4882,7 @@ function buildModalAmazonAction(book, marketKey, lang) {
           aria-expanded="false" 
         >
           <span class="market-trigger-content">
-            <img src="https://flagcdn.com/24x18/${marketInfo.flagCode}.png" srcset="https://flagcdn.com/48x36/${marketInfo.flagCode}.png 2x" alt="" width="20" height="15" class="market-flag-img" loading="eager">
+            <img src="assets/flags/${marketInfo.flagCode}.svg" alt="" width="20" height="15" class="market-flag-img" loading="eager">
             <span class="market-selected-name">${escapeHtml(marketInfo.name)}</span>
           </span>
           <svg class="market-chevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">

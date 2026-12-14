@@ -1,14 +1,6 @@
 <!DOCTYPE html>
 <html lang="it">
 <head>
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-FWGT28FQGF"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-FWGT28FQGF');
-  </script>
 
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -103,39 +95,39 @@
           <!-- Desktop: Fila di Bandiere FlagCDN -->
           <div class="lang-switcher lang-switcher-desktop" role="group" aria-label="Language Selector">
             <button type="button" class="lang-btn" data-lang="en" onclick="setLanguage('en')" aria-pressed="false" title="English">
-              <img src="https://flagcdn.com/24x18/gb.png" srcset="https://flagcdn.com/48x36/gb.png 2x" width="18" height="13" alt="English" class="lang-flag-img" loading="eager">
+              <img src="assets/flags/gb.svg" width="18" height="13" alt="English" class="lang-flag-img" loading="eager">
               <span class="lang-code">EN</span>
             </button>
             <button type="button" class="lang-btn active" data-lang="it" onclick="setLanguage('it')" aria-pressed="true" title="Italiano">
-              <img src="https://flagcdn.com/24x18/it.png" srcset="https://flagcdn.com/48x36/it.png 2x" width="18" height="13" alt="Italiano" class="lang-flag-img" loading="eager">
+              <img src="assets/flags/it.svg" width="18" height="13" alt="Italiano" class="lang-flag-img" loading="eager">
               <span class="lang-code">IT</span>
             </button>
             <button type="button" class="lang-btn" data-lang="de" onclick="setLanguage('de')" aria-pressed="false" title="Deutsch">
-              <img src="https://flagcdn.com/24x18/de.png" srcset="https://flagcdn.com/48x36/de.png 2x" width="18" height="13" alt="Deutsch" class="lang-flag-img" loading="eager">
+              <img src="assets/flags/de.svg" width="18" height="13" alt="Deutsch" class="lang-flag-img" loading="eager">
               <span class="lang-code">DE</span>
             </button>
             <button type="button" class="lang-btn" data-lang="fr" onclick="setLanguage('fr')" aria-pressed="false" title="Français">
-              <img src="https://flagcdn.com/24x18/fr.png" srcset="https://flagcdn.com/48x36/fr.png 2x" width="18" height="13" alt="Français" class="lang-flag-img" loading="eager">
+              <img src="assets/flags/fr.svg" width="18" height="13" alt="Français" class="lang-flag-img" loading="eager">
               <span class="lang-code">FR</span>
             </button>
             <button type="button" class="lang-btn" data-lang="es" onclick="setLanguage('es')" aria-pressed="false" title="Español">
-              <img src="https://flagcdn.com/24x18/es.png" srcset="https://flagcdn.com/48x36/es.png 2x" width="18" height="13" alt="Español" class="lang-flag-img" loading="eager">
+              <img src="assets/flags/es.svg" width="18" height="13" alt="Español" class="lang-flag-img" loading="eager">
               <span class="lang-code">ES</span>
             </button>
             <button type="button" class="lang-btn" data-lang="nl" onclick="setLanguage('nl')" aria-pressed="false" title="Nederlands">
-              <img src="https://flagcdn.com/24x18/nl.png" srcset="https://flagcdn.com/48x36/nl.png 2x" width="18" height="13" alt="Nederlands" class="lang-flag-img" loading="eager">
+              <img src="assets/flags/nl.svg" width="18" height="13" alt="Nederlands" class="lang-flag-img" loading="eager">
               <span class="lang-code">NL</span>
             </button>
             <button type="button" class="lang-btn" data-lang="pl" onclick="setLanguage('pl')" aria-pressed="false" title="Polski">
-              <img src="https://flagcdn.com/24x18/pl.png" srcset="https://flagcdn.com/48x36/pl.png 2x" width="18" height="13" alt="Polski" class="lang-flag-img" loading="eager">
+              <img src="assets/flags/pl.svg" width="18" height="13" alt="Polski" class="lang-flag-img" loading="eager">
               <span class="lang-code">PL</span>
             </button>
             <button type="button" class="lang-btn" data-lang="sv" onclick="setLanguage('sv')" aria-pressed="false" title="Svenska">
-              <img src="https://flagcdn.com/24x18/se.png" srcset="https://flagcdn.com/48x36/se.png 2x" width="18" height="13" alt="Svenska" class="lang-flag-img" loading="eager">
+              <img src="assets/flags/se.svg" width="18" height="13" alt="Svenska" class="lang-flag-img" loading="eager">
               <span class="lang-code">SE</span>
             </button>
             <button type="button" class="lang-btn" data-lang="ja" onclick="setLanguage('ja')" aria-pressed="false" title="日本語">
-              <img src="https://flagcdn.com/24x18/jp.png" srcset="https://flagcdn.com/48x36/jp.png 2x" width="18" height="13" alt="日本語" class="lang-flag-img" loading="eager">
+              <img src="assets/flags/jp.svg" width="18" height="13" alt="日本語" class="lang-flag-img" loading="eager">
               <span class="lang-code">JP</span>
             </button>
           </div>
@@ -143,7 +135,7 @@
           <!-- Mobile: Dropdown Compatto Elegante -->
           <div class="lang-mobile-select" id="lang-mobile-select">
             <button type="button" class="lang-mobile-trigger" id="lang-mobile-trigger" aria-haspopup="listbox" aria-expanded="false" aria-label="Seleziona Lingua">
-              <img src="https://flagcdn.com/24x18/it.png" alt="IT" class="lang-mobile-flag" id="lang-mobile-selected-flag">
+              <img src="assets/flags/it.svg" alt="IT" class="lang-mobile-flag" id="lang-mobile-selected-flag">
               <span class="lang-mobile-code" id="lang-mobile-selected-code">IT</span>
               <svg class="lang-mobile-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <polyline points="6 9 12 15 18 9"></polyline>
@@ -151,47 +143,47 @@
             </button>
             <div class="lang-mobile-dropdown" id="lang-mobile-dropdown" role="listbox">
               <button type="button" class="lang-mobile-item lang-btn active" data-lang="it" role="option" onclick="setLanguage('it')">
-                <img src="https://flagcdn.com/24x18/it.png" alt="Italiano" class="lang-flag-img">
+                <img src="assets/flags/it.svg" alt="Italiano" class="lang-flag-img">
                 <span class="lang-mobile-name">Italiano</span>
                 <span class="lang-mobile-short">IT</span>
               </button>
               <button type="button" class="lang-mobile-item lang-btn" data-lang="en" role="option" onclick="setLanguage('en')">
-                <img src="https://flagcdn.com/24x18/gb.png" alt="English" class="lang-flag-img">
+                <img src="assets/flags/gb.svg" alt="English" class="lang-flag-img">
                 <span class="lang-mobile-name">English</span>
                 <span class="lang-mobile-short">EN</span>
               </button>
               <button type="button" class="lang-mobile-item lang-btn" data-lang="de" role="option" onclick="setLanguage('de')">
-                <img src="https://flagcdn.com/24x18/de.png" alt="Deutsch" class="lang-flag-img">
+                <img src="assets/flags/de.svg" alt="Deutsch" class="lang-flag-img">
                 <span class="lang-mobile-name">Deutsch</span>
                 <span class="lang-mobile-short">DE</span>
               </button>
               <button type="button" class="lang-mobile-item lang-btn" data-lang="fr" role="option" onclick="setLanguage('fr')">
-                <img src="https://flagcdn.com/24x18/fr.png" alt="Français" class="lang-flag-img">
+                <img src="assets/flags/fr.svg" alt="Français" class="lang-flag-img">
                 <span class="lang-mobile-name">Français</span>
                 <span class="lang-mobile-short">FR</span>
               </button>
               <button type="button" class="lang-mobile-item lang-btn" data-lang="es" role="option" onclick="setLanguage('es')">
-                <img src="https://flagcdn.com/24x18/es.png" alt="Español" class="lang-flag-img">
+                <img src="assets/flags/es.svg" alt="Español" class="lang-flag-img">
                 <span class="lang-mobile-name">Español</span>
                 <span class="lang-mobile-short">ES</span>
               </button>
               <button type="button" class="lang-mobile-item lang-btn" data-lang="nl" role="option" onclick="setLanguage('nl')">
-                <img src="https://flagcdn.com/24x18/nl.png" alt="Nederlands" class="lang-flag-img">
+                <img src="assets/flags/nl.svg" alt="Nederlands" class="lang-flag-img">
                 <span class="lang-mobile-name">Nederlands</span>
                 <span class="lang-mobile-short">NL</span>
               </button>
               <button type="button" class="lang-mobile-item lang-btn" data-lang="pl" role="option" onclick="setLanguage('pl')">
-                <img src="https://flagcdn.com/24x18/pl.png" alt="Polski" class="lang-flag-img">
+                <img src="assets/flags/pl.svg" alt="Polski" class="lang-flag-img">
                 <span class="lang-mobile-name">Polski</span>
                 <span class="lang-mobile-short">PL</span>
               </button>
               <button type="button" class="lang-mobile-item lang-btn" data-lang="sv" role="option" onclick="setLanguage('sv')">
-                <img src="https://flagcdn.com/24x18/se.png" alt="Svenska" class="lang-flag-img">
+                <img src="assets/flags/se.svg" alt="Svenska" class="lang-flag-img">
                 <span class="lang-mobile-name">Svenska</span>
                 <span class="lang-mobile-short">SE</span>
               </button>
               <button type="button" class="lang-mobile-item lang-btn" data-lang="ja" role="option" onclick="setLanguage('ja')">
-                <img src="https://flagcdn.com/24x18/jp.png" alt="日本語" class="lang-flag-img">
+                <img src="assets/flags/jp.svg" alt="日本語" class="lang-flag-img">
                 <span class="lang-mobile-name">日本語</span>
                 <span class="lang-mobile-short">JP</span>
               </button>
@@ -452,6 +444,6 @@
 
   <!-- Scripts Funzionali e Multilingua -->
   <script src="js/books.js?v=20261206-v1"></script>
-  <script src="js/script.js?v=20261212"></script>
+  <script src="js/script.js?v=20261214-local-assets"></script>
 </body>
 </html>

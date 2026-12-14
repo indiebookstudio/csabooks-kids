@@ -691,7 +691,6 @@
             ? ['/api/send-otto-key', 'https://csabooks-kids.vercel.app/api/send-otto-key', '/api/send-bonus']
             : [
                 'https://csabooks-kids.vercel.app/api/send-otto-key',
-                'https://csabooks-kids-saluccimarco-3318s-projects.vercel.app/api/send-otto-key',
                 '/api/send-otto-key',
                 '/api/send-bonus'
               ];

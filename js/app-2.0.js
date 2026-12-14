@@ -231,15 +231,15 @@
 
     // Update custom mobile trigger flag and code
     const flagMap = {
-      it: 'https://flagcdn.com/24x18/it.png',
-      en: 'https://flagcdn.com/24x18/gb.png',
-      de: 'https://flagcdn.com/24x18/de.png',
-      fr: 'https://flagcdn.com/24x18/fr.png',
-      es: 'https://flagcdn.com/24x18/es.png',
-      nl: 'https://flagcdn.com/24x18/nl.png',
-      pl: 'https://flagcdn.com/24x18/pl.png',
-      se: 'https://flagcdn.com/24x18/se.png',
-      jp: 'https://flagcdn.com/24x18/jp.png'
+      it: 'assets/flags/it.svg',
+      en: 'assets/flags/gb.svg',
+      de: 'assets/flags/de.svg',
+      fr: 'assets/flags/fr.svg',
+      es: 'assets/flags/es.svg',
+      nl: 'assets/flags/nl.svg',
+      pl: 'assets/flags/pl.svg',
+      se: 'assets/flags/se.svg',
+      jp: 'assets/flags/jp.svg'
     };
     const mobileFlag = document.getElementById('lang-mobile-flag');
     const mobileCode = document.getElementById('lang-mobile-code');
@@ -369,7 +369,7 @@
     const showFlag = () => {
       const code = amazonMarketFlags.get(select.value);
       flag.hidden = !code;
-      if (code) flag.src = 'https://flagcdn.com/24x18/' + code + '.png';
+      if (code) flag.src = 'assets/flags/' + code + '.svg';
     };
     for (const { domain } of amazonMarketplaces) {
       const option = document.createElement('option');
@@ -425,7 +425,7 @@
       return `
         <button type="button" class="csa-lang-pill" data-card-edition="${k}" aria-pressed="${k === selected}"
           aria-label="${languageName}" title="${languageName}" onclick="window.selectCardEdition(this)">
-          <img src="https://flagcdn.com/24x18/${flagCode}.png" srcset="https://flagcdn.com/48x36/${flagCode}.png 2x" width="15" height="11" alt="" class="csa-pill-flag">
+          <img src="assets/flags/${flagCode}.svg" width="15" height="11" alt="" class="csa-pill-flag">
           <span>${codeLabel}</span>
         </button>
       `;
@@ -698,7 +698,7 @@
               const edLabel = ed.languageName || k.toUpperCase();
               return `
                 <button type="button" class="csa-edition-pill ${isSelected ? 'active' : ''}" onclick="window.switchModalEdition('${k}')">
-                  <img src="https://flagcdn.com/24x18/${flagCode}.png" srcset="https://flagcdn.com/48x36/${flagCode}.png 2x" width="16" height="12" alt="" class="csa-pill-flag">
+                  <img src="assets/flags/${flagCode}.svg" width="16" height="12" alt="" class="csa-pill-flag">
                   <span>${edLabel}${isComing ? ` (${t('featured.comingSoon')})` : ''}</span>
                 </button>
               `;
@@ -715,7 +715,7 @@
         <div class="csa-modal-edition-selector single-edition">
           <span class="csa-modal-edition-label">${t('modal.editionSelect')}</span>
           <span class="csa-edition-badge single">
-            <img src="https://flagcdn.com/24x18/${flagCode}.png" srcset="https://flagcdn.com/48x36/${flagCode}.png 2x" width="16" height="12" alt="" class="csa-pill-flag">
+            <img src="assets/flags/${flagCode}.svg" width="16" height="12" alt="" class="csa-pill-flag">
             <span>${edName}</span>
           </span>
         </div>
@@ -1158,7 +1158,7 @@
   function renderItalianEdition() {
     return `<div class="csa-card-languages">
       <span class="csa-lang-label">${t('catalog.availableEditions')}</span>
-      <span class="csa-edition-badge single"><img src="https://flagcdn.com/24x18/it.png" width="15" height="11" alt=""> Italiano</span>
+      <span class="csa-edition-badge single"><img src="assets/flags/it.svg" width="15" height="11" alt=""> Italiano</span>
     </div>`;
   }
 
