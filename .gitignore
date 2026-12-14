@@ -10,6 +10,7 @@ node_modules/
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+/debug.log
 
 # Vercel
 .vercel
@@ -18,5 +19,5 @@ yarn-error.log*
 .DS_Store
 Thumbs.db
 
-# Reference artwork used only by the loopback preview
+# Local animation source files and drafts
 /assets/editorial/feltling-local/

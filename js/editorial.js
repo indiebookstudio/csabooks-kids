@@ -1,27 +1,9 @@
 /* Home character motion and the construction illustration gallery. */
 (() => {
   const stage = document.querySelector('.stage-home');
-  const isLocalPreview = location.protocol === 'file:' ||
-    ['127.0.0.1', 'localhost', '[::1]'].includes(location.hostname);
   if (stage) {
-    const art = stage.querySelector('.stage-art');
-    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-    const hovers = matchMedia('(hover: hover) and (pointer: fine)');
-    const prop = art.querySelector('.stage-prop');
-    stage.addEventListener('pointermove', event => {
-      if (stage.classList.contains('has-feltling') || reduced.matches ||
-          !hovers.matches || event.pointerType !== 'mouse') return;
-      const bounds = stage.getBoundingClientRect();
-      prop.style.setProperty('--look-x', `${(event.clientX - bounds.left) / bounds.width * 38 - 19}px`);
-      prop.style.setProperty('--look-y', `${(event.clientY - bounds.top) / bounds.height * 22 - 11}px`);
-    }, { passive: true });
-    const resetProp = () => {
-      prop.style.removeProperty('--look-x');
-      prop.style.removeProperty('--look-y');
-    };
-    stage.addEventListener('pointerleave', resetProp);
-    reduced.addEventListener('change', resetProp);
-    if (isLocalPreview) initFeltling(stage, art, reduced, hovers);
+    initFeltling(stage, stage.querySelector('.stage-art'),
+      matchMedia('(prefers-reduced-motion: reduce)'), matchMedia('(hover: hover) and (pointer: fine)'));
   }
 
   const gallery = document.querySelector('[data-gallery]');
@@ -117,13 +99,6 @@
   }
 
   function initFeltling(stage, art, reduced, hovers) {
-    const base = 'assets/editorial/feltling-local/';
-    const state = { active: false };
-    const poster = new Image(1280, 720);
-    poster.alt = '';
-    poster.className = 'feltling-poster';
-    poster.src = base + 'poster.webp';
-
     const video = document.createElement('video');
     video.className = 'feltling-video';
     video.muted = true;
@@ -137,7 +112,7 @@
     function loadVideo() {
       if (video.hasAttribute('src')) return;
       video.preload = 'auto';
-      video.src = base + 'rotazione.mp4';
+      video.src = 'assets/editorial/feltling/rotazione.mp4';
     }
 
     function seek() {
@@ -153,7 +128,7 @@
     video.addEventListener('ended', () => art.classList.remove('feltling-playing'));
 
     stage.addEventListener('pointermove', (event) => {
-      if (!state.active || reduced.matches || !hovers.matches || event.pointerType !== 'mouse') return;
+      if (reduced.matches || !hovers.matches || event.pointerType !== 'mouse') return;
       loadVideo();
       const lastX = previousX;
       previousX = event.clientX;
@@ -171,7 +146,7 @@
     art.addEventListener('pointerup', (event) => {
       const origin = touchOrigin;
       touchOrigin = null;
-      if (!origin || !state.active || event.pointerType !== 'touch' || reduced.matches) return;
+      if (!origin || event.pointerType !== 'touch' || reduced.matches) return;
       if (Math.hypot(event.clientX - origin[0], event.clientY - origin[1]) > 10) return;
       loadVideo();
       if (video.ended) video.currentTime = 0;
@@ -182,19 +157,14 @@
       if (reduced.matches) {
         video.pause();
         art.classList.remove('feltling-playing');
-      } else if (state.active && hovers.matches && video.readyState >= 2) {
+      } else if (hovers.matches && video.readyState >= 2) {
         art.classList.add('feltling-playing');
       }
     };
     reduced.addEventListener('change', updateMotion);
     hovers.addEventListener('change', updateMotion);
 
-    poster.decode().then(() => {
-      state.active = true;
-      art.append(poster, video);
-      stage.classList.add('has-feltling');
-      updateMotion();
-    }).catch(() => {});
+    art.append(video);
   }
 
 })();
