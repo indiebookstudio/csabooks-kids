@@ -97,18 +97,20 @@
     const menu=q('#nav-links');if(menu) menu.classList.remove('open');
     const toggle=q('#menu-toggle');if(toggle){toggle.setAttribute('aria-expanded','false');toggle.setAttribute('aria-label',L('nav.openMenu'));}
   }
-  function isUnlocked(){try{return localStorage.getItem('otto_unlocked')==='true';}catch(_){return false;}}
-  function setUnlocked(v){try{if(v)localStorage.setItem('otto_unlocked','true');else localStorage.removeItem('otto_unlocked');}catch(_){}}
+  function isUnlocked(){try{return sessionStorage.getItem('otto_unlocked')==='true';}catch(_){return false;}}
+  function setUnlocked(v){try{if(v)sessionStorage.setItem('otto_unlocked','true');else sessionStorage.removeItem('otto_unlocked');}catch(_){}}
   function setNav(){
     const skip = q('.skip-link'); if(skip) skip.textContent = L('nav.skipToContent');
     const brand = q('.brand-link'); if(brand) brand.setAttribute('aria-label', L('nav.goHome'));
-    const toggle = q('#menu-toggle'); if(toggle) toggle.setAttribute('aria-label', toggle.getAttribute('aria-expanded') === 'true' ? L('nav.closeMenu') : L('nav.openMenu'));
+    const toggle = q('#menu-toggle'); if(toggle) toggle.hidden = !isUnlocked();
+    document.body.classList.toggle('otto-locked', !isUnlocked());
+    if(toggle) toggle.setAttribute('aria-label', toggle.getAttribute('aria-expanded') === 'true' ? L('nav.closeMenu') : L('nav.openMenu'));
     const navEl = q('#nav-links'); if(navEl) navEl.setAttribute('aria-label', L('nav.mainNav'));
 
     const current = page();
     const items = [['inizio', L('nav.home')], ['bonus', L('nav.bonus')], ['fonti', L('nav.sources')]];
     let links = items.map(([p, label]) => `<a class="nav-link ${current === p || (current === 'bonus-dettaglio' && p === 'bonus') || (current === 'fonte' && p === 'fonti') ? 'active' : ''}" href="${url(p)}" data-internal="${p}" ${current === p ? 'aria-current="page"' : ''}>${esc(label)}</a>`).join('');
-    q('#nav-links').innerHTML = links;
+    q('#nav-links').innerHTML = isUnlocked() ? links + `<a class="nav-key-badge" href="${url('accesso')}" data-internal="accesso">${esc(L('access.headerKeyBtn'))}</a>` : '';
 
     const bar = `<div class="locale-pill-bar" role="group" aria-label="${esc(L('footer.lang'))}">
       ${allLanguages.filter(l => (config?.enabledLocales || ['it', 'en', 'fr', 'es']).includes(l.code)).map(l => `
@@ -490,7 +492,7 @@
       en: `
         <p><strong>Information for adults / parents under EU Regulation 2016/679 (GDPR)</strong></p>
         <h3>1. Purpose of the Service (Secret Key Delivery)</h3>
-        <p>The email address entered is used solely to deliver the requested universal key («OTTO») to access educational resources for the book <em>Einstein, You Missed This!</em>. Legal basis: performance of a requested measure (art. 6, para. 1, letter b, GDPR).</p>
+        <p>The email address entered is used solely to deliver the requested universal key to access educational resources for the book <em>Einstein, You Missed This!</em>. Legal basis: performance of a requested measure (art. 6, para. 1, letter b, GDPR).</p>
         <h3>2. Optional Newsletter Subscription</h3>
         <p>The promotional consent box is optional and non-binding. If checked, it allows updates about new books, free educational activities, and editorial news (art. 6, para. 1, letter a, GDPR). Consent can be withdrawn at any time by writing to <a href="mailto:csabooks.kids@gmail.com" class="privacy-link">csabooks.kids@gmail.com</a>.</p>
         <h3>3. Protection of Minors</h3>
@@ -503,7 +505,7 @@
       fr: `
         <p><strong>Informations destinées aux adultes / parents conformément au Règlement UE 2016/679 (RGPD)</strong></p>
         <h3>1. Finalité du Service (Envoi de la Clé Secrète)</h3>
-        <p>L'adresse e-mail saisie est utilisée uniquement pour envoyer la clé universelle demandée (« OTTO ») afin d'accéder aux ressources éducatives du livre <em>Einstein, tu as manqué ça !</em>. La base juridique est l'exécution d'une mesure demandée par la personne concernée (art. 6, par. 1, point b, RGPD).</p>
+        <p>L'adresse e-mail saisie est utilisée uniquement pour envoyer la clé universelle demandée afin d'accéder aux ressources éducatives du livre <em>Einstein, tu as manqué ça !</em>. La base juridique est l'exécution d'une mesure demandée par la personne concernée (art. 6, par. 1, point b, RGPD).</p>
         <h3>2. Inscription Facultative aux Nouveautés Éditoriales</h3>
         <p>La case de consentement promotionnel est entièrement facultative et non contraignante. Si elle est cochée, elle permet l'envoi d'actualités sur les nouveaux livres, les activités éducatives gratuites et les initiatives éditoriales (art. 6, par. 1, point a, RGPD). Le consentement peut être retiré à tout moment en écrivant à <a href="mailto:csabooks.kids@gmail.com" class="privacy-link">csabooks.kids@gmail.com</a>.</p>
         <h3>3. Protection des Mineurs</h3>
@@ -516,7 +518,7 @@
       es: `
         <p><strong>Información para adultos / padres conforme al Reglamento UE 2016/679 (RGPD)</strong></p>
         <h3>1. Finalidad del Servicio (Envío de la Llave Secreta)</h3>
-        <p>La dirección de correo electrónico introducida se utiliza únicamente para enviar la llave universal solicitada (« OTTO ») para acceder a los recursos educativos del libro <em>¡Einstein, esta te la perdiste!</em>. La base jurídica es la ejecución de una medida solicitada por el interesado (art. 6, apdo. 1, letra b, RGPD).</p>
+        <p>La dirección de correo electrónico introducida se utiliza únicamente para enviar la llave universal solicitada para acceder a los recursos educativos del libro <em>¡Einstein, esta te la perdiste!</em>. La base jurídica es la ejecución de una medida solicitada por el interesado (art. 6, apdo. 1, letra b, RGPD).</p>
         <h3>2. Suscripción Opcional a las Novedades Editoriales</h3>
         <p>La casilla de consentimiento promocional es completamente voluntaria y no vinculante. Si se marca, permite el envío de actualizaciones sobre nuevos libros, actividades educativas gratuitas e iniciativas editoriales (art. 6, apdo. 1, letra a, RGPD). El consentimiento puede revocarse en cualquier momento escribiendo a <a href="mailto:csabooks.kids@gmail.com" class="privacy-link">csabooks.kids@gmail.com</a>.</p>
         <h3>3. Protección de Menores</h3>
@@ -529,7 +531,7 @@
       it: `
         <p><strong>Informativa per gli adulti / genitori ex Regolamento UE 2016/679 (GDPR)</strong></p>
         <h3>1. Finalità del Servizio (Invio Chiave Segreta)</h3>
-        <p>L'indirizzo email inserito viene utilizzato unicamente per inviare la chiave universale richiesta («OTTO») per accedere alle risorse didattiche del libro <em>Einstein, questa te la sei persa!</em>. La base giuridica è l'esecuzione di una misura richiesta dall'interessato (art. 6, par. 1, lett. b, GDPR).</p>
+        <p>L'indirizzo email inserito viene utilizzato unicamente per inviare la chiave universale richiesta per accedere alle risorse didattiche del libro <em>Einstein, questa te la sei persa!</em>. La base giuridica è l'esecuzione di una misura richiesta dall'interessato (art. 6, par. 1, lett. b, GDPR).</p>
         <h3>2. Iscrizione Facoltativa alle Novità Editoriali</h3>
         <p>La casella di consenso promozionale è completamente facoltativa e non vincolante. Se selezionata, consente l'invio di aggiornamenti su nuovi libri, attività didattiche e iniziative editoriali gratuite (art. 6, par. 1, lett. a, GDPR). Il consenso può essere revocato in ogni momento scrivendo a <a href="mailto:csabooks.kids@gmail.com" class="privacy-link">csabooks.kids@gmail.com</a>.</p>
         <h3>3. Protezione dei Minori</h3>
@@ -550,7 +552,7 @@
               <div class="access-otto-glow"></div>
               <picture>
                 <source srcset="${ottoWebp}" type="image/webp">
-                <img src="${ottoPng}" alt="Otto con la chiave dorata" class="access-otto-img" width="260" height="325" loading="eager">
+                <img src="${ottoPng}" alt="" class="access-otto-img" width="260" height="325" loading="eager">
               </picture>
             </div>
             <span class="access-badge">${esc(L('access.badge'))}</span>
@@ -563,14 +565,13 @@
           <div class="access-grid">
             <!-- Percorso 1: Hai già la chiave? -->
             <article class="access-card access-card-primary">
-              <span class="access-card-tag">🔑 ${esc(L('access.path1Title'))}</span>
               <h2>${esc(L('access.path1Title'))}</h2>
               <p class="access-card-text">${esc(L('access.path1Text'))}</p>
               <form class="access-form" id="form-enter-key" novalidate>
                 <div class="access-field">
                   <label class="access-label" for="input-secret-key">${esc(L('access.path1Label'))}</label>
                   <div class="access-input-wrap">
-                    <input type="text" id="input-secret-key" class="access-input access-input-key" placeholder="${esc(L('access.path1Placeholder'))}" autocomplete="off" spellcheck="false" required maxlength="12">
+                    <input type="password" id="input-secret-key" class="access-input access-input-key" placeholder="${esc(L('access.path1Placeholder'))}" autocomplete="current-password" autocapitalize="characters" spellcheck="false" required maxlength="12">
                   </div>
                 </div>
                 <div id="key-feedback" class="access-feedback" role="alert"></div>
@@ -582,7 +583,6 @@
 
             <!-- Percorso 2: Non conosci ancora la chiave? -->
             <article class="access-card">
-              <span class="access-card-tag">✉ ${esc(L('access.path2Title'))}</span>
               <h2>${esc(L('access.path2Title'))}</h2>
               <p class="access-card-text">${esc(L('access.path2Text'))}</p>
               <form class="access-form" id="form-request-key" novalidate>
@@ -648,7 +648,8 @@
           keyFeedback.innerHTML = `✦ <strong>${esc(L('access.path1Success'))}</strong>`;
           setUnlocked(true);
           setTimeout(() => {
-            route('inizio');
+            const destination = page();
+            route(destination === 'accesso' ? 'inizio' : destination, {id:pageId('id'), sc:pageId('sc')});
           }, 400);
         } else {
           inputKey.classList.add('shake');
@@ -788,7 +789,7 @@
     if(!unlocked || p==='accesso'){
       app.innerHTML = renderAccess(unlocked);
       attachAccessEvents();
-      document.title = esc(L('access.title')) + ' | ' + currentBookTitle();
+      document.title = L('access.title') + ' | ' + currentBookTitle();
       document.documentElement.lang = language;
       return;
     }
