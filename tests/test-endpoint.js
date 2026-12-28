@@ -7,6 +7,7 @@
 
 import handler from '../api/send-bonus.js';
 import ottoHandler from '../api/send-otto-key.js';
+import catalog from '../data/books.json' with { type: 'json' };
 
 let passed = 0;
 let failed = 0;
@@ -460,6 +461,95 @@ async function runTests() {
       assert(res.status === 200, 'Status should be 200 OK after fallback retry');
       assert(callCount === 2, 'Should attempt 2 calls (initial + fallback)');
       assert(usedSenders[1] === 'csabooks.kids@gmail.com', 'Fallback sender must be csabooks.kids@gmail.com');
+    } finally {
+      globalThis.fetch = originalFetch;
+    }
+  }
+
+  console.log('\n--- 15. Direct review links in localized Brevo messages ---');
+  {
+    const labels = {
+      it: 'Lascia una recensione su Amazon',
+      en: 'Write a review on Amazon',
+      fr: 'Donner mon avis sur Amazon',
+      es: 'Escribir una reseña en Amazon'
+    };
+    const originalFetch = globalThis.fetch;
+    const calls = [];
+    globalThis.fetch = async (url, options) => {
+      calls.push({ url, body: JSON.parse(options.body) });
+      return Response.json({ messageId: 'review-test' }, { status: 201 });
+    };
+
+    async function requestEmail(bookId, lang, country = '', fallback = false) {
+      const isOtto = bookId === 'einstein';
+      const directKey = isOtto && !fallback;
+      const payload = {
+        email: 'parent@example.org', lang,
+        ...(isOtto ? { marketingConsent: false } : {
+          firstName: 'Alex', lastName: 'Rossi', volume: bookId.slice(-1), consent: true
+        }),
+        ...(fallback && { action: 'otto-key' })
+      };
+      const req = new Request('http://localhost/api/' + (directKey ? 'send-otto-key' : 'send-bonus'), {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'x-forwarded-for': '192.0.2.' + (calls.length + 1),
+          'x-vercel-ip-country': country
+        },
+        body: JSON.stringify(payload)
+      });
+      const before = calls.length;
+      const response = await (directKey ? ottoHandler : handler)(req);
+      assert(response.status === 200 && calls.length === before + 1 &&
+        calls[before].url === 'https://api.brevo.com/v3/smtp/email',
+        `${bookId} ${lang} ${country} sends exactly one transactional message`);
+      return calls[before].body;
+    }
+
+    try {
+      for (const id of ['csa-vol1', 'csa-vol2', 'einstein']) {
+        const editions = catalog.books.find(book => book.id === id).editions;
+        for (const [lang, edition] of Object.entries(editions)) {
+          if (!edition.available || edition.comingSoon) continue;
+          const { htmlContent: html, textContent: text, attachment } = await requestEmail(id, lang);
+          const url = `https://www.amazon.${lang === 'en' ? 'com' : lang}/review/create-review?asin=${edition.asin}`;
+          const description = id + ' ' + lang;
+          const buttons = [...html.matchAll(/<a href="([^"]*\/review\/create-review[^"]*)"[^>]*>([^<]*)<\/a>/g)];
+          assert(buttons.length === 1 && buttons[0][1] === url && buttons[0][2] === labels[lang] &&
+            buttons[0][0].includes('#ff981c'), description + ' has one localized orange paperback review button');
+          assert(html.includes('>' + url + '</div>') && text.includes(labels[lang] + '\n' + url),
+            description + ' has matching copyable and plain-text URLs');
+          if (id === 'einstein') {
+            const portal = `https://csabookskids.com/accesso/4dcbbaee2e69a278e4e59eab50430ccc/?lang=${lang}`;
+            assert(!attachment && html.includes('href="' + portal + '"') && text.includes(portal) &&
+              text.includes('OTTO') && text.indexOf(portal) < text.indexOf(url) &&
+              html.lastIndexOf(portal) < html.indexOf(url), description + ' provides the key and portal before the review');
+          } else {
+            const volume = id.slice(-1);
+            const cover = `/books/${id}/${lang}/cover.png`;
+            assert(attachment.length === 1 && attachment[0].url.endsWith(
+              `/Bundle.Volume.${volume}/${lang.toUpperCase()}/Bonus/Bonus.CSA.Vol.${volume}.pdf`) &&
+              html.includes(cover) && html.indexOf(cover) < html.indexOf(url) && html.indexOf(url) < html.indexOf('catalogo.html'),
+              description + ' keeps the correct PDF and places the review between cover and catalog');
+          }
+        }
+      }
+
+      const fallback = await requestEmail('einstein', 'en-GB', 'GB', true);
+      assert(fallback.textContent.includes('OTTO') &&
+        fallback.htmlContent.includes('https://www.amazon.co.uk/review/create-review?asin=B0HPG9WFSR'),
+        'Otto fallback through send-bonus retains the key and regional English review link');
+      const canada = await requestEmail('csa-vol2', 'en', 'CA');
+      assert(canada.textContent.includes('https://www.amazon.ca/review/create-review?asin=B0HRYHGF5K'),
+        'English volume 2 uses the Canadian store when listed');
+      const italian = await requestEmail('csa-vol2', 'it', 'GB');
+      assert(italian.textContent.includes('https://www.amazon.it/review/create-review?asin=B0HPB2L59F'),
+        'A different visitor country cannot substitute the English ASIN for the Italian volume');
+      const unavailable = await requestEmail('csa-vol1', 'de');
+      assert(unavailable.attachment.length === 1 && !unavailable.htmlContent.includes('/review/') &&
+        !unavailable.textContent.includes('/review/'), 'No review link for an unpublished edition');
     } finally {
       globalThis.fetch = originalFetch;
     }

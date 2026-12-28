@@ -18,6 +18,8 @@
  * - Universal, permanent key ("OTTO") across all languages
  */
 
+import { reviewInvitation } from '../lib/email-review.js';
+
 export const config = {
   runtime: 'edge'
 };
@@ -70,8 +72,9 @@ const EMAIL_I18N = {
     intro: "Otto ti dà il benvenuto nel suo mondo delle scoperte impossibili.",
     keyLabel: "La tua chiave segreta è:",
     key: "OTTO",
-    instruction: "Torna alla pagina del libro, inserisci la chiave e preparati a esplorare esperimenti, giochi, animazioni e tante meraviglie scientifiche.",
+    instruction: "Apri il portale e inserisci la chiave per scoprire esperimenti, giochi e animazioni.",
     ctaBtn: "ENTRA NEL MONDO DI OTTO",
+    imageAlt: "Otto con la chiave dorata",
     signoff: "Buona esplorazione!",
     author: "Otto",
     authorTitle: "Il piccolo esploratore delle grandi scoperte",
@@ -91,12 +94,13 @@ const EMAIL_I18N = {
     intro: "Otto welcomes you to his world of impossible discoveries.",
     keyLabel: "Your secret key is:",
     key: "OTTO",
-    instruction: "Return to the book's page, enter the key and get ready to explore missions, experiments, games, animations, and scientific wonders.",
+    instruction: "Open the portal and enter your key to explore experiments, games and animations.",
     ctaBtn: "ENTER OTTO'S WORLD",
+    imageAlt: "Otto holding the golden key",
     signoff: "Happy exploring!",
     author: "Otto",
     authorTitle: "The little explorer of big discoveries",
-    footerDisclaimer: "You are receiving this email because you requested Otto's secret key for the book 'EINSTEIN, YOU MISSED THIS ONE!'.",
+    footerDisclaimer: "You are receiving this email because you requested Otto’s secret key for the book “EINSTEIN YOU MISSED THIS!”.",
     copyright: "All rights reserved.",
     helpTitle: "Need help or trouble accessing?",
     helpText: "If you have any difficulty with the secret key or accessing the portal, email us anytime:",
@@ -108,16 +112,17 @@ const EMAIL_I18N = {
   fr: {
     langHtml: "fr",
     subject: "La clé secrète d'Otto est arrivée ! 🔑",
-    greeting: "Bonjour, explorateur !",
+    greeting: "Bonjour, explorateur !",
     intro: "Otto vous souhaite la bienvenue dans son monde des découvertes impossibles.",
     keyLabel: "Votre clé secrète est :",
     key: "OTTO",
-    instruction: "Retournez sur la page du livre, entrez la clé et préparez-vous à explorer missions, expériences, jeux, animations et merveilles scientifiques.",
+    instruction: "Ouvrez le portail et saisissez la clé pour découvrir des expériences, des jeux et des animations.",
     ctaBtn: "ENTRER DANS LE MONDE D'OTTO",
+    imageAlt: "Otto et sa clé dorée",
     signoff: "Bonne exploration !",
     author: "Otto",
     authorTitle: "Le petit explorateur des grandes découvertes",
-    footerDisclaimer: "Vous recevez cet e-mail car vous avez demandé la clé secrète d'Otto pour le livre « EINSTEIN, TU AS MANQUÉ ÇA ! ».",
+    footerDisclaimer: "Vous recevez cet e-mail car vous avez demandé la clé secrète d’Otto pour le livre « EINSTEIN, TU AS RATÉ ÇA ! ».",
     copyright: "Tous droits réservés.",
     helpTitle: "Besoin d'aide ou problème d'accès ?",
     helpText: "Si vous rencontrez des difficultés avec la clé secrète ou l'accès au portail, écrivez-nous à :",
@@ -133,8 +138,9 @@ const EMAIL_I18N = {
     intro: "Otto te da la bienvenida a su mundo de descubrimientos imposibles.",
     keyLabel: "Tu llave secreta es:",
     key: "OTTO",
-    instruction: "Vuelve a la página del libro, introduce la llave y prepárate para explorar misiones, experimentos, juegos, animaciones y maravillas científicas.",
+    instruction: "Abre el portal e introduce la llave para descubrir experimentos, juegos y animaciones.",
     ctaBtn: "ENTRA EN EL MUNDO DE OTTO",
+    imageAlt: "Otto con la llave dorada",
     signoff: "¡Buena exploración!",
     author: "Otto",
     authorTitle: "El pequeño explorador de los grandes descubrimientos",
@@ -159,13 +165,24 @@ function escapeHtml(str) {
     .replace(/'/g, '&#39;');
 }
 
-function buildEmailHtml({ lang, marketingConsent = false }) {
-  const langKey = (lang && EMAIL_I18N[lang.toLowerCase()]) ? lang.toLowerCase() : 'it';
-  const t = EMAIL_I18N[langKey] || EMAIL_I18N.it;
+function buildEmail({ lang, isMarketingActive, review }) {
+  const t = EMAIL_I18N[lang];
   const currentYear = new Date().getFullYear();
-  const isMarketingActive = Boolean(marketingConsent);
+  const portalUrl = `${CONFIG.qrPublicUrl}?lang=${lang}`;
+  const textContent = [
+    t.greeting,
+    t.intro,
+    `${t.keyLabel} ${t.key}`,
+    t.instruction,
+    `${t.ctaBtn}\n${portalUrl}`,
+    `${t.signoff}\n${t.author}\n${t.authorTitle}`,
+    review.text,
+    `${t.helpTitle}\n${t.helpText}\n${CONFIG.replyToEmail}`,
+    isMarketingActive ? `${t.marketingActiveTitle}\n${t.marketingActiveText}` : t.marketingInactiveText,
+    t.footerDisclaimer
+  ].filter(Boolean).join('\n\n');
 
-  return `
+  const htmlContent = `
 <!DOCTYPE html>
 <html lang="${t.langHtml}">
 <head>
@@ -174,20 +191,20 @@ function buildEmailHtml({ lang, marketingConsent = false }) {
   <title>${escapeHtml(t.subject)}</title>
 </head>
 <body style="margin: 0; padding: 24px 10px; background-color: #071325; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color: #FFFFFF; -webkit-font-smoothing: antialiased;">
-  <table align="center" border="0" cellpadding="0" cellspacing="0" width="100%" style="max-width: 580px; background: linear-gradient(165deg, #0d2238 0%, #071526 100%); border-radius: 24px; overflow: hidden; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5); border: 1px solid rgba(245, 208, 138, 0.28);">
+  <table align="center" border="0" cellpadding="0" cellspacing="0" width="100%" bgcolor="#0d2238" style="max-width: 580px; background: linear-gradient(165deg, #0d2238 0%, #071526 100%); border-radius: 24px; overflow: hidden; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5); border: 1px solid rgba(245, 208, 138, 0.28);">
     <!-- Header Decorativo con Otto e la Chiave -->
     <tr>
-      <td align="center" style="background: radial-gradient(circle at 50% 30%, #1c3c63 0%, #0a1b2f 100%); padding: 38px 20px 24px 20px; border-bottom: 1px solid rgba(247, 209, 132, 0.2);">
+      <td align="center" style="background: radial-gradient(circle at 50% 30%, #1c3c63 0%, #0a1b2f 100%); padding: 18px 16px; border-bottom: 1px solid rgba(247, 209, 132, 0.2);">
         <table align="center" border="0" cellpadding="0" cellspacing="0">
           <tr>
             <td align="center">
-              <a href="${CONFIG.qrPublicUrl}" target="_blank" style="text-decoration: none; display: inline-block;">
-                <img src="${CONFIG.ottoKeyImgUrl}" alt="Otto con la chiave dorata" width="170" height="212" style="display: block; width: 170px; max-width: 100%; height: auto; border: 0; filter: drop-shadow(0 12px 24px rgba(0,0,0,0.45));" />
+              <a href="${portalUrl}" target="_blank" style="text-decoration: none; display: inline-block;">
+                <img src="${CONFIG.ottoKeyImgUrl}" alt="${escapeHtml(t.imageAlt)}" width="112" style="display: block; width: 112px; max-width: 100%; height: auto; border: 0; filter: drop-shadow(0 12px 24px rgba(0,0,0,0.45));" />
               </a>
             </td>
           </tr>
         </table>
-        <div style="margin-top: 18px;">
+        <div style="margin-top: 10px;">
           <span style="display: inline-block; background: rgba(245, 208, 138, 0.12); border: 1px solid #f5d08a; color: #f5d08a; font-size: 11px; font-weight: 800; letter-spacing: 0.18em; text-transform: uppercase; padding: 6px 14px; border-radius: 50px;">
             ✦ DISCOVERY CLUB ✦
           </span>
@@ -197,19 +214,19 @@ function buildEmailHtml({ lang, marketingConsent = false }) {
 
     <!-- Contenuto Principale -->
     <tr>
-      <td style="padding: 38px 32px 30px 32px; text-align: center;">
-        <h1 style="font-family: Georgia, 'Times New Roman', serif; font-size: 26px; font-weight: 700; color: #FFF3D6; margin: 0 0 16px 0; letter-spacing: 0.02em;">
+      <td style="padding: 20px 18px 24px; text-align: center;">
+        <h1 style="font-family: Georgia, 'Times New Roman', serif; font-size: 23px; font-weight: 700; color: #FFF3D6; margin: 0 0 8px; letter-spacing: 0.02em;">
           ${escapeHtml(t.greeting)}
         </h1>
 
-        <p style="font-size: 16px; line-height: 1.65; color: #C5D5E4; margin: 0 0 28px 0;">
+        <p style="font-size: 16px; line-height: 1.5; color: #C5D5E4; margin: 0 0 16px;">
           ${escapeHtml(t.intro)}
         </p>
 
         <!-- Box Chiave Segreta in Oro -->
-        <table align="center" border="0" cellpadding="0" cellspacing="0" width="100%" style="background: radial-gradient(circle at 50% 50%, #153353 0%, #0c2035 100%); border: 2px dashed #f59e0b; border-radius: 18px; margin: 0 0 28px 0; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);">
+        <table align="center" border="0" cellpadding="0" cellspacing="0" width="100%" style="background: radial-gradient(circle at 50% 50%, #153353 0%, #0c2035 100%); border: 2px dashed #f59e0b; border-radius: 18px; margin: 0 0 16px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);">
           <tr>
-            <td style="padding: 24px 20px; text-align: center;">
+            <td style="padding: 16px 12px; text-align: center;">
               <p style="font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.22em; color: #F8E4BF; margin: 0 0 10px 0;">
                 ${escapeHtml(t.keyLabel)}
               </p>
@@ -220,15 +237,15 @@ function buildEmailHtml({ lang, marketingConsent = false }) {
           </tr>
         </table>
 
-        <p style="font-size: 15px; line-height: 1.7; color: #B2C5D6; margin: 0 0 32px 0;">
+        <p style="font-size: 15px; line-height: 1.5; color: #C5D5E4; margin: 0 0 16px;">
           ${escapeHtml(t.instruction)}
         </p>
 
         <!-- Pulsante Entra nel Mondo di Otto -->
-        <table align="center" border="0" cellpadding="0" cellspacing="0" style="margin: 0 auto 34px auto;">
+        <table align="center" border="0" cellpadding="0" cellspacing="0" style="margin: 0 auto 16px;">
           <tr>
-            <td align="center" style="border-radius: 50px; background: linear-gradient(135deg, #FBE1A7 0%, #E3A758 100%); box-shadow: 0 8px 28px rgba(227, 167, 88, 0.42);">
-              <a href="${CONFIG.qrPublicUrl}" target="_blank" style="display: inline-block; padding: 16px 36px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 14px; font-weight: 800; color: #151D2A !important; text-decoration: none; text-transform: uppercase; letter-spacing: 0.08em; border-radius: 50px;">
+            <td align="center" bgcolor="#FBE1A7" style="border-radius: 50px; background: linear-gradient(135deg, #FBE1A7 0%, #E3A758 100%); box-shadow: 0 8px 28px rgba(227, 167, 88, 0.42);">
+              <a href="${portalUrl}" target="_blank" style="display: inline-block; padding: 15px 20px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 14px; font-weight: 800; color: #151D2A !important; text-decoration: none; text-transform: uppercase; letter-spacing: 0.08em; border-radius: 50px;">
                 ${escapeHtml(t.ctaBtn)} &rarr;
               </a>
             </td>
@@ -236,7 +253,7 @@ function buildEmailHtml({ lang, marketingConsent = false }) {
         </table>
 
         <!-- Firma di Otto -->
-        <div style="padding-top: 24px; border-top: 1px solid rgba(255, 255, 255, 0.1);">
+        <div style="padding-top: 14px; border-top: 1px solid rgba(255, 255, 255, 0.1);">
           <p style="font-size: 15px; font-style: italic; color: #E5EFF9; margin: 0 0 4px 0;">
             ${escapeHtml(t.signoff)}
           </p>
@@ -248,6 +265,8 @@ function buildEmailHtml({ lang, marketingConsent = false }) {
           </p>
         </div>
 
+        ${review.html}
+
         <!-- Box Assistenza con link email cliccabile -->
         <table align="center" border="0" cellpadding="0" cellspacing="0" width="100%" style="background: rgba(245, 208, 138, 0.08); border: 1px solid rgba(245, 208, 138, 0.28); border-radius: 14px; margin: 28px 0 0 0;">
           <tr>
@@ -258,7 +277,7 @@ function buildEmailHtml({ lang, marketingConsent = false }) {
               <p style="font-size: 12.5px; line-height: 1.55; color: #B2C5D6; margin: 0 0 12px 0;">
                 ${escapeHtml(t.helpText)}
               </p>
-              <a href="mailto:${CONFIG.replyToEmail}?subject=${encodeURIComponent(t.helpEmailSubject)}" style="display: inline-block; padding: 10px 22px; background: rgba(245, 208, 138, 0.16); border: 1px solid #f5d08a; border-radius: 50px; font-size: 12.5px; font-weight: 700; color: #F5D08A !important; text-decoration: none;">
+              <a href="mailto:${CONFIG.replyToEmail}?subject=${encodeURIComponent(t.helpEmailSubject)}" style="display: inline-block; padding: 10px 12px; overflow-wrap: anywhere; background: rgba(245, 208, 138, 0.16); border: 1px solid #f5d08a; border-radius: 50px; font-size: 12.5px; font-weight: 700; color: #F5D08A !important; text-decoration: none;">
                 ✉ ${escapeHtml(CONFIG.replyToEmail)}
               </a>
             </td>
@@ -300,6 +319,7 @@ function buildEmailHtml({ lang, marketingConsent = false }) {
 </body>
 </html>
   `.trim();
+  return { subject: t.subject, htmlContent, textContent };
 }
 
 function jsonResponse(data, status = 200) {
@@ -335,7 +355,7 @@ export default async function handler(req) {
       service: 'Otto Secret Key Dispatcher',
       brand: CONFIG.brandName,
       sender: CONFIG.senderEmail,
-      version: '1.0.0'
+      version: '1.1.0'
     }, 200);
   }
 
@@ -372,7 +392,8 @@ export default async function handler(req) {
 
     // 7. Email Validation & Sanitization
     const email = String(rawEmail || '').trim().toLowerCase();
-    const lang = String(rawLang || 'it').trim().toLowerCase();
+    const requestedLang = String(rawLang || 'it').trim().toLowerCase().split(/[-_]/)[0];
+    const lang = Object.hasOwn(EMAIL_I18N, requestedLang) ? requestedLang : 'it';
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
     if (!email || !emailRegex.test(email) || email.length > 120) {
@@ -390,7 +411,8 @@ export default async function handler(req) {
     }
 
     // 9. Gestione Consenso Marketing Separato (se accettato)
-    if (marketingConsent === true || marketingConsent === 'true') {
+    const isMarketingActive = marketingConsent === true || marketingConsent === 'true';
+    if (isMarketingActive) {
       try {
         const contactPayload = {
           email: email,
@@ -435,9 +457,8 @@ export default async function handler(req) {
     }
 
     // 10. Costruzione Template Email
-    const emailHtml = buildEmailHtml({ lang, marketingConsent: Boolean(marketingConsent) });
-    const t = EMAIL_I18N[lang] || EMAIL_I18N.it;
-    const emailSubject = t.subject;
+    const review = reviewInvitation('einstein', requestedLang, req.headers);
+    const message = buildEmail({ lang, isMarketingActive, review });
 
     // 11. Costruzione Payload Brevo v3
     function makePayload(senderEmail) {
@@ -453,8 +474,7 @@ export default async function handler(req) {
           email: CONFIG.replyToEmail,
           name: CONFIG.brandName
         },
-        subject: emailSubject,
-        htmlContent: emailHtml
+        ...message
       };
 
       if (CONFIG.adminCcEmail && email.toLowerCase() !== CONFIG.adminCcEmail.toLowerCase()) {
