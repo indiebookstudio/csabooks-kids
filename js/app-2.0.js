@@ -270,7 +270,6 @@
       url.searchParams.set('lang', lang);
       link.setAttribute('href', href.split(/[?#]/)[0] + url.search + url.hash);
     });
-    renderHomeCovers();
     renderFeaturedSection();
     renderCatalogSection();
     renderCantiereSection();
@@ -955,27 +954,6 @@
     }
 
     renderBookGrid(container, books);
-  }
-
-  function renderHomeCovers() {
-    const shelf = document.getElementById('home-cover-shelf');
-    if (!shelf || !window.CSA_BOOKS_DATA) return;
-    const lang = getEffectiveBookLang();
-    const volumes = ['csa-vol1', 'csa-vol2'];
-    const ids = lang === 'it' ? ['csa-vol1', 'einstein', 'la-bussola-misteriosa-matematica-2', 'fano'] :
-      lang === 'en' ? [...volumes, 'einstein'] : volumes;
-    const sections = {
-      'csa-vol1': 'cantiere.html#raccolte', 'csa-vol2': 'cantiere.html#raccolte',
-      einstein: 'scienza.html', fano: 'colorare.html', 'la-bussola-misteriosa-matematica-2': 'scuola.html'
-    };
-
-    shelf.innerHTML = ids.map(id => {
-      const book = window.CSA_BOOKS_DATA.books.find(item => item.id === id);
-      if (!book?.editions[lang]?.available) return '';
-      const url = new URL(sections[id], location.href);
-      url.searchParams.set('lang', currentLang);
-      return `<a href="${url.href}"><img src="${getBookCover(id, lang)}" alt="${book.title[lang]}" width="150" height="180" decoding="async"></a>`;
-    }).join('');
   }
 
   function renderBookGrid(container, books) {

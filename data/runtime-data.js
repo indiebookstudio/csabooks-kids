@@ -2506,8 +2506,9 @@
       "statusInWork": "In lavorazione — Disponibile a breve su Amazon"
     },
     "editorial": {
-      "homeTitle": "Libri per crescere curiosi.",
-      "homeIntro": "Storie illustrate, scienza e giochi da leggere insieme, dai primi libri alla scuola primaria.",
+      "homeTitle": "Leggiamo",
+      "homeTitleEnd": "naso a naso.",
+      "homeIntro": "Libri illustrati, scienza e giochi da condividere, dalle prime storie alla scuola primaria.",
       "cantiereIntro": "Benny e i suoi amici ti aspettano. Storie in rima da leggere insieme, con grandi macchine e piccole imprese.",
       "collections": "Scopri le raccolte",
       "gallery": "Illustrazioni del Cantiere",
@@ -2785,7 +2786,8 @@
       "statusInWork": "In preparation — Coming soon on Amazon"
     },
     "editorial": {
-      "homeTitle": "Books for curious kids.",
+      "homeTitle": "Let’s read",
+      "homeTitleEnd": "nose to nose.",
       "homeIntro": "Picture books, science and activities to share, from first stories to the primary years.",
       "cantiereIntro": "Meet Benny and friends in read-aloud rhymes about big machines and small acts of kindness.",
       "collections": "Explore the collections",
@@ -3064,7 +3066,8 @@
       "statusInWork": "In Vorbereitung — Bald auf Amazon erhältlich"
     },
     "editorial": {
-      "homeTitle": "Bücher für neugierige Kinder.",
+      "homeTitle": "Wir lesen",
+      "homeTitleEnd": "Nase an Nase.",
       "homeIntro": "Bilderbücher, Wissen und Spiele zum gemeinsamen Entdecken, von den ersten Geschichten bis zur Grundschule.",
       "cantiereIntro": "Benny und seine Freunde erwarten dich mit Reimgeschichten über große Maschinen und kleine Heldentaten.",
       "collections": "Sammelbände entdecken",
@@ -3343,7 +3346,8 @@
       "statusInWork": "En préparation — Bientôt disponible sur Amazon"
     },
     "editorial": {
-      "homeTitle": "Des livres pour grandir curieux.",
+      "homeTitle": "On lit",
+      "homeTitleEnd": "nez à nez.",
       "homeIntro": "Des histoires illustrées, de la science et des jeux à partager, des premières lectures à l’école primaire.",
       "cantiereIntro": "Retrouvez Benny et ses amis dans des histoires en rimes, entre grandes machines et petits exploits.",
       "collections": "Découvrir les recueils",
@@ -3622,7 +3626,8 @@
       "statusInWork": "En preparación — Muy pronto en Amazon"
     },
     "editorial": {
-      "homeTitle": "Libros para crecer con curiosidad.",
+      "homeTitle": "Leemos",
+      "homeTitleEnd": "nariz con nariz.",
       "homeIntro": "Cuentos ilustrados, ciencia y juegos para compartir, desde las primeras lecturas hasta primaria.",
       "cantiereIntro": "Benny y sus amigos te esperan con cuentos en rima, grandes máquinas y pequeñas hazañas.",
       "collections": "Descubre las colecciones",
@@ -3901,7 +3906,8 @@
       "statusInWork": "In voorbereiding — Binnenkort op Amazon"
     },
     "editorial": {
-      "homeTitle": "Boeken voor nieuwsgierige kinderen.",
+      "homeTitle": "Samen lezen,",
+      "homeTitleEnd": "neus aan neus.",
       "homeIntro": "Prentenboeken, wetenschap en spelletjes voor samen, van de eerste verhaaltjes tot de basisschool.",
       "cantiereIntro": "Benny en zijn vrienden wachten op je met rijmverhalen over grote machines en kleine heldendaden.",
       "collections": "Ontdek de bundels",
@@ -4180,7 +4186,8 @@
       "statusInWork": "W przygotowaniu — Wkrótce na Amazon"
     },
     "editorial": {
-      "homeTitle": "Książki dla ciekawych świata.",
+      "homeTitle": "Czytamy",
+      "homeTitleEnd": "nos w nos.",
       "homeIntro": "Ilustrowane opowieści, nauka i zabawy do wspólnego odkrywania, od pierwszych lektur po szkołę podstawową.",
       "cantiereIntro": "Benny i przyjaciele zapraszają do rymowanych opowieści o wielkich maszynach i małych wyczynach.",
       "collections": "Odkryj zbiory",
@@ -4459,7 +4466,8 @@
       "statusInWork": "Under förberedelse — Snart på Amazon"
     },
     "editorial": {
-      "homeTitle": "Böcker för nyfikna barn.",
+      "homeTitle": "Vi läser",
+      "homeTitleEnd": "näsa mot näsa.",
       "homeIntro": "Bilderböcker, vetenskap och lekar att upptäcka tillsammans, från de första sagorna till lågstadiet.",
       "cantiereIntro": "Benny och hans vänner bjuder på rimmade berättelser om stora maskiner och små hjältedåd.",
       "collections": "Upptäck samlingarna",
@@ -4738,7 +4746,8 @@
       "statusInWork": "刊行準備中 — まもなくAmazonにて発売"
     },
     "editorial": {
-      "homeTitle": "好奇心を育てる本。",
+      "homeTitle": "おはなをつけて",
+      "homeTitleEnd": "いっしょに読もう。",
       "homeIntro": "はじめての絵本から小学生まで。物語や科学、遊びを親子で楽しめます。",
       "cantiereIntro": "ベニーと仲間たちが待っています。大きな働く車の小さな冒険を、一緒に読みましょう。",
       "collections": "シリーズを見る",
