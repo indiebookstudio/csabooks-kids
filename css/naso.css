@@ -144,3 +144,27 @@
   .naso-cta { min-height: 49px; padding: 0 22px 0 24px; gap: 18px; font-size: 16px; }
   .naso-cta svg { width: 21px; }
 }
+
+/* Only the homepage uses this more compact hierarchy. */
+.editorial-home .csa-section-title {
+  font-size: clamp(1.5rem, 1rem + 1.65vw, 2.25rem);
+  line-height: 1.12;
+}
+.editorial-home .csa-banner-title {
+  font-size: clamp(1.45rem, 1rem + 1.25vw, 2rem);
+  line-height: 1.12;
+}
+.editorial-home :is(.csa-world-title, .csa-card-title, .csa-age-badge) {
+  font-size: clamp(1.05rem, .8rem + .48vw, 1.25rem);
+  line-height: 1.18;
+  overflow-wrap: anywhere;
+}
+.editorial-home .csa-print-options .csa-card-language-options {
+  flex-wrap: wrap;
+  overflow: visible;
+}
+.editorial-home .csa-print-options .csa-lang-pill {
+  max-width: 100%;
+  gap: 4px;
+  padding-inline: 5px;
+}
