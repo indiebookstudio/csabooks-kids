@@ -177,7 +177,23 @@ const cantiereHtml = fs.readFileSync(path.join(__dirname, '..', 'cantiere.html')
 const editorialJs = fs.readFileSync(path.join(__dirname, '..', 'js', 'editorial.js'), 'utf8');
 assert(!indexHtml.includes('id="editorial-seasonal"') && !indexHtml.includes('config/campaign-christmas-2026.js'), 'The home does not load the Christmas campaign');
 assert(indexHtml.includes('data-character="reader"'), 'Home has its own character');
-assert(cantiereHtml.includes('data-gallery') && cantiereHtml.includes('cantiere-benny-520.webp'), 'Cantiere opens with the original illustrated gallery');
+const yard = cantiereHtml.match(/<section class="yard"[\s\S]*?<\/section>/)?.[0] || '';
+assert(!indexHtml.includes('cantiere-3d') && !indexHtml.includes('class="yard"'), 'Home stays independent of the Cantiere hero');
+assert(yard && !cantiereHtml.includes('data-gallery'), 'Interactive Cantiere hero replaces the old gallery');
+assert((cantiereHtml.match(/<h1\b/g) || []).length === 1 && yard.includes('id="cantiere-title"'), 'Single accessible title in the hero');
+assert(yard.includes('href="#raccolte"') && cantiereHtml.includes('id="raccolte"') && cantiereHtml.includes('id="cantiere-raccolte"'), 'CTA and existing collection links stay on the page');
+const yardJs = fs.readFileSync(path.join(__dirname, '..', 'js', 'cantiere-3d.js'), 'utf8');
+assert(cantiereHtml.includes('css/cantiere-3d.css') && cantiereHtml.includes('js/cantiere-3d.js') &&
+  yardJs.includes('prefers-reduced-motion'), 'Cantiere loads the interactive scene with reduced motion support');
+const yardAssets = path.join(__dirname, '..', 'assets', 'cantiere-3d');
+const hasArt = name => fs.existsSync(path.join(yardAssets, name + '.webp'));
+for (const name of ['benny', 'bruno', 'leo', 'nina', 'rino', 'rudy']) {
+  assert(yard.includes('data-name="' + name + '"') && ['', '-motion', '-eyes', '-ao'].every(suffix => hasArt(name + suffix)),
+    'Cantiere character and animated artwork present for ' + name);
+}
+const yardLanguages = Object.keys(JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'i18n.json'), 'utf8')));
+assert(yardLanguages.every(lang => hasArt('title-' + lang)), 'Cantiere artwork covers every site language');
+assert(['valle', 'valle-sm', 'valle-mobile', 'cono'].every(hasArt), 'Cantiere scenery present on mobile and desktop');
 for (const html of [indexHtml, cantiereHtml]) {
   assert(!html.includes('id="hero-carousel"') && !html.includes('<video'), 'Opening has no legacy campaign carousel or eager video');
   assert(html.includes('fetchpriority="high"') && html.includes('srcset='), 'Opening illustration is responsive and prioritized');
