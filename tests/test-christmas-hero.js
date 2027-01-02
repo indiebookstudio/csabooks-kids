@@ -181,23 +181,28 @@ const yard = cantiereHtml.match(/<section class="yard"[\s\S]*?<\/section>/)?.[0]
 assert(!indexHtml.includes('cantiere-3d') && !indexHtml.includes('class="yard"'), 'Home stays independent of the Cantiere hero');
 assert(yard && !cantiereHtml.includes('data-gallery'), 'Interactive Cantiere hero replaces the old gallery');
 assert((cantiereHtml.match(/<h1\b/g) || []).length === 1 && yard.includes('id="cantiere-title"'), 'Single accessible title in the hero');
-assert(yard.includes('href="#raccolte"') && cantiereHtml.includes('id="raccolte"') && cantiereHtml.includes('id="cantiere-raccolte"'), 'CTA and existing collection links stay on the page');
+assert(!yard.includes('yard-link') && !yard.includes('yard-sign') && !yard.includes('<a '), 'The scene is free of a visible wordmark and CTA');
+assert(cantiereHtml.includes('id="raccolte"') && cantiereHtml.includes('id="cantiere-raccolte"'), 'Existing links still lead to the volume collection');
 const yardJs = fs.readFileSync(path.join(__dirname, '..', 'js', 'cantiere-3d.js'), 'utf8');
 assert(cantiereHtml.includes('css/cantiere-3d.css') && cantiereHtml.includes('js/cantiere-3d.js') &&
   yardJs.includes('prefers-reduced-motion'), 'Cantiere loads the interactive scene with reduced motion support');
+assert((yard.match(/aria-pressed="false"/g) || []).length === 6 && yardJs.includes('Escape'), 'All six characters support selection and keyboard dismissal');
+assert(yard.includes('yard-backdrop') && !yard.includes('valle') && !yard.includes('cono.webp'), 'Abstract backdrop without the landscape and props');
 const yardAssets = path.join(__dirname, '..', 'assets', 'cantiere-3d');
 const hasArt = name => fs.existsSync(path.join(yardAssets, name + '.webp'));
 for (const name of ['benny', 'bruno', 'leo', 'nina', 'rino', 'rudy']) {
-  assert(yard.includes('data-name="' + name + '"') && ['', '-motion', '-eyes', '-ao'].every(suffix => hasArt(name + suffix)),
-    'Cantiere character and animated artwork present for ' + name);
+  assert(yard.includes('data-name="' + name + '"') && ['', '-motion', '-eyes', '-ao', '-focus'].every(suffix => hasArt(name + suffix)),
+    'Cantiere character, motion and close-up artwork present for ' + name);
 }
-const yardLanguages = Object.keys(JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'i18n.json'), 'utf8')));
-assert(yardLanguages.every(lang => hasArt('title-' + lang)), 'Cantiere artwork covers every site language');
-assert(['valle', 'valle-sm', 'valle-mobile', 'cono'].every(hasArt), 'Cantiere scenery present on mobile and desktop');
+const yardLanguages = Object.values(JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'i18n.json'), 'utf8')));
+assert(yardLanguages.every(lang => lang.worlds.cantiereTitle && ['benny', 'bruno', 'leo', 'nina', 'rino', 'rudy']
+  .every(name => lang.cantierePage[name + 'Title'])), 'Localized accessible names for the scene and characters');
 for (const html of [indexHtml, cantiereHtml]) {
   assert(!html.includes('id="hero-carousel"') && !html.includes('<video'), 'Opening has no legacy campaign carousel or eager video');
-  assert(html.includes('fetchpriority="high"') && html.includes('srcset='), 'Opening illustration is responsive and prioritized');
+  assert(html.includes('fetchpriority="high"'), 'Opening artwork is prioritized');
 }
+assert(indexHtml.includes('srcset='), 'Home keeps responsive illustrations');
+assert((yard.match(/class="yard-body" fetchpriority="high"/g) || []).length === 6, 'The six figures load before on-demand portraits');
 assert(editorialJs.includes('prefers-reduced-motion'), 'Character movement respects reduced motion');
 
 console.log('----------------------------------------------------');

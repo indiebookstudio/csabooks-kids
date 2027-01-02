@@ -31,7 +31,7 @@
   <link rel="stylesheet" href="css/style.css" />
   <link rel="stylesheet" href="css/style-2.0.css?v=20261212-4" />
   <link rel="stylesheet" href="css/editorial.css?v=20261214-vetrina" />
-  <link rel="stylesheet" href="css/cantiere-3d.css" />
+  <link rel="stylesheet" href="css/cantiere-3d.css?v=focus-1" />
 </head>
 <body class="editorial-page editorial-construction">
 
@@ -131,47 +131,42 @@
 
   <main>
     <section class="yard" aria-labelledby="cantiere-title">
-      <picture class="yard-view">
-        <source media="(max-width: 700px) and (orientation: portrait), (max-width: 540px)" srcset="assets/cantiere-3d/valle-mobile.webp">
-        <img src="assets/cantiere-3d/valle.webp" srcset="assets/cantiere-3d/valle-sm.webp 1300w, assets/cantiere-3d/valle.webp 1962w" sizes="100vw" width="1962" height="802" alt="" fetchpriority="high">
-      </picture>
-      <div class="yard-wings" aria-hidden="true"><i></i><i></i><i></i></div>
-      <div class="yard-heading">
-        <div class="yard-glints" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
-        <h1 id="cantiere-title"><span data-i18n="worlds.cantiereTitle">Le Avventure del Cantiere</span><img class="yard-sign" src="assets/cantiere-3d/title-it.webp" width="1560" height="564" alt="" fetchpriority="high"></h1>
-        <a class="yard-link" href="#raccolte"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.1" width="22" height="22" aria-hidden="true"><path d="M12 6Q8 3 2 4v14q6-1 10 2 4-3 10-2V4q-6-1-10 2v14"/></svg><span data-i18n="worlds.exploreBtn">Scopri i libri</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+      <h1 class="yard-sr" id="cantiere-title" data-i18n="worlds.cantiereTitle">Le Avventure del Cantiere</h1>
+      <div class="yard-backdrop" aria-hidden="true">
+        <div class="yard-wash"></div>
+        <div class="yard-sweep"></div>
+        <div class="yard-floor"></div>
       </div>
-      <button type="button" class="yard-player yard-nina" data-name="nina" data-frame="516,52,122,228,212" aria-label="Nina la betoniera" data-i18n="cantierePage.ninaTitle" data-i18n-attr="aria-label">
+      <button type="button" aria-pressed="false" class="yard-player yard-nina" data-name="nina" data-frame="516,52,122,228,212" aria-label="Nina la betoniera" data-i18n="cantierePage.ninaTitle" data-i18n-attr="aria-label">
         <img class="yard-shadow" src="assets/cantiere-3d/nina-ao.webp" width="420" height="113" alt="">
-        <img class="yard-body" src="assets/cantiere-3d/nina.webp" width="672" height="672" alt="">
+        <img class="yard-body" fetchpriority="high" src="assets/cantiere-3d/nina.webp" width="672" height="672" alt="">
         <img class="yard-eyes" src="assets/cantiere-3d/nina-eyes.webp" width="71" height="46" style="left:60.119%;top:44.7917%;width:10.5655%" alt="">
       </button>
-      <button type="button" class="yard-player yard-rudy" data-name="rudy" data-frame="516,72,242,420,248" aria-label="Rudy la ruspa" data-i18n="cantierePage.rudyTitle" data-i18n-attr="aria-label">
+      <button type="button" aria-pressed="false" class="yard-player yard-rudy" data-name="rudy" data-frame="516,72,242,420,248" aria-label="Rudy la ruspa" data-i18n="cantierePage.rudyTitle" data-i18n-attr="aria-label">
         <img class="yard-shadow" src="assets/cantiere-3d/rudy-ao.webp" width="420" height="113" alt="">
-        <img class="yard-body" src="assets/cantiere-3d/rudy.webp" width="672" height="672" alt="">
+        <img class="yard-body" fetchpriority="high" src="assets/cantiere-3d/rudy.webp" width="672" height="672" alt="">
         <img class="yard-eyes" src="assets/cantiere-3d/rudy-eyes.webp" width="87" height="50" style="left:46.2798%;top:36.0119%;width:12.9464%" alt="">
       </button>
-      <button type="button" class="yard-player yard-bruno" data-name="bruno" data-frame="600,70,44,390,336" aria-label="Bruno il camion" data-i18n="cantierePage.brunoTitle" data-i18n-attr="aria-label">
+      <button type="button" aria-pressed="false" class="yard-player yard-bruno" data-name="bruno" data-frame="600,70,44,390,336" aria-label="Bruno il camion" data-i18n="cantierePage.brunoTitle" data-i18n-attr="aria-label">
         <img class="yard-shadow" src="assets/cantiere-3d/bruno-ao.webp" width="420" height="113" alt="">
-        <img class="yard-body" src="assets/cantiere-3d/bruno.webp" width="800" height="800" alt="">
+        <img class="yard-body" fetchpriority="high" src="assets/cantiere-3d/bruno.webp" width="800" height="800" alt="">
         <img class="yard-eyes" src="assets/cantiere-3d/bruno-eyes.webp" width="104" height="58" style="left:54.375%;top:44.875%;width:13%" alt="">
       </button>
-      <button type="button" class="yard-player yard-benny" data-name="benny" data-frame="640,10,106,482,474" aria-label="Benny l'escavatore" data-i18n="cantierePage.bennyTitle" data-i18n-attr="aria-label">
+      <button type="button" aria-pressed="false" class="yard-player yard-benny" data-name="benny" data-frame="640,10,106,482,474" aria-label="Benny l'escavatore" data-i18n="cantierePage.bennyTitle" data-i18n-attr="aria-label">
         <img class="yard-shadow" src="assets/cantiere-3d/benny-ao.webp" width="420" height="113" alt="">
-        <img class="yard-body" src="assets/cantiere-3d/benny.webp" width="864" height="864" alt="">
+        <img class="yard-body" fetchpriority="high" src="assets/cantiere-3d/benny.webp" width="864" height="864" alt="">
         <img class="yard-eyes" src="assets/cantiere-3d/benny-eyes.webp" width="93" height="58" style="left:43.6343%;top:38.0787%;width:10.7639%" alt="">
       </button>
-      <button type="button" class="yard-player yard-rino" data-name="rino" data-frame="480,36,246,400,192" aria-label="Rino il rullo" data-i18n="cantierePage.rinoTitle" data-i18n-attr="aria-label">
+      <button type="button" aria-pressed="false" class="yard-player yard-rino" data-name="rino" data-frame="480,36,246,400,192" aria-label="Rino il rullo" data-i18n="cantierePage.rinoTitle" data-i18n-attr="aria-label">
         <img class="yard-shadow" src="assets/cantiere-3d/rino-ao.webp" width="420" height="113" alt="">
-        <img class="yard-body" src="assets/cantiere-3d/rino.webp" width="672" height="672" alt="">
+        <img class="yard-body" fetchpriority="high" src="assets/cantiere-3d/rino.webp" width="672" height="672" alt="">
         <img class="yard-eyes" src="assets/cantiere-3d/rino-eyes.webp" width="86" height="48" style="left:39.1369%;top:36.6071%;width:12.7976%" alt="">
       </button>
-      <button type="button" class="yard-player yard-leo" data-name="leo" data-frame="504,92,32,302,238" aria-label="Leo la gru" data-i18n="cantierePage.leoTitle" data-i18n-attr="aria-label">
+      <button type="button" aria-pressed="false" class="yard-player yard-leo" data-name="leo" data-frame="504,92,32,302,238" aria-label="Leo la gru" data-i18n="cantierePage.leoTitle" data-i18n-attr="aria-label">
         <img class="yard-shadow" src="assets/cantiere-3d/leo-ao.webp" width="420" height="113" alt="">
-        <img class="yard-body" src="assets/cantiere-3d/leo.webp" width="704" height="704" alt="">
+        <img class="yard-body" fetchpriority="high" src="assets/cantiere-3d/leo.webp" width="704" height="704" alt="">
         <img class="yard-eyes" src="assets/cantiere-3d/leo-eyes.webp" width="74" height="46" style="left:32.3864%;top:45.8807%;width:10.5114%" alt="">
       </button>
-      <div class="yard-props" aria-hidden="true"><img src="assets/cantiere-3d/cono.webp" alt="" width="260" height="260"><img src="assets/cantiere-3d/cono.webp" alt="" width="260" height="260"></div>
       <span class="yard-tag" aria-hidden="true"></span>
     </section>
 
@@ -361,6 +356,6 @@
 
   <script src="data/runtime-data.js?v=20261214-vetrina"></script>
   <script src="js/app-2.0.js?v=20261214-local-assets"></script>
-  <script src="js/cantiere-3d.js" defer></script>
+  <script src="js/cantiere-3d.js?v=focus-1" defer></script>
 </body>
 </html>
